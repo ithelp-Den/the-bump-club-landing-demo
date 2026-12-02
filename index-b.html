@@ -388,8 +388,8 @@
      Слайдер — Swiper 11 (js/workouts.js). Поки сторінку гортають, слайди їдуть самі (прив'язка до скролу);
      після стрілок / свайпу / крапок / повзунка / запуску відео автоскрол вимикається до перезавантаження.
      Відеокартки — контракт js/video-optimize.js (.video-card-item / .video-wrapper-small / .video-player / .video-overlay).
-     TODO: у Figma немає посилань на відео: data-src порожні, постери = кадри з Figma.
-     Слайди 7–12 тимчасово повторюють 1–6 (у Figma прогрес-бар показує 6 видимих із ~24 відео). ═════════════ -->
+     Відео: CDN itden-cdn.b-cdn.net/vd/t5/ (data-src), постери = кадри з Figma.
+     Слайди без відео прибрано («Belly breathing on ball» немає на CDN). Слайди 6–10 тимчасово повторюють 1–5 (у Figma прогрес-бар показує 6 видимих із ~24 відео). ═════════════ -->
 <section class="sec wo" id="workouts">
   <div class="wrap wo__wrap">
 
@@ -418,8 +418,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Seated ball hip circles) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-1.webp" playsinline muted loop preload="metadata" aria-label="Seated ball hip circles"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/14%20Seated%20Ball%20Hip%20Circles.mp4" poster="images/workouts/poster-1.webp" playsinline muted loop preload="metadata" aria-label="Seated ball hip circles"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Seated ball hip circles">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -432,22 +431,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Belly breathing on ball) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-2.webp" playsinline muted loop preload="metadata" aria-label="Belly breathing on ball"></video>
-              <div class="video-overlay">
-                <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Belly breathing on ball">
-                  <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
-                  <svg viewBox="0 0 104.247 105.39" aria-hidden="true"><path class="icon-play" d="M49.5285 46.2274C48.7722 46.3679 48.134 46.9168 47.9222 47.6136C47.8321 47.9178 47.3218 57.2734 47.3784 57.5841C47.4688 58.0716 47.8368 58.6162 48.2691 58.9001C48.8657 59.2983 49.6996 59.3892 50.3286 59.1305C50.445 59.08 52.3946 58.1399 54.6572 57.0363C58.4819 55.1737 58.7946 55.0168 59.0258 54.8221C59.4496 54.4657 59.6903 53.9744 59.7217 53.3981C59.7532 52.8218 59.5676 52.3023 59.1856 51.8924C58.9739 51.6684 58.6872 51.4716 55.0892 49.1166C52.9627 47.7251 51.1458 46.5383 51.0552 46.4838C50.6606 46.2444 50.0214 46.1373 49.5285 46.2274Z" fill="#fff"/><g class="icon-pause" style="display:none" fill="#fff"><rect x="45.6" y="46" width="4.4" height="13.4" rx="1.2"/><rect x="54" y="46" width="4.4" height="13.4" rx="1.2"/></g></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide wo__slide">
-          <div class="wo__card video-card-item">
-            <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Figure-4 glute bridge) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-3.webp" playsinline muted loop preload="metadata" aria-label="Figure-4 glute bridge"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/12%20SWITCH%20Figure-4%20Glute%20Bridge.mp4" poster="images/workouts/poster-3.webp" playsinline muted loop preload="metadata" aria-label="Figure-4 glute bridge"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Figure-4 glute bridge">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -460,8 +444,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Puppy pose hip raises) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-4.webp" playsinline muted loop preload="metadata" aria-label="Puppy pose hip raises"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/02%20Puppy%20Pose%20Hip%20Raises.mp4" poster="images/workouts/poster-4.webp" playsinline muted loop preload="metadata" aria-label="Puppy pose hip raises"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Puppy pose hip raises">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -474,8 +457,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Kneeling band shoulder pass-throughs) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-5.webp" playsinline muted loop preload="metadata" aria-label="Kneeling band shoulder pass-throughs"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/01%20Kneeling%20Band%20Shoulder%20Pass-Throughs.mp4" poster="images/workouts/poster-5.webp" playsinline muted loop preload="metadata" aria-label="Kneeling band shoulder pass-throughs"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Kneeling band shoulder pass-throughs">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -488,8 +470,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Seated knee extensions) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-6.webp" playsinline muted loop preload="metadata" aria-label="Seated knee extensions"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/01%20Seated%20Knee%20Extensions.mp4" poster="images/workouts/poster-6.webp" playsinline muted loop preload="metadata" aria-label="Seated knee extensions"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Seated knee extensions">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -502,8 +483,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Seated ball hip circles) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-1.webp" playsinline muted loop preload="metadata" aria-label="Seated ball hip circles"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/14%20Seated%20Ball%20Hip%20Circles.mp4" poster="images/workouts/poster-1.webp" playsinline muted loop preload="metadata" aria-label="Seated ball hip circles"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Seated ball hip circles">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -516,22 +496,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Belly breathing on ball) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-2.webp" playsinline muted loop preload="metadata" aria-label="Belly breathing on ball"></video>
-              <div class="video-overlay">
-                <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Belly breathing on ball">
-                  <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
-                  <svg viewBox="0 0 104.247 105.39" aria-hidden="true"><path class="icon-play" d="M49.5285 46.2274C48.7722 46.3679 48.134 46.9168 47.9222 47.6136C47.8321 47.9178 47.3218 57.2734 47.3784 57.5841C47.4688 58.0716 47.8368 58.6162 48.2691 58.9001C48.8657 59.2983 49.6996 59.3892 50.3286 59.1305C50.445 59.08 52.3946 58.1399 54.6572 57.0363C58.4819 55.1737 58.7946 55.0168 59.0258 54.8221C59.4496 54.4657 59.6903 53.9744 59.7217 53.3981C59.7532 52.8218 59.5676 52.3023 59.1856 51.8924C58.9739 51.6684 58.6872 51.4716 55.0892 49.1166C52.9627 47.7251 51.1458 46.5383 51.0552 46.4838C50.6606 46.2444 50.0214 46.1373 49.5285 46.2274Z" fill="#fff"/><g class="icon-pause" style="display:none" fill="#fff"><rect x="45.6" y="46" width="4.4" height="13.4" rx="1.2"/><rect x="54" y="46" width="4.4" height="13.4" rx="1.2"/></g></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide wo__slide">
-          <div class="wo__card video-card-item">
-            <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Figure-4 glute bridge) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-3.webp" playsinline muted loop preload="metadata" aria-label="Figure-4 glute bridge"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/12%20SWITCH%20Figure-4%20Glute%20Bridge.mp4" poster="images/workouts/poster-3.webp" playsinline muted loop preload="metadata" aria-label="Figure-4 glute bridge"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Figure-4 glute bridge">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -544,8 +509,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Puppy pose hip raises) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-4.webp" playsinline muted loop preload="metadata" aria-label="Puppy pose hip raises"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/02%20Puppy%20Pose%20Hip%20Raises.mp4" poster="images/workouts/poster-4.webp" playsinline muted loop preload="metadata" aria-label="Puppy pose hip raises"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Puppy pose hip raises">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -558,8 +522,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Kneeling band shoulder pass-throughs) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-5.webp" playsinline muted loop preload="metadata" aria-label="Kneeling band shoulder pass-throughs"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/01%20Kneeling%20Band%20Shoulder%20Pass-Throughs.mp4" poster="images/workouts/poster-5.webp" playsinline muted loop preload="metadata" aria-label="Kneeling band shoulder pass-throughs"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Kneeling band shoulder pass-throughs">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
@@ -572,8 +535,7 @@
         <div class="swiper-slide wo__slide">
           <div class="wo__card video-card-item">
             <div class="wo__media video-wrapper-small">
-              <!-- TODO: video URL (Seated knee extensions) -->
-              <video class="video-player" data-src="" poster="images/workouts/poster-6.webp" playsinline muted loop preload="metadata" aria-label="Seated knee extensions"></video>
+              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/01%20Seated%20Knee%20Extensions.mp4" poster="images/workouts/poster-6.webp" playsinline muted loop preload="metadata" aria-label="Seated knee extensions"></video>
               <div class="video-overlay">
                 <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Seated knee extensions">
                   <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">

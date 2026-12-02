@@ -141,6 +141,19 @@
     swiper.on('navigationNext navigationPrev sliderFirstMove scrollbarDragStart', stopAuto);
     sec.addEventListener('play', stopAuto, true);       // запуск відео теж «ручна» дія
 
+    /* ---- відео: як у студійному video-slides.js (ука) ------------------
+       Клік по слайду запускає відео (js/video-optimize.js, оверлей на всю картку).
+       Гортання слайдера або вихід секції з екрана — пауза відео, що грає. */
+    function pauseAll() {
+      sec.querySelectorAll('video').forEach(function (v) { if (!v.paused) v.pause(); });
+    }
+    swiper.on('sliderMove transitionStart scrollbarDragStart', pauseAll);   // на десктопі стрілка зсуває стрічку без зміни activeIndex
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (!e.isIntersecting) pauseAll(); });
+      }, { threshold: 0 }).observe(el);
+    }
+
     if (auto) {
       measure();
       target = cur = tStart;
