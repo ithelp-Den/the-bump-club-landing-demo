@@ -1,0 +1,111 @@
+/* =====================================================================
+   «GUARANTEE» — .gu  (#guarantee)
+   Figma: десктоп 116:11767 / 136:19720, мобайл 133:17354 / 121:14270.
+   Обидві теми однакові. Смуга починається на 2.4 px вище секції
+   (як у Figma), секція обрізає надлишок.
+   ===================================================================== */
+.gu {
+  overflow: hidden;
+  height: calc(239 * var(--u));
+  background: var(--grad-3);
+  color: #fff;
+}
+
+.gu__band {
+  position: relative;
+  margin-top: calc(-2.15 * var(--u));
+  min-height: calc(245 * var(--u));
+  background: linear-gradient(147.88deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+  box-shadow: inset 0 0 calc(12.09 * var(--u)) #ff3483;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.gu__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(15.673 * var(--u));
+  padding: calc(26.867 * var(--u));
+  z-index: 1;
+}
+
+.gu__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(15.673 * var(--u));
+  width: 100%;
+}
+.gu__seal-box {
+  position: relative;
+  flex: none;
+  width: calc(85.08 * var(--u));
+  height: calc(106.35 * var(--u));
+}
+.gu__seal {
+  position: absolute;
+  left: 0;
+  top: calc(6.65 * var(--u));
+  width: calc(84.66 * var(--u));
+  height: calc(90.46 * var(--u));
+}
+.gu__title {
+  font-size: max(var(--fmin), calc(74.39 * var(--u)));
+  line-height: calc(91.732 * var(--u));
+  white-space: nowrap;
+}
+
+.gu__text {
+  width: 100%;
+  text-align: center;
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: normal;
+}
+.gu__lead { font-weight: 700; text-transform: uppercase; }
+
+/* Світлові відблиски (Figma: еліпси з blur, plus-lighter / hard-light) */
+.gu__glow { position: absolute; max-width: none; pointer-events: none; z-index: 0; }
+.gu__glow--side {
+  left: calc(-26.47 * var(--u)); top: calc(-12.08 * var(--u));
+  width: calc(56.645 * var(--u)); height: calc(243.596 * var(--u));
+  mix-blend-mode: hard-light;
+}
+.gu__glow--top {
+  left: calc(197.43 * var(--u)); top: calc(-121.8 * var(--u));
+  width: calc(56.645 * var(--u)); height: calc(251.433 * var(--u));
+  transform: rotate(-90deg);
+  mix-blend-mode: plus-lighter;
+}
+.gu__glow--top-sm {
+  left: calc(187.36 * var(--u)); top: calc(-50.15 * var(--u));
+  width: calc(55.526 * var(--u)); height: calc(108.141 * var(--u));
+  transform: rotate(-90deg);
+  mix-blend-mode: plus-lighter;
+}
+.gu__glow--edge {
+  left: calc(-4.86 * var(--u)); top: calc(84.52 * var(--u));
+  width: calc(14.553 * var(--u)); height: calc(75.004 * var(--u));
+  mix-blend-mode: plus-lighter;
+}
+
+@media (min-width: 700px) {
+  .gu { height: calc(158 * var(--u)); }
+  .gu__band {
+    margin-top: calc(-2.41 * var(--u));
+    min-height: calc(160.08 * var(--u));
+    background: linear-gradient(173.66deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+  }
+  .gu__wrap {
+    flex-direction: row;
+    gap: calc(32 * var(--u));
+  }
+  .gu__brand { width: calc(342.752 * var(--u)); flex: none; }
+  .gu__seal { top: calc(13.09 * var(--u)); width: calc(85.08 * var(--u)); }
+  .gu__text {
+    width: auto;
+    text-align: left;
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+  }
+}

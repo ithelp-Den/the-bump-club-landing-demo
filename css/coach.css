@@ -1,0 +1,385 @@
+/* =====================================================================
+   «MEET YOUR COACH» — .co  (#coach)
+   Figma: десктоп 133:17251 (світла) / 136:19671 (темна),
+          мобайл  133:17186 (світла) / 121:14217 (темна)
+   «MEET YOUR COACH» у Figma — вектор; тут живий текст League Gothic.
+   У темній мобільній Figma заголовок чорний на чорному (помилка макета) — тут білий.
+   ===================================================================== */
+.co {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.co__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(32 * var(--u));
+  padding: calc(45 * var(--u)) calc(24 * var(--u));
+}
+
+/* ---------- Заголовок + бейдж ---------------------------------------- */
+.co__head {
+  position: relative;
+  width: calc(342 * var(--u));
+  height: calc(73 * var(--u));
+}
+.co__title {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  text-align: center;
+  font-size: max(var(--fmin), calc(64 * var(--u)));
+  line-height: calc(50 * var(--u));
+  white-space: nowrap;
+}
+.co__badge {
+  position: absolute;
+  left: calc(113 * var(--u));
+  top: calc(45 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(223.49 * var(--u));
+  height: calc(33.887 * var(--u));
+  white-space: nowrap;
+  color: #fff;
+  font-weight: 500;
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: calc(20 * var(--u));
+  isolation: isolate;
+}
+.co__badge::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(1.94 * var(--u)) 0;
+  border-radius: calc(100 * var(--u));
+  background: linear-gradient(172.34deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+  filter: drop-shadow(0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, .25));
+  transform: rotate(-1deg);
+}
+.co__badge { transform: rotate(-1deg); }
+.co__badge::before { transform: none; }
+
+/* ---------- Тіло ------------------------------------------------------ */
+.co__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(32 * var(--u));
+  margin-top: calc(-32 * var(--u));      /* голова й профіль у Figma — одна колонка без відступу */
+}
+
+/* Профіль: дві бокові фото, центральна картка, рядок зі статистикою */
+.co__profile {
+  position: relative;
+  width: calc(390 * var(--u));
+  height: calc(336 * var(--u));
+}
+.co__clip {
+  position: absolute;
+  left: 0;
+  top: calc(18.74 * var(--u));
+  width: 100%;
+  height: calc(302.523 * var(--u));
+  overflow: hidden;
+}
+.co__side { position: absolute; width: 0; height: 0; }
+.co__side--r { left: calc(332.7 * var(--u)); top: calc(145 * var(--u)); }
+.co__side--l { left: calc(56.58 * var(--u)); top: calc(144.76 * var(--u)); }
+.co__side-card {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(193.788 * var(--u));
+  height: calc(265.868 * var(--u));
+  border: calc(.911 * var(--u)) solid #fff;
+  border-radius: calc(21.869 * var(--u));
+  overflow: hidden;
+  transform: translate(-50%, -50%) rotate(-7.73deg);
+}
+.co__side--l .co__side-card { transform: translate(-50%, -50%) rotate(7deg); }
+.co__side-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, .35);
+}
+.co__side-img { position: absolute; max-width: none; }
+.co__side-img--r  { left: -84.32%; top: -2.01%;  width: 218.54%; height: 106.17%; }
+.co__side-img--la { left: -76.76%; top: -2.36%;  width: 205.84%; height: 100%; }
+.co__side-img--lb { left: -49.94%; top: -75.16%; width: 184.85%; height: 202.08%; }
+
+.co__card {
+  position: absolute;
+  left: calc(73.81 * var(--u));
+  top: calc(42.83 * var(--u));
+  width: calc(242.383 * var(--u));
+  height: calc(259.696 * var(--u));
+  border: calc(1.822 * var(--u)) solid #fff;
+  border-radius: calc(21.869 * var(--u));
+  background: #e2e1e1;
+  overflow: hidden;
+  isolation: isolate;
+}
+.co__card-bg {
+  position: absolute;
+  max-width: none;
+  left: calc(-1.63 * var(--u));
+  top: calc(-105.93 * var(--u));
+  width: calc(242 * var(--u));
+  height: calc(433.231 * var(--u));
+  filter: blur(calc(4.94 * var(--u)));
+}
+.co__card-veil {
+  position: absolute;
+  left: calc(-1.63 * var(--u));
+  top: calc(-10.39 * var(--u));
+  width: calc(242 * var(--u));
+  height: calc(322 * var(--u));
+  background: rgba(255, 255, 255, .3);
+}
+.co__logo {
+  position: absolute;
+  max-width: none;
+  left: calc(8.05 * var(--u));
+  top: calc(10.62 * var(--u));
+  width: calc(224.66 * var(--u));
+  height: calc(40.74 * var(--u));
+}
+.co__mat {
+  position: absolute;
+  max-width: none;
+  left: calc(-89.57 * var(--u));
+  top: calc(-33.57 * var(--u));
+  width: calc(428.712 * var(--u));
+  height: calc(285.843 * var(--u));
+  -webkit-mask: linear-gradient(90deg, transparent calc(.22 * var(--u)), #000 calc(66.98 * var(--u))) 0 0 / 100% calc(259 * var(--u)) no-repeat;
+          mask: linear-gradient(90deg, transparent calc(.22 * var(--u)), #000 calc(66.98 * var(--u))) 0 0 / 100% calc(259 * var(--u)) no-repeat;
+}
+
+.co__stats {
+  position: absolute;
+  left: calc(74 * var(--u));
+  top: calc(263 * var(--u));
+  width: calc(241 * var(--u));
+  height: calc(64 * var(--u));
+  border: calc(2 * var(--u)) solid rgba(255, 255, 255, .1);
+  border-radius: calc(58 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, .2);
+  overflow: hidden;
+}
+.co__stats-img {
+  position: absolute;
+  max-width: none;
+  left: calc(-4.55 * var(--u));
+  top: calc(-3.75 * var(--u));
+  width: calc(260.08 * var(--u));
+  height: calc(82.14 * var(--u));
+}
+
+/* Історія: «I made the club…», фото, лист */
+.co__story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+  width: calc(342 * var(--u));
+}
+.co__sub {
+  width: calc(241 * var(--u));
+  min-height: calc(80 * var(--u));
+  font-size: max(var(--fmin), calc(40 * var(--u)));
+  line-height: .92;
+  letter-spacing: .01em;
+}
+.co__script {
+  font-size: 1em;
+  line-height: 0;
+  letter-spacing: -.015em;
+  text-transform: none;
+}
+.co__photo {
+  position: absolute;
+  max-width: none;
+  left: calc(198 * var(--u));
+  top: calc(-99.3 * var(--u));
+  width: calc(178.02 * var(--u));
+  height: calc(267.096 * var(--u));
+  pointer-events: none;
+  /* Figma: маска-PNG з плавним низом → градієнт (mask-image з url не працює з file:// і потребує CORS) */
+  -webkit-mask-image: linear-gradient(180deg, #000 72.5%, transparent 92.5%);
+          mask-image: linear-gradient(180deg, #000 72.5%, transparent 92.5%);
+}
+.co__letter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  padding: calc(25 * var(--u)) calc(14 * var(--u)) calc(24 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: #fff;
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, .2));
+  color: #000;
+}
+.co__hi {
+  font-size: max(var(--fmin), calc(24 * var(--u)));
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.co__p { font-size: max(var(--fmin), calc(15 * var(--u))); line-height: normal; }
+.co__p--1 { font-size: max(var(--fmin), calc(14 * var(--u))); line-height: max(calc(var(--fmin) * 1.43), calc(20 * var(--u))); opacity: .8; }
+.co__p--1 b { font-weight: 800; }
+.co__p--2 { opacity: .8; }
+.co__p--3 { font-weight: 600; }
+
+/* ---------- Темна, мобайл (121:14217) --------------------------------- */
+@media (max-width: 699.98px) {
+  [data-theme="dark"] .co {
+    background:
+      radial-gradient(ellipse calc(355.4 * var(--u)) calc(369.5 * var(--u)) at calc(215 * var(--u)) calc(601.2 * var(--u)),
+        #540221 0%, #2a0111 50%, #150008 75%, #0b0004 87.5%, #000 100%) no-repeat,
+      #000;
+  }
+  [data-theme="dark"] .co__letter {
+    background: rgba(255, 255, 255, .04);
+    filter: none;
+    box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .2), inset 0 0 0 1px rgba(255, 255, 255, .16);
+    color: #fff;
+  }
+}
+
+/* ---------- Десктоп 1440 ---------------------------------------------- */
+@media (min-width: 700px) {
+  .co__wrap {
+    gap: calc(45 * var(--u));
+    padding: calc(60 * var(--u)) 0;
+  }
+  .co__head {
+    display: flex;
+    align-items: center;
+    gap: calc(45 * var(--u));
+    width: auto;
+    height: calc(52.57 * var(--u));
+  }
+  .co__title {
+    position: static;
+    width: calc(348.988 * var(--u));
+    font-size: max(var(--fmin), calc(69.4 * var(--u)));
+    line-height: calc(52.57 * var(--u));
+  }
+  .co__badge {
+    position: relative;
+    left: auto; top: auto;
+    width: calc(328 * var(--u));
+    height: calc(49 * var(--u));
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+    line-height: calc(23.529 * var(--u));
+  }
+  .co__badge::before {
+    inset: 0;
+    border-radius: calc(117.647 * var(--u));
+    background: linear-gradient(171.48deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+    filter: drop-shadow(0 calc(2.353 * var(--u)) calc(7.059 * var(--u)) rgba(0, 0, 0, .25));
+  }
+
+  .co__body {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(45 * var(--u));
+    width: calc(1410 * var(--u));
+    margin-top: 0;
+  }
+
+  .co__profile { flex: none; width: calc(569 * var(--u)); height: calc(373 * var(--u)); }
+  .co__clip { top: 0; height: 100%; overflow: visible; }
+  .co__side--r { left: calc(463.8 * var(--u)); top: calc(161.5 * var(--u)); }
+  .co__side--l { left: calc(130.92 * var(--u)); top: calc(167.25 * var(--u)); }
+  .co__side-card {
+    width: calc(204.15 * var(--u));
+    height: calc(280.084 * var(--u));
+    border-width: calc(.96 * var(--u));
+    border-radius: calc(23.038 * var(--u));
+  }
+  .co__card {
+    left: calc(157.65 * var(--u));
+    top: calc(63.51 * var(--u));
+    width: calc(276.126 * var(--u));
+    height: calc(295.849 * var(--u));
+    border-width: calc(2.076 * var(--u));
+    border-radius: calc(24.914 * var(--u));
+  }
+  .co__card-bg {
+    left: calc(-1.86 * var(--u));
+    top: calc(-120.68 * var(--u));
+    width: calc(275.69 * var(--u));
+    height: calc(493.542 * var(--u));
+    filter: blur(calc(5.63 * var(--u)));
+  }
+  .co__card-veil {
+    left: calc(-1.86 * var(--u));
+    top: calc(-11.83 * var(--u));
+    width: calc(275.69 * var(--u));
+    height: calc(366.827 * var(--u));
+  }
+  .co__logo {
+    left: calc(9.16 * var(--u));
+    top: calc(12.09 * var(--u));
+    width: calc(255.94 * var(--u));
+    height: calc(46.4 * var(--u));
+  }
+  .co__stats {
+    left: calc(152 * var(--u));
+    top: calc(295.43 * var(--u));
+    width: calc(292.091 * var(--u));
+    height: calc(77.568 * var(--u));
+    border-width: calc(2.424 * var(--u));
+    border-radius: calc(70.296 * var(--u));
+    box-shadow: 0 calc(4.848 * var(--u)) calc(24.24 * var(--u)) rgba(0, 0, 0, .2);
+  }
+  .co__stats-img {
+    left: calc(-5.45 * var(--u));
+    top: calc(-4.55 * var(--u));
+    width: calc(315.2 * var(--u));
+    height: calc(99.56 * var(--u));
+  }
+
+  .co__story {
+    flex: none;
+    gap: 0;
+    width: calc(796 * var(--u));
+    min-height: calc(373 * var(--u));
+  }
+  .co__sub {
+    width: auto;
+    min-height: 0;
+    height: calc(37 * var(--u));
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .co__script { margin-left: .25em; }
+  .co__photo {
+    z-index: 1;
+    left: calc(484 * var(--u));
+    top: calc(-51.5 * var(--u));
+    width: calc(338.042 * var(--u));
+    height: calc(507.19 * var(--u));
+    -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 93.6%);
+            mask-image: linear-gradient(180deg, #000 76%, transparent 93.6%);
+  }
+  .co__letter {
+    margin: calc(31.5 * var(--u)) 0 0 calc(1 * var(--u));
+    width: calc(692 * var(--u));
+  }
+  .co__hi {
+    font-size: max(var(--fmin), calc(32 * var(--u)));
+    letter-spacing: -.01em;
+  }
+  .co__p { font-size: max(var(--fmin), calc(16 * var(--u))); }
+  .co__p--1 { font-size: max(var(--fmin), calc(16 * var(--u))); max-width: calc(505 * var(--u)); }
+  .co__p--2 { max-width: calc(477 * var(--u)); }
+  .co__p--3 { max-width: calc(500 * var(--u)); }
+  [data-theme="dark"] .co__stats { background: #000; }
+}

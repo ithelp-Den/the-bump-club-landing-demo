@@ -1,0 +1,65 @@
+/* =====================================================================
+   03 / 06 · Стрічка WEEK BY WEEK / WITH KARYNA (.sp)
+   Figma: desktop 172:2808 & 129:15705 (1440×203.85, текст 110px, верх гліфів y=60)
+          mobile  111:5863 & 136:18497 (390×37.14, текст 48.73px = 110×0.443, верх гліфів y=0)
+   У Figma текст переведено в криві («Union»); тут — живий текст League Gothic.
+   «WITH KARYNA»: обвідка 1.5 (моб. 0.664) ЗОВНІ гліфа, колір ink з opacity .3.
+   CSS-обвідка центрована, тому: stroke = 2×1.5, а заливка кольором фону
+   малюється поверх (paint-order: stroke fill) і ховає внутрішню половину.
+
+   Рух: трек [data-strip] зсувається на -(innerHeight − top)·0.28 (js/core.js).
+   Максимальний зсув = (innerHeight + висота стрічки)·0.28.
+   Трек = 4 періоди (моб. 4×443.5u = 1774u, деск. 4×982.9u = 3931u).
+   Найгірші випадки: 320×1400 → потрібно 390u + 478u = 868u;
+   700×1400 (деск.) → 1440u + 864u = 2304u; 1920×1200 → 1920u + 393u = 2313u.
+   Запас ≥ 1.6× — «дірки» немає.
+   ===================================================================== */
+.sp {
+  --sp-line: rgba(0, 0, 0, .3);
+  --sp-fs: calc(48.73 * var(--u));
+  --sp-w1: 228.86;          /* від лівого краю гліфа WEEK… до лівого краю гліфа WITH… */
+  --sp-w2: 214.67;          /* від WITH… до наступного WEEK… (період 443.53) */
+  --sp-lsb: 0.731;          /* лівий відступ гліфа «W» */
+  --sp-top: 0;              /* верх гліфів від верху стрічки */
+  position: relative;
+  height: calc(37.145 * var(--u));
+  overflow: hidden;
+  background: var(--bg);
+  user-select: none;
+  pointer-events: none;
+}
+[data-theme="dark"] .sp { --sp-line: rgba(255, 255, 255, .3); }
+
+.sp__track {
+  display: flex;
+  width: max-content;
+  margin-left: calc(var(--sp-lsb) * -1 * var(--u));
+  padding-top: calc(var(--sp-top) * var(--u));
+  font-family: var(--ff-head); font-weight: 400;
+  font-size: max(var(--fmin), var(--sp-fs));
+  line-height: 1;
+  letter-spacing: .0102em;                 /* Figma: гліфи ширші на ~1.12px/знак при 110px */
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* у рядку lh=1 верх великих літер League Gothic стоїть на 0.1286em нижче верху рядка */
+.sp__i { display: block; flex: none; margin-top: -0.1286em; }
+.sp__i--fill { width: calc(var(--sp-w1) * var(--u)); color: var(--accent); }
+.sp__i--line {
+  width: calc(var(--sp-w2) * var(--u));
+  position: relative; top: 0.01364em;    /* у Figma обвідка вирівняна по верху: гліф на 1.5 нижче */
+  color: var(--bg);
+  -webkit-text-stroke: 0.02727em var(--sp-line);
+  paint-order: stroke fill;
+}
+
+@media (min-width: 700px) {
+  .sp {
+    --sp-fs: calc(110 * var(--u));
+    --sp-w1: 507.45;
+    --sp-w2: 475.41;
+    --sp-lsb: 1.65;
+    --sp-top: 60;
+    height: calc(203.85 * var(--u));
+  }
+}

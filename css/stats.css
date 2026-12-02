@@ -1,0 +1,135 @@
+/* =====================================================================
+   02 · Stats (.st) — 2.2м / 40 / 15+ / 60,000+
+   Figma: desktop 116:10721 / 136:20176, mobile 116:12239 / 121:13216
+   ===================================================================== */
+.st {
+  --st-line: rgba(0, 0, 0, .2);          /* Vector 5201: stroke ink, opacity .2 */
+  --st-av-line: rgba(255, 255, 255, .34);
+  --st-green: #00d157;
+  background: var(--bg);
+}
+[data-theme="dark"] .st { --st-line: rgba(255, 255, 255, .2); }
+
+/* ---------- mobile (390) ---------- */
+.st__wrap {
+  display: flex; flex-direction: column; align-items: center;
+  gap: calc(10 * var(--u));
+  padding: calc(45 * var(--u)) calc(24 * var(--u));
+}
+
+/* «Trusted by 60,000+ happy women» */
+.st__trust {
+  display: flex; align-items: center; justify-content: space-between;
+  width: calc(342 * var(--u)); min-height: calc(23.856 * var(--u));
+  gap: calc(8 * var(--u));
+}
+.st__trust-t {
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: calc(20 * var(--u));
+  white-space: nowrap;
+}
+.st__trust-t b { font-weight: 700; }
+
+/* avatars + green stars */
+.st__proof { display: flex; align-items: center; gap: calc(4 * var(--u)); flex: none; }
+.st__avs { display: flex; align-items: center; height: calc(23.856 * var(--u)); }
+.st__av {
+  width: calc(25.111 * var(--u)); height: calc(25.111 * var(--u)); max-width: none;
+  border: calc(1 * var(--u)) solid var(--st-av-line);
+  border-radius: 50%;
+  object-fit: cover; flex: none;
+}
+.st__av + .st__av { margin-left: calc(-7.533 * var(--u)); }
+.st__stars { display: flex; gap: calc(1 * var(--u)); }
+.st__star {
+  position: relative; display: block; flex: none;
+  width: calc(12 * var(--u)); height: calc(12 * var(--u));
+  background: var(--st-green);
+}
+/* 5-та зірка: конічний градієнт Figma з центром далеко над квадратом = вертикальний поділ навпіл */
+.st__star--half { background: linear-gradient(90deg, #02d158 50%, #d6d9d7 50%); }
+.st__star img {
+  position: absolute; left: calc(3 * var(--u)); top: calc(3 * var(--u));
+  width: calc(6.25 * var(--u)); height: calc(6 * var(--u)); max-width: none;
+  transform: scaleY(-1);
+}
+
+/* numbers row */
+.st__row {
+  display: flex; align-items: center; justify-content: space-between;
+  width: calc(390 * var(--u));
+  padding: 0 calc(24 * var(--u));
+}
+.st__item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: calc(4 * var(--u));
+  text-align: center;
+}
+.st__num {
+  font-family: var(--ff-body); font-weight: 600;
+  font-size: max(var(--fmin), calc(32 * var(--u)));
+  line-height: 1.4375;                    /* 46 / 32 — Figma «normal» для Source Sans 3 */
+  white-space: nowrap;
+}
+.st__suf { color: var(--accent); }
+.st__lbl {
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: 1.4375;                    /* 2 рядки = 46 */
+  text-transform: lowercase;
+  opacity: .7;
+  white-space: nowrap;
+}
+.st__div {
+  flex: none; align-self: center;
+  width: 1px; height: calc(65 * var(--u));
+  background: var(--st-line);
+}
+
+/* Лічильник: невидима копія фінального значення тримає ширину */
+.st__cnt { display: inline-grid; }
+.st__cnt::before { content: attr(data-ghost); visibility: hidden; grid-area: 1 / 1; }
+.st__cnt > [data-count] { grid-area: 1 / 1; justify-self: end; }
+
+/* ---------- desktop (1440) ---------- */
+@media (min-width: 700px) {
+  .st__wrap {
+    display: block;
+    padding: calc(60 * var(--u)) calc(30 * var(--u));
+  }
+  .st__row { width: auto; }
+  .st__item { align-items: flex-start; text-align: left; }
+  .st__num {
+    font-family: var(--ff-head); font-weight: 400;
+    font-size: max(var(--fmin), calc(56 * var(--u)));
+    line-height: 1.19643;                 /* 67 / 56 */
+  }
+  /* «м» у Figma — кирилиця, якої немає в League Gothic: Figma малює її запасним
+     гротеском. Source Sans 3 Regular дає таку ж форму. */
+  .st__suf--m { font-family: var(--ff-body); font-weight: 400; line-height: 0; }
+  .st__lbl {
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+    line-height: 1.41667;                 /* 34 / 24 */
+  }
+
+  .st__item--wide { gap: calc(4 * var(--u)); }
+  .st__top { display: flex; align-items: center; justify-content: space-between; align-self: stretch; }
+  .st__item--wide .st__proof {
+    flex-direction: column; align-items: flex-start;
+    gap: calc(10.375 * var(--u));
+  }
+  .st__item--wide .st__avs {
+    justify-content: center; align-self: stretch;
+    height: calc(30.938 * var(--u));
+  }
+  .st__item--wide .st__av {
+    width: calc(32.566 * var(--u)); height: calc(32.566 * var(--u));
+    border-width: calc(1.297 * var(--u));
+  }
+  .st__item--wide .st__av + .st__av { margin-left: calc(-9.77 * var(--u)); }
+  .st__item--wide .st__stars { gap: calc(1.297 * var(--u)); }
+  .st__item--wide .st__star { width: calc(15.563 * var(--u)); height: calc(15.563 * var(--u)); }
+  .st__item--wide .st__star img {
+    left: calc(3.89 * var(--u)); top: calc(3.89 * var(--u));
+    width: calc(8.105 * var(--u)); height: calc(7.781 * var(--u));
+  }
+}

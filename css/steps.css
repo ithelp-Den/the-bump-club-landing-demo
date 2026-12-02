@@ -1,0 +1,186 @@
+/* =====================================================================
+   4 кроки зі стрілкою (префікс .stp)
+   Figma: десктоп 116:11434 (біла) / 136:19379 (темна),
+          мобайл 133:16803 (біла) / 121:13937 (темна).
+   Колаж — абсолютні шари в координатах макета (--mx/--my/--mw мобайл, --dx/--dy/--dw десктоп,
+   від лівого верхнього кута .wrap). Стрілка: .anim-draw-x (десктоп) / .anim-draw-y (мобайл).
+   ===================================================================== */
+.stp {
+  --stp-c1: radial-gradient(ellipse 45.5% 45.5% at 53.33% 46.28%, #fca589 0%, #fed2c4 50%, #fff 100%);
+  --stp-c2: radial-gradient(ellipse 46% 46% at 54.13% 44.68%, #fca589 0%, #fed2c4 50%, #fff 100%);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+@media (max-width: 699.98px) {
+  /* Мобайл, темна: червоне світіння за колажем (Figma 121:13937) */
+  [data-theme="dark"] .stp {
+    background:
+      radial-gradient(ellipse calc(300 * var(--u)) calc(235 * var(--u)) at calc(165 * var(--u)) calc(300 * var(--u)),
+        rgba(255, 0, 98, .3) 0%, rgba(255, 0, 98, .2) 38%, rgba(255, 0, 98, .1) 62%, rgba(255, 0, 98, 0) 100%),
+      var(--bg);
+  }
+  [data-theme="dark"] .stp__circle--1 { background: none; }
+}
+
+.stp__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+  padding: calc(45 * var(--u)) calc(24 * var(--u));
+}
+.stp__body {
+  position: relative;
+  min-height: calc(599 * var(--u));
+}
+
+/* ---------- Колаж -------------------------------------------------------- */
+.stp__art { position: absolute; inset: 0; pointer-events: none; }
+.stp__body .stp__art { top: calc(-45 * var(--u)); left: calc(-24 * var(--u)); right: auto; bottom: auto; width: calc(390 * var(--u)); height: calc(783 * var(--u)); }
+.stp__a {
+  position: absolute;
+  left: calc(var(--mx, 0) * var(--u));
+  top: calc(var(--my, 0) * var(--u));
+  width: calc(var(--mw, 0) * var(--u));
+  height: auto;
+  max-width: none;
+}
+.stp__draw { display: block; }
+.stp__arrow { display: block; width: 100%; height: auto; }
+/* is-in ставить core.js на обгортку [data-inview] (див. коментар у 10-steps.html) */
+.stp__draw.is-in .anim-draw-x,
+.stp__draw.is-in .anim-draw-y { clip-path: inset(0 0 0 0); }
+.stp__circle {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--stp-c1);
+}
+.stp__circle--2 { background: var(--stp-c2); }
+
+/* Обкладинка гайду: текст між фоном і вирізаною фігурою */
+.stp__cover {
+  aspect-ratio: 141.64 / 202.66;
+  transform: rotate(-8.43deg);
+  transform-origin: 0 0;
+}
+.stp__cover-t {
+  position: absolute;
+  left: 50%;
+  top: calc(15.02 * var(--u));
+  width: calc(79.5 * var(--u));
+  transform: translate(-50%, -50%);
+  font-family: var(--ff-head);
+  font-size: max(var(--fmin), calc(17.2 * var(--u)));
+  line-height: 1.0625;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* ---------- Кроки -------------------------------------------------------- */
+.stp__list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(45 * var(--u));
+  width: calc(209 * var(--u));
+  margin: calc(33.15 * var(--u)) 0 0 calc(152.33 * var(--u));
+}
+.stp__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(12 * var(--u));
+}
+.stp__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(4 * var(--u)) calc(11 * var(--u));
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: calc(100 * var(--u));
+  background: linear-gradient(171.3deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .25);
+  font-weight: 600;
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: max(calc(var(--fmin) * 1.25), calc(20 * var(--u)));
+  white-space: nowrap;
+  color: #fff;
+}
+.stp__text {
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: max(calc(var(--fmin) * 1.4), calc(20 * var(--u)));
+  max-width: calc(177 * var(--u));
+}
+.stp__item:nth-child(2) .stp__text { max-width: calc(209 * var(--u)); }
+.stp__item:nth-child(4) .stp__text { max-width: calc(193 * var(--u)); }
+
+.stp__quote {
+  font-size: max(var(--fmin), calc(26 * var(--u)));
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+.stp__quote-a { display: block; }
+
+/* ---------- Десктоп 1440 -------------------------------------------------- */
+@media (min-width: 700px) {
+  .stp__wrap { padding: calc(60 * var(--u)) calc(30 * var(--u)); }
+  .stp__body { min-height: 0; padding-top: calc(241 * var(--u)); }
+  .stp__body .stp__art { top: calc(-60 * var(--u)); left: calc(-30 * var(--u)); width: calc(1440 * var(--u)); height: calc(607 * var(--u)); }
+  .stp__a {
+    left: calc(var(--dx, 0) * var(--u));
+    top: calc(var(--dy, 0) * var(--u));
+    width: calc(var(--dw, 0) * var(--u));
+  }
+  [data-theme="light"] .stp__circle--1,
+  .stp__circle--1 { background: var(--stp-c1); }
+  [data-theme="dark"] .stp__circle--1 {
+    background: radial-gradient(ellipse 45.5% 45.5% at 53.33% 46.28%,
+      #ff0062 0%, #bf004a 25%, #800031 50%, #600025 62.5%, #400019 75%, #20000c 87.5%, #100006 93.75%, #000 100%);
+  }
+  .stp__circle--2 { background: none; }               /* у десктопі коло без заливки */
+  .stp__cover-t {
+    top: calc(24.4 * var(--u));
+    width: calc(132.93 * var(--u));
+    font-size: max(var(--fmin), calc(28.76 * var(--u)));
+  }
+
+  .stp__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(24 * var(--u)) calc(76 * var(--u));
+    width: auto;
+    margin: 0;
+    padding: calc(28 * var(--u)) 0;
+  }
+  .stp__item { gap: calc(14 * var(--u)); }
+  .stp__item:nth-child(1) { min-width: calc(240 * var(--u)); }
+  .stp__item:nth-child(2) { min-width: calc(235 * var(--u)); }
+  .stp__item:nth-child(3) { min-width: calc(181 * var(--u)); }
+  .stp__item:nth-child(4) { min-width: calc(228 * var(--u)); }
+  .stp__tag {
+    background: linear-gradient(172.8deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+    font-size: max(var(--fmin), calc(20 * var(--u)));
+  }
+  .stp__text {
+    font-size: max(var(--fmin), calc(16 * var(--u)));
+    max-width: max(calc(177 * var(--u)), 10em);
+  }
+  .stp__item:nth-child(2) .stp__text { max-width: max(calc(235 * var(--u)), 10em); }
+  .stp__item:nth-child(4) .stp__text { max-width: max(calc(181 * var(--u)), 10em); }
+  /* Figma 136:19379 (темна): описи 02 і 04 переносяться вужче */
+  [data-theme="dark"] .stp__item:nth-child(2) .stp__text { max-width: max(calc(195 * var(--u)), 10em); }
+  [data-theme="dark"] .stp__item:nth-child(4) .stp__text { max-width: max(calc(172 * var(--u)), 10em); }
+
+  .stp__quote { font-size: max(var(--fmin), calc(45 * var(--u))); }
+  .stp__quote-a { display: inline; }
+}
+
+/* Figma 136:19379 (темна): колонка 02 має ширину 195 (плашка виходить за неї) — тільки на широких,
+   щоб на 700–1200 (де шрифт ≥ 12px) плашки не налазили одна на одну */
+@media (min-width: 1200px) {
+  [data-theme="dark"] .stp__item:nth-child(2) { min-width: calc(195 * var(--u)); width: calc(195 * var(--u)); }
+}

@@ -1,0 +1,417 @@
+/* =====================================================================
+   Hero B і C (A/B-варіанти «червоний капелюх») — префікс hbc, модифікатори .hb / .hc
+   Figma B: десктоп 116:9079 / 116:9947, мобайл 107:5288 («22») / 111:7024 («26»)
+   Figma C: десктоп 116:9344 / 116:10009, мобайл 107:5362 («23») / 111:7156 («27»)
+   Композиція (фото, фон, еліпси, плашки) — абсолютна в .wrap, координати з Figma.
+   Текстова колонка на десктопі — flex. Порядок шарів (z-index) повторює Figma:
+     B десктоп: фон → ціна → фото → хвиля → текст → скляний еліпс → напис → картка тижня
+     C десктоп: фон → хвиля → ціна → фото → текст → скляний еліпс → напис → картка тижня
+     B мобайл:  фон → ціна → заголовок → фото → еліпси → CTA/плитки → напис, дата, підзаголовок
+     C мобайл:  фон → ціна → фото → еліпси → CTA/плитки → напис, дата → заголовок+підзаголовок
+   ===================================================================== */
+
+.hbc {
+  --hbc-pill-bg: rgba(255, 255, 255, .33);
+  --hbc-tile: rgba(255, 0, 98, .15);
+  --hbc-tile-alt: rgba(255, 0, 98, .15);
+  --hbc-the: #303030;
+  --hbc-glass-bg: transparent;
+  --hbc-ghost: rgba(255, 255, 255, .16);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--ink);
+}
+[data-theme="dark"] .hbc {
+  --hbc-pill-bg: rgba(123, 123, 123, .16);
+  --hbc-tile-alt: rgba(71, 0, 28, .64);
+  --hbc-the: #fff;
+  --hbc-ghost: rgba(36, 36, 36, .24);
+}
+/* C мобайл: еліпс 7701 має заливку (біла / чорна 34%) */
+.hc { --hbc-glass-bg: rgba(255, 255, 255, .34); }
+[data-theme="dark"] .hc { --hbc-pill-bg: rgba(74, 72, 72, .33); --hbc-glass-bg: rgba(0, 0, 0, .34); }
+
+.hbc__wrap { height: calc(717 * var(--u)); }
+.hbc__wrap > * { position: absolute; }
+.hbc__wrap img { max-width: none; }
+
+/* ---------- Фон (мобайл) --------------------------------------------- */
+.hbc__room-m { left: 0; top: 0; width: calc(390 * var(--u)); height: calc(676.5 * var(--u)); }
+.hbc__glow-m { left: calc(-26 * var(--u)); top: calc(-40 * var(--u)); width: calc(578 * var(--u)); height: calc(628 * var(--u)); pointer-events: none; }
+.hc .hbc__glow-m { top: calc(-34 * var(--u)); }
+
+/* ---------- Ціна «FROM 29€/month» (обведення OUTSIDE 31% → box-shadow) ---- */
+.hbc__price-w { z-index: 1; }
+.hbc__price {
+  display: flex; align-items: center;
+  border-radius: calc(12 * var(--u));
+  color: #fff;
+  line-height: .89;
+  white-space: nowrap;
+  transform: rotate(.17deg);
+}
+.hbc__from { font-weight: 600; text-transform: uppercase; }
+.hbc__num { font-family: var(--ff-head); }
+
+/* B: «FROM» + біла плашка з рожевою ціною */
+.hb .hbc__price-w { left: calc(20.05 * var(--u)); top: calc(258.36 * var(--u)); }
+.hb .hbc__price {
+  width: calc(249 * var(--u)); height: calc(66 * var(--u));
+  gap: calc(4.83 * var(--u));
+  padding: 0 calc(11 * var(--u));
+  background: linear-gradient(165.15deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  box-shadow: 0 0 0 calc(3.32 * var(--u)) rgba(255, 59, 107, .31), 0 calc(9.97 * var(--u)) calc(20.93 * var(--u)) rgba(0, 0, 0, .3);
+  letter-spacing: calc(.3867 * var(--u));
+}
+.hb .hbc__from { font-size: max(var(--fmin), calc(19.33 * var(--u))); }
+.hb .hbc__box {
+  display: block; text-align: center;
+  width: calc(127 * var(--u)); height: calc(50 * var(--u)); line-height: calc(50 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: #fff; color: #000;
+}
+.hb .hbc__num { font-size: calc(43.5 * var(--u)); color: var(--accent); }
+.hb .hbc__per { font-size: max(var(--fmin), calc(16.92 * var(--u))); }
+
+/* C: дві строки, усе біле */
+.hc .hbc__price-w { left: calc(32.11 * var(--u)); top: calc(242.6 * var(--u)); }
+.hc .hbc__price {
+  display: block;
+  width: calc(192.15 * var(--u));
+  padding: calc(10.01 * var(--u)) calc(28 * var(--u));
+  border-radius: calc(13.56 * var(--u));
+  background: linear-gradient(157.65deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  box-shadow: 0 0 0 calc(3.75 * var(--u)) rgba(255, 59, 107, .31), 0 calc(11.26 * var(--u)) calc(23.65 * var(--u)) rgba(0, 0, 0, .3);
+  letter-spacing: calc(.4 * var(--u));
+}
+.hc .hbc__from { display: block; font-size: max(var(--fmin), calc(20.02 * var(--u))); }
+.hc .hbc__line { display: block; }
+.hc .hbc__num { font-size: calc(45.05 * var(--u)); }
+.hc .hbc__per { font-size: max(var(--fmin), calc(17.52 * var(--u))); }
+
+/* ---------- Фото (вирізки з маскою; маска запечена в альфу WebP) ------- */
+.hbc__photo img { width: 100%; height: 100%; }
+.hb .hbc__photo { z-index: 3; left: calc(117 * var(--u)); top: calc(64.41 * var(--u)); width: calc(328 * var(--u)); height: calc(410.18 * var(--u)); }
+.hc .hbc__photo { z-index: 3; left: calc(86 * var(--u)); top: 0; width: calc(304 * var(--u)); height: calc(717 * var(--u)); }
+
+/* ---------- Еліпси (мобайл) ------------------------------------------- */
+.hbc__blur { z-index: 4; left: calc(-329 * var(--u)); top: calc(342 * var(--u)); width: calc(1037 * var(--u)); height: calc(271 * var(--u)); pointer-events: none; }
+.hc .hbc__blur { top: calc(353 * var(--u)); }
+
+/* Скляний еліпс (Figma GLASS). Chromium не застосовує backdrop-filter до повернутого елемента,
+   тому скло = неповернутий бокс з clip-path (повернутий еліпс полігоном), а світлий край — окремий .hbc__rim */
+.hbc__glass {
+  z-index: 5;
+  left: calc(-178.69 * var(--u)); top: calc(372.53 * var(--u));
+  width: calc(687.22 * var(--u)); height: calc(664.25 * var(--u));
+  clip-path: polygon(95.72% 72.07%, 93.79% 75.90%, 91.52% 79.52%, 88.93% 82.93%, 86.05% 86.08%, 82.89% 88.96%, 79.48% 91.55%, 75.85% 93.81%, 72.02% 95.75%, 68.03% 97.33%, 63.89% 98.56%, 59.65% 99.41%, 55.34% 99.89%, 50.99% 99.99%, 46.63% 99.71%, 42.29% 99.05%, 38.02% 98.02%, 33.83% 96.62%, 29.77% 94.87%, 25.86% 92.77%, 22.14% 90.35%, 18.62% 87.63%, 15.35% 84.61%, 12.34% 81.34%, 9.62% 77.82%, 7.20% 74.09%, 5.11% 70.18%, 3.36% 66.12%, 1.97% 61.93%, 0.94% 57.66%, 0.29% 53.32%, 0.01% 48.96%, 0.11% 44.61%, 0.60% 40.30%, 1.46% 36.06%, 2.69% 31.93%, 4.28% 27.93%, 6.21% 24.10%, 8.48% 20.48%, 11.07% 17.07%, 13.95% 13.92%, 17.11% 11.04%, 20.52% 8.45%, 24.15% 6.19%, 27.98% 4.25%, 31.97% 2.67%, 36.11% 1.44%, 40.35% 0.59%, 44.66% 0.11%, 49.01% 0.01%, 53.37% 0.29%, 57.71% 0.95%, 61.98% 1.98%, 66.17% 3.38%, 70.23% 5.13%, 74.14% 7.23%, 77.86% 9.65%, 81.38% 12.37%, 84.65% 15.39%, 87.66% 18.66%, 90.38% 22.18%, 92.80% 25.91%, 94.89% 29.82%, 96.64% 33.88%, 98.03% 38.07%, 99.06% 42.34%, 99.71% 46.68%, 99.99% 51.04%, 99.89% 55.39%, 99.40% 59.70%, 98.54% 63.94%, 97.31% 68.07%);
+  background: var(--hbc-glass-bg);
+  -webkit-backdrop-filter: blur(calc(30 * var(--u)));
+  backdrop-filter: blur(calc(30 * var(--u)));
+  pointer-events: none;
+}
+.hc .hbc__glass { top: calc(383.53 * var(--u)); }
+.hbc__rim {
+  z-index: 5;
+  left: calc(-181.82 * var(--u)); top: calc(375.8 * var(--u));
+  width: calc(693.48 * var(--u)); height: calc(657.72 * var(--u));
+  border-radius: 50%;
+  transform: rotate(25.01deg);
+  box-shadow: inset 0 calc(1.5 * var(--u)) calc(1 * var(--u)) rgba(255, 255, 255, .85), inset 0 calc(10 * var(--u)) calc(16 * var(--u)) rgba(255, 255, 255, .35);
+  pointer-events: none;
+}
+.hc .hbc__rim { top: calc(386.8 * var(--u)); }
+[data-theme="dark"] .hbc__rim {
+  box-shadow: inset 0 calc(1.2 * var(--u)) calc(1 * var(--u)) rgba(255, 255, 255, .45), inset 0 calc(10 * var(--u)) calc(16 * var(--u)) rgba(255, 255, 255, .05);
+}
+
+/* ---------- Текст (мобайл: елементи розкладені по кадру) --------------- */
+.hbc__copy { position: static; }
+.hbc__copy > * { position: absolute; }
+
+.hbc__title {
+  font-family: var(--ff-head);
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.hbc__the { color: var(--hbc-the); }
+.hbc__sub { font-style: italic; transform: rotate(-.21deg); transform-origin: 0 0; }
+
+.hb .hbc__title {
+  z-index: 2;
+  left: calc(25 * var(--u)); top: calc(23 * var(--u)); width: calc(340 * var(--u));
+  text-align: center;
+  font-size: calc(70 * var(--u)); line-height: calc(84 * var(--u)); letter-spacing: calc(.7 * var(--u));
+}
+.hb .hbc__sub {
+  z-index: 9;
+  left: calc(20 * var(--u)); top: calc(209.4 * var(--u)); width: calc(187.42 * var(--u));
+  font-size: max(var(--fmin), calc(14.9 * var(--u))); line-height: calc(19.28 * var(--u)); letter-spacing: calc(-.2235 * var(--u));
+}
+.hc .hbc__title {
+  z-index: 9;
+  left: calc(25 * var(--u)); top: calc(23 * var(--u));
+  font-size: calc(75 * var(--u)); line-height: calc(90 * var(--u)); letter-spacing: calc(.75 * var(--u));
+}
+.hc .hbc__sub {
+  z-index: 9;
+  left: calc(25 * var(--u)); top: calc(104.85 * var(--u)); width: calc(232 * var(--u));
+  font-size: max(var(--fmin), calc(18 * var(--u))); line-height: calc(19.28 * var(--u)); letter-spacing: calc(-.27 * var(--u));
+}
+
+/* Плашка «Starts December 8» (мобайл: праворуч від напису, виходить за край) */
+.hbc__pill {
+  z-index: 8;
+  left: calc(262 * var(--u)); top: calc(414 * var(--u));
+  width: calc(238 * var(--u));
+  display: flex; align-items: center; gap: calc(8 * var(--u));
+  padding: calc(10 * var(--u)) calc(14 * var(--u));
+  border: max(1px, calc(1 * var(--u))) solid var(--accent);
+  border-radius: calc(100 * var(--u));
+  background: var(--hbc-pill-bg);
+  -webkit-backdrop-filter: blur(calc(3.65 * var(--u)));
+  backdrop-filter: blur(calc(3.65 * var(--u)));
+  box-shadow: 0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, .15);
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: calc(18 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 699.98px) { [data-theme="dark"] .hb .hbc__pill { left: calc(259 * var(--u)); } }
+.hc .hbc__pill { top: calc(425 * var(--u)); }
+.hbc__cal { flex: none; width: calc(14.12 * var(--u)); height: calc(15 * var(--u)); color: var(--accent); }
+
+/* CTA */
+.hbc__ctas { z-index: 6; left: calc(20 * var(--u)); top: calc(512 * var(--u)); width: calc(350 * var(--u)); display: flex; }
+.hc .hbc__ctas { top: calc(523 * var(--u)); }
+@media (max-width: 699.98px) { [data-theme="dark"] .hc .hbc__ctas { left: calc(24 * var(--u)); top: calc(512 * var(--u)); width: calc(342 * var(--u)); } }
+.hbc__btn {
+  height: calc(57 * var(--u));
+  padding: 0 calc(24 * var(--u));
+  gap: calc(14 * var(--u));
+  font-size: max(var(--fmin), calc(20 * var(--u)));
+  line-height: 1.4;
+}
+.hbc__ctas .hbc__btn:first-child { width: 100%; background: linear-gradient(170.75deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%); }
+.hbc__arrow { flex: none; width: calc(16.7 * var(--u)); height: calc(12.52 * var(--u)); margin-inline: calc(-.85 * var(--u)); }
+
+/* Плитки (мобайл) */
+.hbc__tiles {
+  z-index: 6;
+  left: calc(26 * var(--u)); top: calc(583 * var(--u));
+  display: flex; gap: calc(4 * var(--u));
+}
+.hc .hbc__tiles { top: calc(594 * var(--u)); }
+[data-theme="dark"] .hc .hbc__tiles { top: calc(583 * var(--u)); }
+.hbc__tile {
+  width: calc(110 * var(--u)); min-height: calc(94 * var(--u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(8 * var(--u));
+  padding: calc(6 * var(--u)) calc(4 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: var(--hbc-tile);
+  text-align: center;
+}
+.hbc__tile--alt { background: var(--hbc-tile-alt); }
+.hbc__tile-t {
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: max(calc(var(--fmin) * 1.08), calc(15 * var(--u)));
+  white-space: nowrap;
+}
+.hbc__ic {
+  position: relative; flex: none;
+  width: calc(30 * var(--u)); height: calc(30 * var(--u));
+  border-radius: 50%;
+  background: var(--grad-135);
+  overflow: hidden;
+}
+.hbc__ic img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.hbc__ic .hbc__ic-book { left: calc(5 * var(--u)); top: calc(7.1 * var(--u)); width: calc(20 * var(--u)); height: calc(15.79 * var(--u)); }
+
+/* ---------- Напис «plan for every week of your pregnancy» + мазок ----- */
+.hbc__script { z-index: 7; left: 0; top: 0; width: 0; height: 0; }
+.hbc__script > * { position: absolute; }
+.hbc__brush { pointer-events: none; }
+.hbc__brush--m { left: calc(90.59 * var(--u)); top: calc(461.53 * var(--u)); width: calc(192.08 * var(--u)); height: calc(45.48 * var(--u)); }
+[data-theme="dark"] .hb .hbc__brush--m { top: calc(460.53 * var(--u)); }
+.hc .hbc__brush--m { top: calc(468.53 * var(--u)); }
+[data-theme="dark"] .hc .hbc__brush--m { left: calc(93.59 * var(--u)); top: calc(466.53 * var(--u)); }
+.hbc__script-t {
+  left: calc(42.15 * var(--u)); top: calc(401.84 * var(--u));
+  width: calc(212.45 * var(--u));
+  font-family: var(--ff-script); font-style: italic;
+  font-size: calc(30 * var(--u));
+  line-height: .89;
+  letter-spacing: calc(-.45 * var(--u));
+  white-space: nowrap;
+  transform: rotate(-.21deg);
+}
+.hc .hbc__script-t { top: calc(412.84 * var(--u)); }
+
+/* ---------- Картка «24 | Week 24 of 40» (тільки десктоп) -------------- */
+.hbc__ring-wrap { z-index: 9; }
+.hbc__ring-card {
+  display: flex; align-items: center;
+  gap: calc(14.21 * var(--u));
+  width: calc(241.94 * var(--u)); height: calc(67.51 * var(--u));
+  padding: calc(14.21 * var(--u)) calc(24.87 * var(--u));
+  border-radius: calc(100 * var(--u));
+  background: #fff;
+  color: #000;
+  box-shadow: 0 calc(15.99 * var(--u)) calc(33.58 * var(--u)) rgba(0, 0, 0, .14);
+  transform: rotate(-3.33deg);
+}
+.hbc__ring { position: relative; flex: none; width: calc(54.98 * var(--u)); height: calc(54.98 * var(--u)); }
+.hbc__ring svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 5.498; }
+.hbc__ring-track { stroke: rgba(20, 16, 15, .2); }
+.hbc__ring-bar { stroke: var(--accent); }
+.hbc__ring-num {
+  position: absolute; left: calc(16.85 * var(--u)); top: calc(13.3 * var(--u));
+  font-family: var(--ff-head); font-size: calc(28.38 * var(--u)); line-height: 1;
+  letter-spacing: calc(.5675 * var(--u));
+}
+.hbc__ring-t {
+  font-family: var(--ff-head); font-size: calc(28.43 * var(--u)); line-height: 1;
+  letter-spacing: calc(.5685 * var(--u)); text-transform: uppercase; white-space: nowrap;
+}
+
+/* =====================================================================
+   Десктоп 1440
+   ===================================================================== */
+@media (min-width: 700px) {
+  .hbc { --hbc-glass-bg: rgba(255, 255, 255, .34); }
+  [data-theme="dark"] .hb { --hbc-glass-bg: rgba(74, 74, 74, .24); }
+  [data-theme="dark"] .hc { --hbc-glass-bg: rgba(36, 36, 36, .24); }
+
+  .hbc__wrap { height: calc(788 * var(--u)); }
+
+  /* темний фон: Figma radial (#540221 → #000) з матрицею 47.05 0 63.614 182.55 −52.5 394 */
+  .hbc__radial {
+    left: calc(-10 * var(--u)); top: calc(-10 * var(--u));
+    width: calc(20 * var(--u)); height: calc(20 * var(--u));
+    background: radial-gradient(circle closest-side, #540221 0%, #2a0111 50%, #150008 75%, #0b0004 87.5%, #000 100%);
+    transform: translate(calc(-52.5 * var(--u)), calc(394 * var(--u))) matrix(47.05, 0, 63.614, 182.55, 0, 0);
+    pointer-events: none;
+  }
+  .hbc__room { left: calc(-314.4 * var(--u)); top: 0; width: calc(2068.8 * var(--u)); height: calc(861.82 * var(--u)); }
+  .hbc__glow { left: calc(366.97 * var(--u)); top: calc(-252 * var(--u)); width: calc(1430.87 * var(--u)); height: calc(1393.64 * var(--u)); pointer-events: none; }
+  .hc .hbc__glow { left: calc(333.97 * var(--u)); top: calc(-234 * var(--u)); }
+  .hbc__wave { z-index: 3; left: calc(-651 * var(--u)); top: calc(437.97 * var(--u)); width: calc(4060.99 * var(--u)); height: calc(615.03 * var(--u)); pointer-events: none; }
+  .hc .hbc__wave { z-index: 0; }
+
+  /* Ціна */
+  .hbc__price-w { z-index: 1; }
+  .hb .hbc__price-w { left: calc(727.25 * var(--u)); top: calc(344.34 * var(--u)); }
+  .hb .hbc__price {
+    flex-direction: column; align-items: flex-start;
+    width: calc(479.05 * var(--u)); height: auto;
+    gap: calc(9.3 * var(--u));
+    padding: calc(17.05 * var(--u)) calc(21.16 * var(--u));
+    border-radius: calc(23.09 * var(--u));
+    background: linear-gradient(160.19deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+    box-shadow: 0 0 0 calc(6.39 * var(--u)) rgba(255, 59, 107, .31), 0 calc(19.18 * var(--u)) calc(40.27 * var(--u)) rgba(0, 0, 0, .3);
+    letter-spacing: calc(.7439 * var(--u));
+  }
+  .hb .hbc__from { font-size: max(var(--fmin), calc(37.2 * var(--u))); }
+  .hb .hbc__box { width: calc(244.34 * var(--u)); height: calc(96.2 * var(--u)); line-height: calc(96.2 * var(--u)); border-radius: calc(23.09 * var(--u)); }
+  .hb .hbc__num { font-size: calc(83.69 * var(--u)); }
+  .hb .hbc__per { font-size: max(var(--fmin), calc(32.55 * var(--u))); }
+
+  .hc .hbc__price-w { left: calc(711.2 * var(--u)); top: calc(362.4 * var(--u)); }
+  .hc .hbc__price {
+    width: calc(328.88 * var(--u));
+    padding: calc(17.13 * var(--u)) calc(30 * var(--u));
+    border-radius: calc(23.21 * var(--u));
+    background: linear-gradient(157.64deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+    box-shadow: 0 0 0 calc(6.43 * var(--u)) rgba(255, 59, 107, .31), 0 calc(19.28 * var(--u)) calc(40.48 * var(--u)) rgba(0, 0, 0, .3);
+    letter-spacing: calc(.6853 * var(--u));
+  }
+  .hc .hbc__from { font-size: max(var(--fmin), calc(34.27 * var(--u))); }
+  .hc .hbc__num { font-size: calc(77.1 * var(--u)); }
+  .hc .hbc__per { font-size: max(var(--fmin), calc(29.98 * var(--u))); }
+
+  /* Фото */
+  .hb .hbc__photo { z-index: 2; left: calc(839 * var(--u)); top: calc(82 * var(--u)); width: calc(580.54 * var(--u)); height: calc(706 * var(--u)); }
+  .hc .hbc__photo { z-index: 2; left: calc(784 * var(--u)); top: 0; width: calc(644.83 * var(--u)); height: calc(788 * var(--u)); }
+
+  /* Колонка тексту: x 56, y 163.61, ширина 714, gap 24 */
+  .hbc__copy {
+    position: absolute; z-index: 4;
+    left: calc(56 * var(--u)); top: calc(163.61 * var(--u));
+    width: calc(714 * var(--u));
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: calc(24 * var(--u));
+  }
+  .hbc__copy > *, .hb .hbc__copy > *, .hc .hbc__copy > * { position: relative; left: auto; top: auto; z-index: auto; width: auto; }
+
+  .hbc__pill {
+    padding: calc(4 * var(--u)) calc(14 * var(--u));
+    border-color: var(--ink);
+    background: rgba(216, 212, 212, .05);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    font-size: max(var(--fmin), calc(16 * var(--u)));
+    line-height: max(calc(var(--fmin) * 1.4), calc(23 * var(--u)));
+  }
+  .hbc__cal { color: currentColor; }
+
+  /* Заголовок у Figma — контур (Union 438.75×75.1); текстовий блок 100px/120 зсунутий на −22.7 */
+  .hbc .hbc__title {
+    text-align: left;
+    font-size: calc(100 * var(--u));
+    line-height: calc(120 * var(--u));
+    letter-spacing: calc(1 * var(--u));
+    margin: calc(-24.7 * var(--u)) 0 calc(-20.2 * var(--u)) calc(-1 * var(--u));
+  }
+  .hbc .hbc__the { color: inherit; }
+  .hbc .hbc__sub {
+    margin-top: calc(-14.39 * var(--u));
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+    line-height: calc(40.43 * var(--u));
+    letter-spacing: calc(-.36 * var(--u));
+    white-space: nowrap;
+  }
+
+  .hbc__ctas { gap: calc(14 * var(--u)); }
+  .hbc__btn { min-width: calc(207 * var(--u)); padding: 0 calc(32 * var(--u)); }
+  .hbc__ctas .hbc__btn:first-child { width: auto; background: var(--grad); }
+  .hbc__btn--ghost { background: var(--hbc-ghost); color: var(--ink); -webkit-backdrop-filter: blur(calc(30 * var(--u))); backdrop-filter: blur(calc(30 * var(--u))); }
+
+  .hbc__chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--u)) calc(24 * var(--u)); } /* на 700–1000 (текст ≥12px) пункти переносяться */
+  [data-theme="dark"] .hbc__chips { column-gap: calc(14 * var(--u)); }
+  [data-theme="dark"] .hc .hbc__chip--lessons { order: -1; }
+  .hbc__chip {
+    display: flex; align-items: center; gap: calc(8 * var(--u));
+    padding: calc(4 * var(--u)) calc(8 * var(--u));
+    border-radius: calc(12 * var(--u));
+    font-size: max(var(--fmin), calc(16 * var(--u)));
+    line-height: max(calc(var(--fmin) * 1.25), calc(15 * var(--u)));
+    white-space: nowrap;
+  }
+
+  .hbc__glass, .hc .hbc__glass {
+    left: calc(-61.52 * var(--u)); top: calc(533.54 * var(--u)); /* контур Figma — не ідеальний еліпс, верхній край нижче на 4 */
+    width: calc(1093.84 * var(--u)); height: calc(731.71 * var(--u));
+    clip-path: polygon(99.34% 69.32%, 98.45% 73.27%, 97.19% 77.04%, 95.57% 80.60%, 93.60% 83.93%, 91.30% 87.00%, 88.69% 89.79%, 85.78% 92.28%, 82.60% 94.44%, 79.18% 96.27%, 75.53% 97.75%, 71.68% 98.86%, 67.67% 99.60%, 63.53% 99.96%, 59.28% 99.94%, 54.96% 99.55%, 50.61% 98.77%, 46.25% 97.62%, 41.92% 96.12%, 37.65% 94.26%, 33.47% 92.06%, 29.42% 89.54%, 25.53% 86.72%, 21.82% 83.63%, 18.33% 80.27%, 15.08% 76.69%, 12.09% 72.91%, 9.40% 68.94%, 7.01% 64.84%, 4.95% 60.62%, 3.23% 56.32%, 1.87% 51.98%, 0.87% 47.61%, 0.25% 43.27%, 0.00% 38.98%, 0.14% 34.77%, 0.66% 30.68%, 1.55% 26.73%, 2.81% 22.96%, 4.43% 19.40%, 6.40% 16.07%, 8.70% 13.00%, 11.31% 10.21%, 14.22% 7.72%, 17.40% 5.56%, 20.82% 3.73%, 24.47% 2.25%, 28.32% 1.14%, 32.33% 0.40%, 36.47% 0.04%, 40.72% 0.06%, 45.04% 0.45%, 49.39% 1.23%, 53.75% 2.38%, 58.08% 3.88%, 62.35% 5.74%, 66.53% 7.94%, 70.58% 10.46%, 74.47% 13.28%, 78.18% 16.37%, 81.67% 19.73%, 84.92% 23.31%, 87.91% 27.09%, 90.60% 31.06%, 92.99% 35.16%, 95.05% 39.38%, 96.77% 43.68%, 98.13% 48.02%, 99.13% 52.39%, 99.75% 56.73%, 100.00% 61.02%, 99.86% 65.23%);
+  }
+  .hbc__rim, .hc .hbc__rim {
+    left: calc(-72.54 * var(--u)); top: calc(546.62 * var(--u));
+    width: calc(1115.88 * var(--u)); height: calc(697.63 * var(--u));
+    transform: translateY(calc(4 * var(--u))) rotate(14.68deg);
+    box-shadow: inset 0 calc(1.5 * var(--u)) calc(.5 * var(--u)) rgba(255, 255, 255, .42);
+  }
+  [data-theme="dark"] .hbc__rim { box-shadow: inset 0 calc(1.5 * var(--u)) calc(.5 * var(--u)) rgba(255, 255, 255, .16); }
+
+  .hbc__script { z-index: 6; }
+  .hbc__brush--d { left: calc(281.97 * var(--u)); top: calc(679.74 * var(--u)); width: calc(429.24 * var(--u)); height: calc(131.99 * var(--u)); }
+  .hbc__script-t, .hc .hbc__script-t {
+    left: calc(143.33 * var(--u)); top: calc(584.34 * var(--u));
+    width: calc(474.9 * var(--u));
+    font-size: calc(67.06 * var(--u));
+    letter-spacing: calc(-1.006 * var(--u));
+  }
+
+  .hbc__ring-wrap { z-index: 7; left: calc(625.75 * var(--u)); top: calc(619.97 * var(--u)); }
+}

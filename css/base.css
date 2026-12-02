@@ -1,0 +1,171 @@
+/* =====================================================================
+   The Bump Club — base.css
+   Одиниці, теми, типографіка, кнопки, анімації-утиліти.
+   ---------------------------------------------------------------------
+   ОДИНИЦЯ --u = 1 px макета поточного брейкпоінта.
+     Мобайл  (< 700px): макет 390, гумово від 320 до 700  → --u = W/390
+     Десктоп (≥ 700px): макет 1440, гумово до 1440       → --u = W/1440
+     > 1440: --u = 1px, контент 1440 по центру, фони секцій на всю ширину.
+   Будь-який розмір з Figma пишемо як calc(N * var(--u)).
+   Шрифт: font-size: max(var(--fmin), calc(N * var(--u)))  — мінімум 12px.
+   ===================================================================== */
+
+:root {
+  --vw: 100vw;                       /* js/core.js ставить точну ширину без скролбару */
+  --W: 390;                          /* ширина макета поточного брейкпоінта */
+  --u: calc(clamp(320px, var(--vw), 700px) / 390);
+  --fmin: 12px;
+
+  --ff-head: 'League Gothic', 'Oswald', Impact, sans-serif;
+  --ff-body: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+  --ff-script: 'Instrument Serif', Georgia, serif;
+
+  --accent: #ff0062;                 /* Figma: Acent / Colorоснова */
+  --grad-1: #ea1f6d;
+  --grad-2: #8e0c3e;
+  --grad-3: #570727;
+  --grad: linear-gradient(164.6deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  --grad-135: linear-gradient(135deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  --btn-shadow: 0 calc(4 * var(--u)) calc(10.8 * var(--u)) rgba(219, 11, 62, .38);
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+
+@media (min-width: 700px) {
+  :root {
+    --W: 1440;
+    --u: calc(min(var(--vw), 1440px) / 1440);
+  }
+}
+
+/* ---------- Теми ----------------------------------------------------
+   html[data-theme="light"] — біла версія, html[data-theme="dark"] — темно-червона.
+   Значення з Figma-змінних (Primary / Secondary міняються місцями).          */
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --ink: #000000;          /* Figma: Secondary */
+  --inv: #ffffff;          /* Figma: Primary   */
+  --faq: #f3f3f3;
+  --line: rgba(20, 16, 15, .10);
+  --line2: rgba(20, 16, 15, .20);
+  --glass: rgba(147, 147, 147, .05);
+  --btn2: rgba(255, 255, 255, .16);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --ink: #ffffff;
+  --inv: #000000;
+  --faq: #232323;
+  --line: rgba(255, 255, 255, .10);
+  --line2: rgba(255, 255, 255, .20);
+  --glass: rgba(147, 147, 147, .05);
+  --btn2: rgba(255, 255, 255, .16);
+  color-scheme: dark;
+}
+
+/* Елементи тільки для однієї теми / одного брейкпоінта */
+[data-theme="light"] .dark-only,
+[data-theme="dark"] .light-only { display: none !important; }
+
+@media (max-width: 699.98px) { .d-only { display: none !important; } }
+@media (min-width: 700px)    { .m-only { display: none !important; } }
+
+/* ---------- Reset ---------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: 1.25;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color .45s var(--ease), color .45s var(--ease);
+}
+img, svg, video, picture { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; line-height: inherit; }
+b, strong { font-weight: 700; }
+
+/* ---------- Каркас ---------------------------------------------------
+   .page  — уся сторінка (overflow-x: clip, щоб декор за межами не давав скролу)
+   .sec   — секція, фон на всю ширину
+   .wrap  — колонка ширини макета (390 або 1440 одиниць), position: relative     */
+.page { position: relative; overflow-x: clip; }
+.sec  { position: relative; width: 100%; }
+.wrap { position: relative; width: calc(var(--W) * var(--u)); margin-inline: auto; }
+
+/* ---------- Типографіка (повторювані стилі Figma) -------------------- */
+.t-head   { font-family: var(--ff-head); font-weight: 400; text-transform: uppercase; line-height: 1; }
+.t-script { font-family: var(--ff-script); font-style: italic; font-weight: 400; }
+.t-accent { color: var(--accent); }
+
+/* ---------- Кнопки ----------------------------------------------------
+   .btn — малиновий градієнт (Figma «Btn»), .btn--ghost — скляна біла.
+   Розмір задає секція (height / padding / font-size).                        */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: calc(14 * var(--u));
+  border-radius: calc(111 * var(--u));
+  background: var(--grad);
+  color: #fff;
+  font-family: var(--ff-body); font-weight: 700; white-space: nowrap;
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(10.8 * var(--u)) rgba(219, 11, 62, .38));
+  transition: transform .25s var(--ease), filter .25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { transform: translateY(calc(-2 * var(--u))); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn--ghost {
+  background: var(--btn2);
+  color: var(--ink);
+  filter: none;
+  box-shadow: 0 calc(4 * var(--u)) calc(12.7 * var(--u)) rgba(0, 0, 0, .25);
+}
+.btn__arrow { width: calc(15 * var(--u)); height: auto; flex: none; }
+
+/* ---------- Анімації з коментарів дизайнерки -------------------------
+   «баунс»     → .anim-bounce   (CTA підстрибує з паузою)
+   «літає»     → .anim-float    (плашки плавно гойдаються; --fd = затримка, --fa = амплітуда)
+   «лічильник» → [data-count]   (js/core.js)
+   «стрілка появляється зліва направо / зверху вниз» → .anim-draw-x / .anim-draw-y
+   Стрічка WEEK BY WEEK рухається від скролу → [data-strip] (js/core.js)          */
+@keyframes bc-bounce {
+  0%, 62%, 100% { transform: translateY(0); }
+  70% { transform: translateY(calc(-9 * var(--u))); }
+  78% { transform: translateY(0); }
+  85% { transform: translateY(calc(-4 * var(--u))); }
+  92% { transform: translateY(0); }
+}
+.anim-bounce { animation: bc-bounce 2.6s var(--ease-io) infinite; will-change: transform; }
+.anim-bounce:hover { animation-play-state: paused; }
+
+@keyframes bc-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(var(--fa, -10) * var(--u)); }
+}
+.anim-float { animation: bc-float var(--fdur, 4.2s) ease-in-out var(--fd, 0s) infinite; }
+
+/* Стрілки, що «малюються»: клас .is-in додає js/core.js, коли елемент у кадрі */
+.anim-draw-x { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s var(--ease) var(--dd, 0s); }
+.anim-draw-y { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease) var(--dd, 0s); }
+.anim-draw-x.is-in, .anim-draw-y.is-in { clip-path: inset(0 0 0 0); }
+
+/* Стрічка: трек рухається через transform з js/core.js */
+[data-strip] { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-bounce, .anim-float { animation: none; }
+  .anim-draw-x, .anim-draw-y { clip-path: none; transition: none; }
+  html { scroll-behavior: auto; }
+}

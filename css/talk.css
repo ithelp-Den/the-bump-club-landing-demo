@@ -1,0 +1,375 @@
+/* =====================================================================
+   «REAL TALK WITH WOMEN on the same path» — .rt  (#community)
+   Figma: десктоп 116:11657 (світла) / 136:19603 (темна),
+          мобайл  133:17036 (світла) / 121:14160 (темна)
+   Мобайл має інший заголовок («You don’t have to figure it all out alone»,
+   як у світлому мобільному макеті) і інші тексти карток (.m-only / .d-only).
+   Темна десктопна: світлі картки як у світлій; темна мобільна: червоні картки.
+   ===================================================================== */
+.rt {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.rt__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: calc(2 * var(--u)) 0 0;
+}
+
+/* ---------- Заголовок ------------------------------------------------- */
+.rt__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(14 * var(--u));
+  width: calc(298 * var(--u));
+  margin: 0 calc(24 * var(--u)) calc(32 * var(--u));
+}
+.rt__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  border: 1px solid var(--accent);
+  border-radius: 10000px;
+  background: rgba(255, 255, 255, .25);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: normal;
+  min-height: calc(30.6 * var(--u));
+}
+.rt__dot {
+  flex: none;
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: var(--accent);
+}
+.rt__title {
+  width: calc(310 * var(--u));
+  font-size: max(var(--fmin), calc(42 * var(--u)));
+  line-height: .92;
+  letter-spacing: .01em;
+}
+.rt__script {
+  font-size: 1em;
+  line-height: 0;          /* рядок задає League Gothic (.92), Instrument Serif не розсуває його */
+  letter-spacing: -.015em;
+  text-transform: none;
+}
+
+/* ---------- Сітка карток ---------------------------------------------- */
+.rt__grid {
+  display: grid;
+  grid-template-columns: calc(342 * var(--u));
+  grid-template-areas: "share" "cards" "nomen";
+  row-gap: calc(32 * var(--u));
+  margin: 0 calc(24 * var(--u));
+}
+
+/* «Some days you want…» */
+.rt__share {
+  grid-area: share;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(127 * var(--u));
+  padding: calc(15 * var(--u)) 0 calc(17 * var(--u)) calc(23.05 * var(--u));
+}
+.rt__share::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(.29 * var(--u));
+  bottom: calc(1.71 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: linear-gradient(180deg, rgba(255, 183, 172, .5) 0%, #fffafc 100%);
+}
+.rt__share-text {
+  position: relative;
+  width: calc(209 * var(--u));
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: max(calc(var(--fmin) * 1.19), calc(19 * var(--u)));
+}
+.rt__share-photo {
+  position: absolute;
+  left: calc(191 * var(--u));
+  top: calc(-48.71 * var(--u));
+  width: calc(153 * var(--u));
+  height: calc(176 * var(--u));
+  border-radius: calc(16.2 * var(--u));
+  overflow: hidden;
+  pointer-events: none;
+}
+.rt__share-photo img {
+  position: absolute;
+  max-width: none;
+  left: calc(-63 * var(--u));
+  top: calc(-68 * var(--u));
+  width: calc(250 * var(--u));
+  height: calc(376 * var(--u));
+}
+
+/* Три картки з фото */
+.rt__cards {
+  grid-area: cards;
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--u));
+}
+.rt__card {
+  position: relative;
+  display: flex;
+  min-height: calc(113 * var(--u));
+  border-radius: calc(12 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+}
+.rt__card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  background: linear-gradient(161.72deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+}
+.rt__img { position: absolute; max-width: none; }
+.rt__img--group { left: 57.82%; top: 11.19%; width: 52.44%; height: 88.39%; }
+.rt__img--logo  { left: 64%; top: .69%; width: 36%; height: 19.76%; z-index: 1; }
+.rt__img--bump  { left: -4.41%; top: 9.09%; width: 40.86%; height: 92.74%; }
+.rt__img--cur   { left: 73.1%; top: 0; width: 26.9%; height: 100%; }   /* кроп експорту Figma (у Figma фото повернуте) */
+
+.rt__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(3 * var(--u));
+  width: calc(218 * var(--u));
+  padding: calc(11 * var(--u)) calc(10 * var(--u)) calc(7 * var(--u)) calc(14 * var(--u));   /* Figma 14/10, текст трохи виходить за панель */
+  border-radius: calc(12 * var(--u));
+  background: linear-gradient(118.88deg, #fcd3e3 22.603%, #fff 96.527%);
+  box-shadow: calc(-9 * var(--u)) 0 calc(9.6 * var(--u)) rgba(0, 0, 0, .08);
+  color: #000;
+}
+.rt__card--bump .rt__panel { margin-left: auto; }
+.rt__card--cur .rt__panel { width: calc(236 * var(--u)); }
+.rt__card-title,
+.rt__card-text,
+.rt__card-tags { opacity: .8; line-height: normal; }
+.rt__card-title { font-weight: 700; font-size: max(var(--fmin), calc(16 * var(--u))); }
+.rt__card-text { font-size: max(var(--fmin), calc(16 * var(--u))); max-width: calc(190 * var(--u)); }
+.rt__card--cur .rt__card-text { max-width: calc(217 * var(--u)); }
+.rt__card-tags { font-size: max(var(--fmin), calc(12 * var(--u))); }
+
+/* NO MEN ALLOWED */
+.rt__nomen {
+  grid-area: nomen;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(147 * var(--u));
+  padding: calc(24 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(24 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(156.74deg, #a30c46 0%, #570727 100%);
+  box-shadow: calc(-9 * var(--u)) 0 calc(9.6 * var(--u)) rgba(0, 0, 0, .08);
+  color: #fff;
+}
+.rt__nomen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(170.73deg, #550524 20.798%, rgba(85, 5, 36, 0) 41.592%, rgba(85, 5, 36, 0) 71.367%, #550524 91.391%);
+}
+.rt__nomen-img {
+  position: absolute;
+  z-index: -2;
+  max-width: none;
+  left: 56.74%;
+  top: -5.55%;
+  width: 51.08%;
+  height: 118.84%;
+  opacity: .75;
+}
+.rt__nomen-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  width: max(calc(259.136 * var(--u)), 16.2em);   /* на 700–1000 текст 12px не ламає рядок «If a man gets» */
+}
+.rt__nomen-title {
+  font-size: max(var(--fmin), calc(40 * var(--u)));
+  line-height: .95;
+}
+.rt__nomen-desc {
+  opacity: .9;
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: 1.4;
+}
+.rt__nomen-desc b { font-weight: 800; }
+
+/* ---------- Стрічка фото (маска-градієнт зверху і знизу) -------------- */
+.rt__strip {
+  position: relative;
+  width: 100%;
+  height: calc(186 * var(--u));
+  margin-top: calc(-3 * var(--u));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34.21%, #000 83.52%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 34.21%, #000 83.52%, transparent 100%);
+}
+.rt__tile {
+  position: absolute;
+  max-width: none;
+  width: calc(140.94 * var(--u));
+  height: calc(95.564 * var(--u));
+}
+.rt__m1 { left: calc(-14.5 * var(--u));   top: calc(-18.06 * var(--u)); }
+.rt__m2 { left: calc(-53 * var(--u));     top: calc(94.95 * var(--u)); }
+.rt__m3 { left: calc(141.57 * var(--u));  top: calc(-18.06 * var(--u)); }
+.rt__m4 { left: calc(102.88 * var(--u));  top: calc(94.95 * var(--u)); }
+.rt__m5 { left: calc(297.63 * var(--u));  top: calc(-18.06 * var(--u)); }
+.rt__m6 { left: calc(258.76 * var(--u));  top: calc(94.95 * var(--u)); }
+.rt__m7 { left: calc(414.64 * var(--u));  top: calc(94.95 * var(--u)); }
+
+/* ---------- Темна, мобайл (121:14160): фон-сяйво, червоні картки ------ */
+@media (max-width: 699.98px) {
+  [data-theme="dark"] .rt {
+    background:
+      radial-gradient(ellipse calc(268.8 * var(--u)) calc(303.7 * var(--u)) at calc(175.5 * var(--u)) calc(365.2 * var(--u)),
+        #540221 0%, #2a0111 50%, #150008 75%, #0b0004 87.5%, #000 100%) no-repeat,
+      #000;
+  }
+  [data-theme="dark"] .rt__chip {
+    background: rgba(57, 57, 57, .25);
+    border-color: rgba(255, 0, 98, .22);
+    color: #fff;
+  }
+  [data-theme="dark"] .rt__share::before { background: linear-gradient(180deg, #610025 0%, rgba(0, 0, 0, 0) 100%); }
+  [data-theme="dark"] .rt__share-text { font-size: max(var(--fmin), calc(17 * var(--u))); }
+  [data-theme="dark"] .rt__panel {
+    background: linear-gradient(151.98deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+    color: #fff;
+  }
+  [data-theme="dark"] .rt__card--due .rt__card-bg {   /* Figma: шар з opacity .27 */
+    background: radial-gradient(ellipse calc(104.1 * var(--u)) calc(68.3 * var(--u)) at calc(277 * var(--u)) calc(25.7 * var(--u)),
+      rgba(234, 31, 109, .13) 0%, rgba(176, 23, 82, .165) 25%, rgba(117, 16, 55, .2) 50%, rgba(59, 8, 27, .235) 75%, rgba(0, 0, 0, .27) 100%);
+  }
+  [data-theme="dark"] .rt__card--bump .rt__card-bg {
+    background: radial-gradient(circle calc(298.6 * var(--u)) at calc(55.5 * var(--u)) calc(28.7 * var(--u)),
+      #ea1f6d 0%, rgba(176, 23, 82, .75) 13.75%, rgba(117, 16, 55, .5) 27.5%, rgba(59, 8, 27, .25) 41.25%, rgba(0, 0, 0, 0) 55%);
+  }
+  [data-theme="dark"] .rt__card--cur .rt__card-bg {
+    background: radial-gradient(ellipse calc(92 * var(--u)) calc(169.2 * var(--u)) at calc(288 * var(--u)) calc(28.1 * var(--u)),
+      rgba(255, 0, 98, .61) 0%, rgba(205, 13, 87, .46) 25%, rgba(154, 27, 76, .3) 50%, rgba(54, 54, 54, 0) 100%);
+  }
+}
+
+/* ---------- Десктоп 1440 ---------------------------------------------- */
+@media (min-width: 700px) {
+  .rt__wrap {
+    align-items: center;
+    padding: calc(22 * var(--u)) 0 calc(5 * var(--u));
+  }
+  .rt__head {
+    width: calc(1031 * var(--u));
+    margin: 0 0 calc(49 * var(--u));
+  }
+  .rt__chip { font-size: max(var(--fmin), calc(16 * var(--u))); line-height: 1.29; }
+  .rt__title {
+    width: auto;
+    white-space: nowrap;
+    font-size: max(var(--fmin), calc(70 * var(--u)));
+  }
+
+  .rt__grid {
+    grid-template-columns: calc(468 * var(--u)) calc(533 * var(--u));
+    grid-template-areas: "share cards" "nomen cards";
+    column-gap: calc(32 * var(--u));
+    margin: 0;
+  }
+
+  .rt__share {
+    align-items: flex-start;
+    min-height: calc(199 * var(--u));
+    padding: calc(29.47 * var(--u)) 0 calc(24 * var(--u)) calc(24.95 * var(--u));
+  }
+  .rt__share::before { left: calc(.5 * var(--u)); right: calc(.5 * var(--u)); top: calc(.16 * var(--u)); bottom: calc(-.16 * var(--u)); }
+  .rt__share-text {
+    width: calc(279 * var(--u));
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+    line-height: 1.14;
+  }
+  .rt__share-photo {
+    left: calc(258 * var(--u));
+    top: calc(-48.68 * var(--u));
+    width: calc(260 * var(--u));
+    height: calc(248 * var(--u));
+  }
+  .rt__share-photo img {
+    left: calc(-78 * var(--u));
+    top: calc(-69 * var(--u));
+    width: calc(334 * var(--u));
+    height: calc(501 * var(--u));
+  }
+
+  .rt__cards {
+    align-self: end;
+    align-items: center;
+    gap: calc(24 * var(--u));
+    width: calc(533 * var(--u));
+    margin-top: calc(-9 * var(--u));
+  }
+  .rt__card { width: calc(509 * var(--u)); }
+  .rt__card--cur { margin-right: calc(24 * var(--u)); }
+  .rt__card-bg { background: linear-gradient(167.48deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%); }
+  .rt__img--logo  { left: 69.25%; top: .72%; width: 30.75%; height: 25.12%; z-index: 0; }
+  .rt__img--group { left: 65.88%; top: .87%; width: 39.87%; height: 100%; z-index: 1; }
+  .rt__img--bump  { left: -.31%; top: 13.35%; width: 28.32%; height: 95.69%; }
+  .rt__img--cur   { left: 74.66%; top: 0; width: 25.34%; height: 100%; }
+
+  .rt__panel {
+    width: auto;
+    background: linear-gradient(132.5deg, #fcd3e3 22.603%, #fff 96.527%);
+  }
+  .rt__card--bump .rt__panel { width: calc(350 * var(--u)); }
+  .rt__card--cur .rt__panel { width: calc(364 * var(--u)); }
+  .rt__card-text { max-width: calc(329 * var(--u)); }
+  .rt__card--bump .rt__card-text { max-width: none; }
+  .rt__card--cur .rt__card-text { max-width: calc(342 * var(--u)); }
+
+  .rt__nomen { background: linear-gradient(162.56deg, #a30c46 0%, #570727 100%); }
+  .rt__nomen::after {
+    background: linear-gradient(173.2deg, #550524 20.798%, rgba(85, 5, 36, 0) 41.592%, rgba(85, 5, 36, 0) 71.367%, #550524 91.391%);
+  }
+  .rt__nomen-img { left: 55.98%; top: -2.08%; width: 39.35%; height: 123.95%; }
+  .rt__nomen-desc { font-size: max(var(--fmin), calc(16 * var(--u))); }
+
+  .rt__strip {
+    height: calc(328 * var(--u));
+    margin-top: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 6.15%, #000 48.66%, #000 84.55%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 6.15%, #000 48.66%, #000 84.55%, transparent 100%);
+  }
+  .rt__tile { width: calc(248.799 * var(--u)); height: calc(168.698 * var(--u)); }
+  .rt__t1  { left: calc(-25.59 * var(--u));  top: calc(-31.99 * var(--u)); }
+  .rt__t2  { left: calc(-93.56 * var(--u));  top: calc(167.51 * var(--u)); }
+  .rt__t3  { left: calc(249.9 * var(--u));   top: calc(-31.99 * var(--u)); }
+  .rt__t4  { left: calc(181.61 * var(--u));  top: calc(167.51 * var(--u)); }
+  .rt__t5  { left: calc(525.4 * var(--u));   top: calc(-31.99 * var(--u)); }
+  .rt__t6  { left: calc(800.73 * var(--u));  top: calc(-30.33 * var(--u)); }
+  .rt__t7  { left: calc(1076 * var(--u));    top: calc(-23 * var(--u)); }
+  .rt__t8  { left: calc(1351.27 * var(--u)); top: calc(-15.67 * var(--u)); }
+  .rt__t9  { left: calc(456.79 * var(--u));  top: calc(167.51 * var(--u)); }
+  .rt__t10 { left: calc(731.96 * var(--u));  top: calc(167.51 * var(--u)); }
+  .rt__t11 { left: calc(1007 * var(--u));    top: calc(164 * var(--u)); }
+  .rt__t12 { left: calc(1282.04 * var(--u)); top: calc(160.49 * var(--u)); }
+
+  [data-theme="dark"] .rt__share::before { background: linear-gradient(180deg, #5a251d 0%, #000 100%); }
+}

@@ -1,0 +1,373 @@
+/* =====================================================================
+   «WORKOUTS FOR YOUR WEEK» — .wo  (#workouts)
+   Figma: десктоп 133:16379 (світла) / 136:19016 (темна),
+          мобайл  116:11118 (світла) / 121:13615 (темна)
+   ===================================================================== */
+.wo {
+  --wo-ink: var(--ink);
+  --wo-tab: #f7f7f7;                 /* плашка над картинкою фічі (мобайл) */
+  --wo-img-border: #fff;
+  --wo-track: rgba(0, 0, 0, .2);
+  --wo-thumb: #000;
+  --wo-dot: #000;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--wo-ink);
+}
+[data-theme="dark"] .wo {
+  --wo-tab: #242424;
+  --wo-track: rgba(255, 255, 255, .2);
+  --wo-thumb: #fff;
+  --wo-dot: #fff;
+  /* мобайл: радіальне світіння з Figma (121:13615) */
+  background:
+    radial-gradient(ellipse calc(268.9 * var(--u)) calc(314.5 * var(--u)) at calc(175.5 * var(--u)) calc(378.2 * var(--u)),
+      #540221 0%, #2a0111 50%, #150008 75%, #0b0004 87.5%, #000 100%) no-repeat,
+    #000;
+}
+
+.wo__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(32 * var(--u));
+  padding: calc(45 * var(--u)) 0;
+}
+
+/* ---------- Топіки ---------------------------------------------------- */
+.wo__pills {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  flex-wrap: nowrap;
+}
+.wo__pill {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(5.145 * var(--u));
+  padding: calc(5.145 * var(--u)) calc(13.376 * var(--u));
+  border-radius: calc(51.447 * var(--u));
+  background: #fff;
+  color: #000;
+  box-shadow: 0 calc(5.659 * var(--u)) calc(3.704 * var(--u)) rgba(0, 0, 0, .25);
+  font-weight: 600;
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  letter-spacing: .01em;
+  line-height: 1.42;
+  white-space: nowrap;
+}
+.wo__pill--sm { font-size: max(var(--fmin), calc(15 * var(--u))); line-height: 1.5; letter-spacing: 0; }
+.wo__pi {
+  position: relative;
+  flex: none;
+  width: calc(20.624 * var(--u));
+  height: calc(20.624 * var(--u));
+}
+.wo__pi img { position: absolute; max-width: none; }
+.wo__pi-full { left: -16.67%; top: -3.33%; width: 133.34%; height: 133.33%; }
+.wo__pi--dot {
+  border-radius: 50%;
+  border: calc(.687 * var(--u)) solid rgba(255, 255, 255, .5);
+  background: var(--grad-135);
+  box-shadow: 0 calc(2.75 * var(--u)) calc(2.75 * var(--u)) rgba(0, 0, 0, .25);
+  overflow: hidden;
+}
+/* позиції від зовнішнього краю кружка (Figma), мінус рамка */
+.wo__pi-pelvic   { left: calc(3.644 * var(--u) - .687 * var(--u)); top: calc(3.667 * var(--u) - .687 * var(--u)); width: calc(14 * var(--u)); height: calc(11.593 * var(--u)); }
+.wo__pi-breath   { left: calc(3.12 * var(--u) - .687 * var(--u)); top: calc(3.67 * var(--u) - .687 * var(--u)); width: calc(13.503 * var(--u)); height: calc(13.966 * var(--u)); }
+.wo__pi-strength { left: calc(4.38 * var(--u) - .687 * var(--u)); top: calc(4.22 * var(--u) - .687 * var(--u)); width: calc(12.168 * var(--u)); height: calc(12.021 * var(--u)); }
+
+/* ---------- Заголовок + факти ---------------------------------------- */
+.wo__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(32 * var(--u));
+  width: 100%;
+}
+.wo__intro {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+  width: calc(350 * var(--u));
+}
+.wo__title {
+  font-size: max(var(--fmin), calc(42 * var(--u)));
+  line-height: .96;
+  letter-spacing: .01em;
+}
+.wo__lead {
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: 1.55;
+}
+.wo__facts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+.wo__fact {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: calc(18 * var(--u));
+  color: var(--wo-ink);
+  white-space: nowrap;
+}
+.wo__fact img { flex: none; width: calc(35 * var(--u)); height: calc(35 * var(--u)); }
+.wo__fact--days span { width: calc(117 * var(--u)); }
+
+/* ---------- Відео-слайдер -------------------------------------------- */
+.wo__swiper {
+  width: 100%;
+  column-gap: calc(8 * var(--u));      /* читає js/workouts.js як spaceBetween */
+  overflow: hidden;
+}
+.wo .wo__slide {
+  width: calc(197.381 * var(--u));
+  height: calc(343.419 * var(--u));
+}
+.wo__card,
+.wo__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.wo__media {
+  overflow: hidden;
+  border-radius: calc(12 * var(--u));
+  background: #afafaf;
+  isolation: isolate;
+}
+.wo__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #afafaf;
+}
+.wo .video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wo__play {
+  position: absolute;
+  left: calc(50% + .48 * var(--u));
+  top: calc(50% + 10.95 * var(--u));
+  width: calc(40.76 * var(--u));
+  height: calc(41.839 * var(--u));
+  transform: translate(-50%, -50%) rotate(-3.79deg) skewX(-.67deg);
+  transition: opacity .3s var(--ease), scale .3s var(--ease);
+}
+.wo__play::before {               /* розмитий підклад під кнопкою, як у Figma */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(30, 30, 30, .35);
+  -webkit-backdrop-filter: blur(calc(6 * var(--u)));
+  backdrop-filter: blur(calc(6 * var(--u)));
+}
+.wo__play img,
+.wo__play svg {
+  position: absolute;
+  top: -75.95%;
+  left: -77.88%;
+  width: 255.76%;                  /* 100% + 2 × 77.88% */
+  height: 251.9%;                  /* 100% + 2 × 75.95% */
+  max-width: none;
+  pointer-events: none;
+}
+.wo .video-overlay:hover .wo__play { scale: 1.06; }
+.wo .video-overlay.is-playing .wo__play { opacity: 0; }
+.wo .video-overlay.is-playing:hover .wo__play { opacity: 1; }
+
+/* ---------- Керування: повзунок / крапки + стрілки ------------------- */
+.wo__ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 calc(24 * var(--u));
+}
+.wo__dots { display: flex; align-items: center; gap: calc(14 * var(--u)); height: calc(8 * var(--u)); }
+.wo__dot {
+  position: relative;
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.wo__dot::before {               /* неактивна: кільце 7px, 50% */
+  content: "";
+  position: absolute;
+  inset: calc(.5 * var(--u));
+  border-radius: 50%;
+  border: calc(1 * var(--u)) solid var(--wo-dot);
+  opacity: .5;
+  transition: opacity .3s var(--ease);
+}
+.wo__dot::after {                /* збільшена зона кліку */
+  content: "";
+  position: absolute;
+  inset: calc(-8 * var(--u));
+}
+.wo__dot.is-active::before {
+  inset: 0;
+  border: 0;
+  opacity: 1;
+  background: var(--grad-135);
+  box-shadow: 0 0 0 calc(2 * var(--u)) rgba(225, 0, 52, .25);
+}
+.wo__arrows { display: flex; gap: calc(14 * var(--u)); }
+.wo__arrow {
+  width: calc(45 * var(--u));
+  height: calc(45 * var(--u));
+  border-radius: 50%;
+  transition: transform .25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.wo__arrow img { width: 100%; height: 100%; }
+.wo__next img { transform: scaleX(-1); }
+.wo__arrow:hover { transform: translateY(calc(-2 * var(--u))); }
+.wo__arrow:active { transform: scale(.95); }
+
+/* Повзунок (Swiper scrollbar), десктоп */
+.wo .wo__bar.wo__bar {   /* перебиває .swiper-scrollbar-horizontal зі swiper-bundle.css */
+  position: relative;
+  left: auto; right: auto; top: auto; bottom: auto;
+  z-index: 0;
+  flex: none;
+  width: calc(1238 * var(--u));
+  height: max(2px, calc(2 * var(--u)));
+  margin: 0;
+  border-radius: 999px;
+  background: var(--wo-track);
+  touch-action: none;
+}
+.wo .wo__bar .swiper-scrollbar-drag {
+  border-radius: 999px;
+  background: var(--wo-thumb);
+  cursor: grab;
+}
+.wo .wo__bar::after {           /* зона захоплення більша за 2px лінію */
+  content: "";
+  position: absolute;
+  inset: calc(-10 * var(--u)) 0;
+}
+
+/* ---------- Фічі ------------------------------------------------------ */
+.wo__feats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(14 * var(--u));
+  width: calc(342 * var(--u));
+}
+.wo__feat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  filter: drop-shadow(0 calc(-5 * var(--u)) calc(7.15 * var(--u)) rgba(0, 0, 0, .19));
+}
+.wo__feat-title {
+  height: calc(82 * var(--u));
+  margin-bottom: calc(-30 * var(--u));
+  padding: calc(12 * var(--u));
+  border-radius: calc(24 * var(--u)) calc(24 * var(--u)) 0 0;
+  background: var(--wo-tab);
+  color: var(--wo-ink);
+  font-weight: 600;
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: 1.12;
+  text-align: center;
+}
+.wo__feat--tight .wo__feat-title { line-height: .92; padding-inline: calc(18 * var(--u)); }
+.wo__feat-img {
+  position: relative;
+  display: block;
+  height: calc(82 * var(--u));
+  border-radius: calc(12 * var(--u));
+  overflow: hidden;
+}
+.wo__feat-img img { width: 100%; height: 100%; object-fit: cover; }
+.wo__feat-img::after {           /* рамка 1px поверх картинки, як у Figma */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--wo-img-border);
+  pointer-events: none;
+}
+
+/* =====================================================================
+   Десктоп 1440
+   ===================================================================== */
+@media (min-width: 700px) {
+  .wo { --wo-tab: #fff; }
+  [data-theme="dark"] .wo {
+    --wo-tab: #242424;
+    --wo-img-border: #000;
+    background: #000;
+  }
+
+  .wo__wrap { gap: calc(45 * var(--u)); }
+
+  .wo__head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(24 * var(--u));
+    padding: 0 calc(30 * var(--u));
+  }
+  .wo__intro { width: auto; min-width: 0; }
+  .wo__title {
+    font-size: max(var(--fmin), calc(70 * var(--u)));
+    white-space: nowrap;
+  }
+  .wo__lead { font-size: max(var(--fmin), calc(24 * var(--u))); }
+  .wo__facts {
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(14 * var(--u));
+  }
+  .wo__fact { font-size: max(var(--fmin), calc(24 * var(--u))); }
+  .wo__fact--days span { width: calc(307 * var(--u)); }
+
+  .wo__swiper {
+    width: calc(1254.284 * var(--u));
+    column-gap: calc(13.9 * var(--u));
+  }
+
+  .wo__feats {
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    padding: 0 calc(30 * var(--u));
+  }
+  .wo__feat-title {
+    margin-bottom: calc(-22 * var(--u));
+    padding: calc(16 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+  }
+  .wo__feat--tight .wo__feat-title { padding-inline: calc(12 * var(--u)); }
+  .wo__feat-img {
+    height: calc(150 * var(--u));
+    border-radius: calc(24 * var(--u));
+  }
+}
+
+/* Вузький десктоп (700–1100): мінімум 12px робить текст відносно більшим — дозволяємо перенос */
+@media (min-width: 700px) and (max-width: 1100px) {
+  .wo__lead { max-width: calc(820 * var(--u)); }
+  .wo__title { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wo__play, .wo__arrow, .wo__dot::before { transition: none; }
+}

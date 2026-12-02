@@ -1,0 +1,256 @@
+/* =====================================================================
+   «ONE CLUB. Everything you need» — .cl  (#club)
+   Figma: десктоп 116:11235 (світла) / 136:19144 (темна),
+          мобайл  133:16227 (світла) / 121:13732 (темна)
+   Картки однакові в обох темах; у темній міняється фон секції,
+   а на мобайлі — дві малі картки «скляні» (як у 121:13732).
+   ===================================================================== */
+.cl {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+[data-theme="dark"] .cl {
+  background:
+    radial-gradient(ellipse calc(268.9 * var(--u)) calc(310 * var(--u)) at calc(175.5 * var(--u)) calc(372.8 * var(--u)),
+      #540221 0%, #2a0111 50%, #150008 75%, #0b0004 87.5%, #000 100%) no-repeat,
+    #000;
+}
+
+.cl__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+  padding: calc(45 * var(--u)) calc(24 * var(--u));
+}
+
+/* ---------- Заголовок ------------------------------------------------- */
+.cl__head { display: flex; flex-direction: column; gap: calc(18 * var(--u)); }
+.cl__title {
+  font-size: max(var(--fmin), calc(42 * var(--u)));
+  line-height: .92;
+  letter-spacing: .01em;
+}
+.cl__script {
+  font-size: 1em;
+  line-height: .92;
+  letter-spacing: -.015em;
+  text-transform: none;
+}
+.cl__lead {
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: 1.55;
+}
+
+.cl__body { display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
+.cl__sub {
+  font-size: max(var(--fmin), calc(32 * var(--u)));
+  line-height: calc(37 * var(--u));
+}
+
+.cl__row { display: flex; flex-direction: column; gap: calc(32 * var(--u)); }
+
+/* ---------- Дві малі картки ------------------------------------------ */
+.cl__plans { display: flex; gap: calc(14 * var(--u)); align-items: stretch; }
+.cl__card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(8 * var(--u));
+  padding: calc(14 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: linear-gradient(125.73deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .15);
+  color: #fff;
+}
+.cl__card--2 { justify-content: center; }
+.cl__tile { flex: none; width: calc(38 * var(--u)); height: calc(38 * var(--u)); color: #fff; }
+.cl__card-title {
+  font-weight: 700;
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: 1.42;
+}
+.cl__card-text {
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: 1.42;
+}
+[data-theme="dark"] .cl__card {
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(19, 19, 19, .1);
+  -webkit-backdrop-filter: blur(calc(27.5 * var(--u)));
+  backdrop-filter: blur(calc(27.5 * var(--u)));
+}
+[data-theme="dark"] .cl__card .cl__tile { color: var(--accent); }
+[data-theme="dark"] .cl__card-text { color: rgba(255, 255, 255, .7); }
+
+/* ---------- Велика картка -------------------------------------------- */
+.cl__club {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(14 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: linear-gradient(131.03deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  box-shadow: 0 calc(10 * var(--u)) calc(15 * var(--u)) rgba(219, 11, 62, .38);
+}
+.cl__inner {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  padding: calc(24 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: #22000f;
+  box-shadow: calc(-9 * var(--u)) 0 calc(9.6 * var(--u)) rgba(0, 0, 0, .08);
+  color: #fff;
+}
+.cl__inner::after {              /* темна вуаль зверху/знизу */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(194.13deg, #2e000b 3.185%, rgba(122, 10, 36, 0) 15.283%, rgba(122, 10, 36, 0) 60.681%, #2e000b 85.971%);
+  pointer-events: none;
+}
+.cl__photo {
+  position: absolute;
+  z-index: -2;
+  left: -.93%;
+  top: -116.12%;
+  width: 169.85%;
+  height: 278.07%;
+  opacity: .38;
+  pointer-events: none;
+}
+.cl__photo img { width: 100%; height: 100%; object-fit: cover; max-width: none; }
+
+.cl__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(14 * var(--u));
+  width: 100%;
+}
+.cl__item { display: flex; align-items: flex-start; gap: calc(14 * var(--u)); }
+.cl__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: var(--grad-135);
+  box-shadow: 0 calc(10 * var(--u)) calc(15 * var(--u)) rgba(219, 11, 62, .38);
+}
+.cl__icon svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.cl__icon--glow { box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(219, 11, 62, .38); }
+.cl__icon--glow svg { width: 100%; height: 100%; }
+.cl__item-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  width: calc(266 * var(--u));
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: 1.42;
+}
+.cl__item-title {
+  font-weight: 700;
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: 1.42;
+}
+
+.cl__chips { display: flex; flex-wrap: wrap; gap: calc(14 * var(--u)); }
+.cl__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  border-radius: 100px;
+  background: #873060;
+  color: #fff;
+  font-weight: 500;
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: 1.42;
+  white-space: nowrap;
+}
+.cl__chip img { flex: none; width: calc(13 * var(--u)); height: calc(9.609 * var(--u)); }
+.cl__chip img.cl__chip-rec { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+
+/* =====================================================================
+   Десктоп 1440
+   ===================================================================== */
+@media (min-width: 700px) {
+  [data-theme="dark"] .cl { background: #000; }
+
+  .cl__wrap { padding: calc(60 * var(--u)) calc(30 * var(--u)); }
+  .cl__title { font-size: max(var(--fmin), calc(70 * var(--u))); }
+  .cl__lead { font-size: max(var(--fmin), calc(24 * var(--u))); }
+
+  .cl__body { gap: calc(32 * var(--u)); }
+  .cl__sub {
+    font-size: max(var(--fmin), calc(56 * var(--u)));
+    line-height: calc(69 * var(--u));
+  }
+
+  /* ряд ширший за колонку на 12px (як у Figma: 506 + 32 + 854) */
+  .cl__row {
+    flex-direction: row;
+    align-items: stretch;
+    gap: calc(32 * var(--u));
+    margin: 0 calc(-6 * var(--u));
+  }
+  .cl__plans {
+    flex: none;
+    flex-direction: column;
+    width: calc(506 * var(--u));
+  }
+  .cl__card {
+    flex: none;
+    border-radius: calc(24 * var(--u));
+    background: linear-gradient(163.7deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  }
+  .cl__card:first-child { min-height: calc(148 * var(--u)); }
+  .cl__card-text { font-size: max(var(--fmin), calc(16 * var(--u))); }
+  [data-theme="dark"] .cl__card {
+    border: 0;
+    background: linear-gradient(163.7deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-theme="dark"] .cl__card .cl__tile { color: #fff; }
+  [data-theme="dark"] .cl__card-text { color: #fff; }
+
+  .cl__club {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: calc(32 * var(--u));
+    background: linear-gradient(159.87deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  }
+  .cl__inner::after {
+    background: linear-gradient(184.28deg, #2e000b 3.185%, rgba(122, 10, 36, 0) 15.283%, rgba(122, 10, 36, 0) 60.681%, #2e000b 85.971%);
+  }
+  .cl__photo {
+    left: 47.7%;
+    top: -144.48%;
+    width: 68.68%;
+    height: 312.66%;
+    opacity: .57;
+  }
+  .cl__list { justify-content: space-between; gap: calc(2 * var(--u)); }
+  .cl__item { width: 100%; }
+  .cl__item-text {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    font-size: max(var(--fmin), calc(16 * var(--u)));
+  }
+  .cl__chip { font-size: max(var(--fmin), calc(16 * var(--u))); }
+}
+
+/* Вузький десктоп: колонка карток трохи вужча, щоб текст не тіснився */
+@media (min-width: 700px) and (max-width: 1000px) {
+  .cl__plans { width: calc(460 * var(--u)); }
+}

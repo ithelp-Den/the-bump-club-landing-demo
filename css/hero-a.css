@@ -1,0 +1,330 @@
+/* =====================================================================
+   Hero A — префікс ha
+   Figma: десктоп 172:3158 (біла) / 136:20065 (темна), 1440×788
+          мобайл 136:18394 (біла) / 136:18318 (темна), 390×717
+   Композиція (фото, фон, еліпси, плашки) — абсолютна в .wrap, координати з Figma.
+   Текстова колонка на десктопі — flex. Порядок шарів (z-index) повторює Figma:
+     мобайл:  фон → ціна → заголовок → фото → еліпси → CTA/плитки → мазок, плашка дати, напис
+     десктоп: фон → ціна → фото → еліпс → текст → скляний еліпс → напис → картка тижня
+   ===================================================================== */
+
+.ha {
+  --ha-pill-bg: rgba(255, 255, 255, .16);
+  --ha-tile: rgba(255, 0, 98, .15);
+  --ha-tile3: rgba(255, 0, 98, .15);
+  --ha-cal: #fe003a;
+  --ha-glass-bg: transparent;
+  --ha-ghost: rgba(255, 255, 255, .16);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--ink);
+}
+[data-theme="dark"] .ha {
+  --ha-pill-bg: rgba(123, 123, 123, .16);
+  --ha-tile3: rgba(71, 0, 28, .64);
+  --ha-cal: #ff0062;
+  --ha-ghost: rgba(36, 36, 36, .24);
+}
+
+.ha__wrap { height: calc(717 * var(--u)); }
+.ha__wrap > * { position: absolute; }
+
+/* ---------- Фон ------------------------------------------------------ */
+.ha__room--m { left: calc(-8 * var(--u)); top: calc(-31.74 * var(--u)); width: calc(398.1 * var(--u)); height: calc(708.11 * var(--u)); max-width: none; }
+.ha__glow { max-width: none; pointer-events: none; }
+.ha__glow--m { left: calc(-39 * var(--u)); top: calc(-45 * var(--u)); width: calc(578 * var(--u)); height: calc(628 * var(--u)); }
+
+/* ---------- Ціна «FROM 29€/month» (Week card, обведення OUTSIDE 31%) ---- */
+.ha__price { z-index: 1; left: calc(24.1 * var(--u)); top: calc(178.25 * var(--u)); transform: rotate(.17deg); }
+.ha__price-card {
+  width: calc(170.07 * var(--u));
+  padding: calc(8.86 * var(--u)) calc(15.5 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: linear-gradient(157.71deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  box-shadow: 0 0 0 calc(3.32 * var(--u)) rgba(255, 59, 107, .31), 0 calc(9.97 * var(--u)) calc(20.93 * var(--u)) rgba(0, 0, 0, .3);
+  color: #fff;
+  line-height: .89;
+  white-space: nowrap;
+  letter-spacing: calc(.3544 * var(--u));
+}
+.ha__price-from { display: block; position: relative; top: calc(1.6 * var(--u)); margin-bottom: calc(1.8 * var(--u)); font-weight: 600; font-size: max(var(--fmin), calc(17.72 * var(--u))); text-transform: uppercase; }
+.ha__price-line { display: block; }
+.ha__price-num { font-family: var(--ff-head); font-size: calc(39.87 * var(--u)); }
+.ha__price-per { font-size: max(var(--fmin), calc(15.5 * var(--u))); }
+
+/* ---------- Текст ---------------------------------------------------- */
+.ha__copy { position: static; }
+.ha__head { z-index: 2; left: calc(24 * var(--u)); top: calc(51 * var(--u)); position: absolute; width: calc(340 * var(--u)); }
+.ha__title {
+  font-family: var(--ff-head);
+  font-size: calc(55 * var(--u));
+  line-height: calc(66 * var(--u));
+  letter-spacing: calc(.55 * var(--u));
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ha__sub {
+  margin-top: calc(.76 * var(--u));
+  width: calc(207.31 * var(--u));
+  font-style: italic;
+  font-size: max(var(--fmin), calc(17 * var(--u)));
+  line-height: calc(22 * var(--u));
+  letter-spacing: calc(-.255 * var(--u));
+  transform: rotate(-.21deg);
+  transform-origin: 0 0;
+}
+
+/* Плашка «Starts December 8» (мобайл: праворуч від напису, виходить за край) */
+.ha__pill {
+  z-index: 7; position: absolute;
+  left: calc(262 * var(--u)); top: calc(414 * var(--u));
+  width: calc(238 * var(--u));
+  display: flex; align-items: center; gap: calc(8 * var(--u));
+  padding: calc(10 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(100 * var(--u));
+  background: var(--ha-pill-bg);
+  -webkit-backdrop-filter: blur(calc(3.65 * var(--u)));
+  backdrop-filter: blur(calc(3.65 * var(--u)));
+  box-shadow: 0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, .15);
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: calc(18 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+}
+.ha__pill::before { /* градієнтне обведення 1px: #ff0062 → прозорий */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  padding: max(1px, calc(1 * var(--u)));
+  background: linear-gradient(92deg, #ff0062 1.5%, rgba(49, 2, 11, 0) 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.ha__cal { flex: none; width: calc(14.12 * var(--u)); height: calc(15 * var(--u)); fill: var(--ha-cal); }
+
+/* CTA і плитки */
+.ha__ctas { z-index: 6; position: absolute; left: calc(20 * var(--u)); top: calc(512 * var(--u)); width: calc(350 * var(--u)); display: flex; }
+.ha__btn {
+  height: calc(57 * var(--u));
+  padding: 0 calc(24 * var(--u));
+  gap: calc(14 * var(--u));
+  font-size: max(var(--fmin), calc(20 * var(--u)));
+  line-height: 1.4;
+}
+.ha__ctas .ha__btn:first-child { width: 100%; background: linear-gradient(170.75deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%); }
+.ha__arrow { flex: none; width: calc(16.7 * var(--u)); height: calc(12.52 * var(--u)); margin-inline: calc(-.85 * var(--u)); fill: currentColor; }
+
+.ha__feats {
+  z-index: 6; position: absolute;
+  left: calc(26 * var(--u)); top: calc(583 * var(--u));
+  display: flex; gap: calc(4 * var(--u));
+}
+.ha__feat {
+  width: calc(110 * var(--u)); min-height: calc(94 * var(--u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(8 * var(--u));
+  padding: calc(6 * var(--u)) calc(8 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: var(--ha-tile);
+  text-align: center;
+}
+.ha__feat:nth-child(3) { background: var(--ha-tile3); }
+.ha__ico {
+  position: relative; flex: none;
+  width: calc(30 * var(--u)); height: calc(30 * var(--u));
+  border-radius: 50%;
+  background: var(--grad-135);
+  overflow: hidden;
+}
+.ha__ico img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ha__ico .ha__ico-book { left: calc(5 * var(--u)); top: calc(7.1 * var(--u)); width: calc(20 * var(--u)); height: calc(15.79 * var(--u)); }
+.ha__feat-t {
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: max(calc(var(--fmin) * 1.08), calc(15 * var(--u)));
+  white-space: nowrap;
+}
+
+/* ---------- Фото (вирізка з маскою) --------------------------------- */
+.ha__photo { z-index: 3; left: calc(79.05 * var(--u)); top: 0; width: calc(369.91 * var(--u)); height: calc(555 * var(--u)); }
+.ha__photo img { width: 100%; height: 100%; max-width: none; }
+
+/* ---------- Еліпси --------------------------------------------------- */
+.ha__blob { z-index: 4; max-width: none; pointer-events: none; }
+.ha__blob--ml, .ha__blob--md { left: calc(-329.04 * var(--u)); top: calc(342 * var(--u)); width: calc(1037 * var(--u)); height: calc(271 * var(--u)); }
+
+/* Скляний еліпс (Figma GLASS: frost 100, світло −45°) */
+.ha__glass {
+  z-index: 5;
+  left: calc(-181.82 * var(--u)); top: calc(375.8 * var(--u));
+  width: calc(693.48 * var(--u)); height: calc(657.72 * var(--u));
+  border-radius: 50%;
+  transform: rotate(25.01deg);
+  background: var(--ha-glass-bg);
+  -webkit-backdrop-filter: blur(calc(30 * var(--u)));
+  backdrop-filter: blur(calc(30 * var(--u)));
+  box-shadow: inset 0 calc(1.5 * var(--u)) calc(1 * var(--u)) rgba(255, 255, 255, .85), inset 0 calc(10 * var(--u)) calc(16 * var(--u)) rgba(255, 255, 255, .35);
+  pointer-events: none;
+}
+[data-theme="dark"] .ha__glass {
+  box-shadow: inset 0 calc(1.2 * var(--u)) calc(1 * var(--u)) rgba(255, 255, 255, .45), inset 0 calc(10 * var(--u)) calc(16 * var(--u)) rgba(255, 255, 255, .05);
+}
+
+/* ---------- Напис «plan for every week of your pregnancy» + мазок ----- */
+.ha__script { z-index: 8; left: 0; top: 0; width: 0; height: 0; }
+.ha__script > * { position: absolute; }
+.ha__brush { max-width: none; pointer-events: none; }
+.ha__brush--m { left: calc(90.59 * var(--u)); top: calc(455.53 * var(--u)); width: calc(192.08 * var(--u)); height: calc(45.48 * var(--u)); }
+.ha__script-t {
+  left: calc(42.15 * var(--u)); top: calc(401.84 * var(--u));
+  width: calc(212.45 * var(--u));
+  font-family: var(--ff-script); font-style: italic;
+  font-size: calc(30 * var(--u));
+  line-height: .89;
+  letter-spacing: calc(-.45 * var(--u));
+  white-space: nowrap;
+  transform: rotate(-.21deg);
+}
+
+/* ---------- Картка «24 | Week 24 of 40» (тільки десктоп) -------------- */
+.ha__ring-wrap { z-index: 9; }
+.ha__ring-card {
+  display: flex; align-items: center;
+  gap: calc(14.21 * var(--u));
+  width: calc(241.94 * var(--u)); height: calc(67.51 * var(--u));
+  padding: calc(14.21 * var(--u)) calc(24.87 * var(--u));
+  border-radius: calc(100 * var(--u));
+  background: #fff;
+  color: #000;
+  box-shadow: 0 calc(15.99 * var(--u)) calc(33.58 * var(--u)) rgba(0, 0, 0, .14);
+  transform: rotate(-3.33deg);
+}
+.ha__ring { position: relative; flex: none; width: calc(54.98 * var(--u)); height: calc(54.98 * var(--u)); }
+.ha__ring svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 5.498; }
+.ha__ring-track { stroke: rgba(20, 16, 15, .2); }
+.ha__ring-bar { stroke: var(--accent); }
+.ha__ring-num {
+  position: absolute; left: calc(16.85 * var(--u)); top: calc(13.3 * var(--u));
+  font-family: var(--ff-head); font-size: calc(28.38 * var(--u)); line-height: 1;
+  letter-spacing: calc(.5675 * var(--u));
+}
+.ha__ring-t {
+  font-family: var(--ff-head); font-size: calc(28.43 * var(--u)); line-height: 1;
+  letter-spacing: calc(.5685 * var(--u)); text-transform: uppercase; white-space: nowrap;
+}
+
+/* =====================================================================
+   Десктоп 1440
+   ===================================================================== */
+@media (min-width: 700px) {
+  .ha {
+    --ha-glass-bg: rgba(255, 255, 255, .34);
+  }
+  [data-theme="dark"] .ha { --ha-glass-bg: rgba(74, 74, 74, .24); }
+
+  .ha__wrap { height: calc(788 * var(--u)); }
+
+  /* темний фон: Figma radial (#540221 → #000) з матрицею 47.05 0 63.614 182.55 −52.5 394 */
+  .ha__radial {
+    left: calc(-10 * var(--u)); top: calc(-10 * var(--u));
+    width: calc(20 * var(--u)); height: calc(20 * var(--u));
+    background: radial-gradient(circle closest-side, #540221 0%, #2a0111 50%, #150008 75%, #0b0004 87.5%, #000 100%);
+    transform: translate(calc(-52.5 * var(--u)), calc(394 * var(--u))) matrix(47.05, 0, 63.614, 182.55, 0, 0);
+    pointer-events: none;
+  }
+  .ha__room--d { left: calc(-314.4 * var(--u)); top: 0; width: calc(2068.8 * var(--u)); height: calc(861.82 * var(--u)); max-width: none; }
+  .ha__glow--d { left: calc(333.97 * var(--u)); top: calc(-229 * var(--u)); width: calc(1430.87 * var(--u)); height: calc(1393.64 * var(--u)); }
+
+  .ha__price { left: calc(722.16 * var(--u)); top: calc(309.66 * var(--u)); }
+  .ha__price-card {
+    width: calc(454.86 * var(--u));
+    padding: calc(14.04 * var(--u)) calc(24.57 * var(--u));
+    border-radius: calc(19.02 * var(--u));
+    background: linear-gradient(166.28deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+    box-shadow: 0 0 0 calc(5.27 * var(--u)) rgba(255, 59, 107, .31), 0 calc(15.8 * var(--u)) calc(33.18 * var(--u)) rgba(0, 0, 0, .3);
+    letter-spacing: calc(.5617 * var(--u));
+  }
+  .ha__price-from { font-size: max(var(--fmin), calc(28.09 * var(--u))); top: 0; margin-bottom: calc(2.2 * var(--u)); }
+  .ha__price-num { font-size: calc(63.19 * var(--u)); }
+  .ha__price-per { font-size: max(var(--fmin), calc(24.57 * var(--u))); }
+
+  .ha__photo { z-index: 2; left: calc(790.61 * var(--u)); top: calc(18.58 * var(--u)); width: calc(652.39 * var(--u)); height: calc(978.83 * var(--u)); }
+  .ha__blob { z-index: 3; }
+  .ha__blob--dl { left: calc(-650.99 * var(--u)); top: calc(438.18 * var(--u)); width: calc(4060.99 * var(--u)); height: calc(614.82 * var(--u)); }
+  .ha__blob--dd { left: calc(26.26 * var(--u)); top: calc(438.22 * var(--u)); width: calc(3383.74 * var(--u)); height: calc(620.83 * var(--u)); }
+
+  /* Колонка тексту: x 56, y 163.61, ширина 714, gap 24 */
+  .ha__copy {
+    position: absolute; z-index: 4;
+    left: calc(56 * var(--u)); top: calc(163.61 * var(--u));
+    width: calc(714 * var(--u));
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: calc(24 * var(--u));
+  }
+  .ha__copy > * { position: relative; left: auto; top: auto; z-index: auto; }
+
+  .ha__pill {
+    width: auto;
+    padding: calc(4 * var(--u)) calc(14 * var(--u));
+    border: max(1px, calc(1 * var(--u))) solid var(--ink);
+    background: rgba(216, 212, 212, .05);
+    -webkit-backdrop-filter: blur(calc(21 * var(--u)));
+    backdrop-filter: blur(calc(21 * var(--u)));
+    font-size: max(var(--fmin), calc(16 * var(--u)));
+    line-height: max(calc(var(--fmin) * 1.4), calc(23 * var(--u)));
+    margin-bottom: 0;
+  }
+  .ha__pill::before { display: none; }
+  .ha__cal { fill: currentColor; }
+
+  .ha__head { width: 100%; }
+  /* Заголовок у Figma — контур (Union 438.75×75.1); текстовий блок 100px/120 зсунутий на −22.7 */
+  .ha__title {
+    font-size: calc(100 * var(--u));
+    line-height: calc(120 * var(--u));
+    letter-spacing: calc(1 * var(--u));
+    margin: calc(-24.7 * var(--u)) 0 calc(-20.2 * var(--u)) calc(-1 * var(--u));
+  }
+  .ha__sub {
+    margin-top: calc(9.61 * var(--u));
+    width: auto;
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+    line-height: calc(40.43 * var(--u));
+    letter-spacing: calc(-.36 * var(--u));
+    white-space: nowrap;
+  }
+
+  .ha__ctas { width: auto; gap: calc(14 * var(--u)); }
+  .ha__btn { min-width: calc(207 * var(--u)); padding: 0 calc(32 * var(--u)); }
+  .ha__ctas .ha__btn:first-child { width: auto; background: var(--grad); }
+  .ha__btn--ghost { background: var(--ha-ghost); color: var(--ink); -webkit-backdrop-filter: blur(calc(30 * var(--u))); backdrop-filter: blur(calc(30 * var(--u))); }
+
+  .ha__feats { flex-wrap: wrap; gap: calc(8 * var(--u)) calc(24 * var(--u)); } /* на 700–1000 (текст ≥12px) пункти переносяться */
+  .ha__feat {
+    width: auto; min-height: 0;
+    flex-direction: row; gap: calc(8 * var(--u));
+    padding: calc(4 * var(--u)) calc(8 * var(--u));
+    background: none !important;
+  }
+  .ha__feat-t { font-size: max(var(--fmin), calc(16 * var(--u))); }
+  .ha__feat:first-child .ha__feat-t { font-size: max(var(--fmin), calc(14 * var(--u))); } /* Figma: у першому пункті 14px */
+
+  .ha__glass {
+    left: calc(-72.54 * var(--u)); top: calc(546.62 * var(--u));
+    width: calc(1115.88 * var(--u)); height: calc(697.63 * var(--u));
+    transform: translateY(calc(4 * var(--u))) rotate(14.68deg); /* контур Figma — не ідеальний еліпс, верхній край нижче на 4 */
+    box-shadow: inset 0 calc(1.5 * var(--u)) calc(.5 * var(--u)) rgba(255, 255, 255, .42);
+  }
+  [data-theme="dark"] .ha__glass { box-shadow: inset 0 calc(1.5 * var(--u)) calc(.5 * var(--u)) rgba(255, 255, 255, .16); }
+
+  .ha__script { z-index: 6; }
+  .ha__brush--d { left: calc(281.97 * var(--u)); top: calc(679.74 * var(--u)); width: calc(429.24 * var(--u)); height: calc(131.99 * var(--u)); }
+  .ha__script-t {
+    left: calc(143.33 * var(--u)); top: calc(584.34 * var(--u));
+    width: calc(474.9 * var(--u));
+    font-size: calc(67.06 * var(--u));
+    letter-spacing: calc(-1.006 * var(--u));
+  }
+
+  .ha__ring-wrap { z-index: 7; left: calc(625.75 * var(--u)); top: calc(619.97 * var(--u)); }
+}

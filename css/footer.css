@@ -1,0 +1,201 @@
+/* =====================================================================
+   Футер — .ft  (#footer)
+   Десктоп: Footer_Desktop 136:18181 (світла) / 136:19899 (темна)
+   Мобайл:  Contacts 136:17844 (світла) / 121:14451 (темна)
+   Знизу на мобайлі — запас під закріплений бар з таймером (css/bar.css, 175 одиниць).
+   ===================================================================== */
+.ft {
+  --ft-glass: rgba(147, 147, 147, .05);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+  color: var(--ink);
+}
+[data-theme="dark"] .ft { background: #000; }
+
+/* ---------- Мобайл: CONTACTS ---------------------------------------- */
+.ft__mob {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(24 * var(--u));
+  padding: calc(40 * var(--u)) calc(24 * var(--u)) calc((30 + 175) * var(--u));
+  background: url("../images/footer/ft-contacts-bg.webp") center top / 100% calc(355 * var(--u)) no-repeat;
+}
+[data-theme="dark"] .ft__mob { background: none; }
+
+.ft__title {
+  font-size: max(var(--fmin), calc(42 * var(--u)));
+  line-height: calc(50 / 42);
+}
+
+.ft__tiles {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.ft__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  width: calc(96.316 * var(--u));
+  height: calc(96.316 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .08));
+  box-shadow:
+    inset 0 calc(-2 * var(--u)) calc(4 * var(--u)) rgba(255, 255, 255, .25),
+    inset 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .1),
+    inset 0 0 0 1px rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(calc(6 * var(--u)));
+  backdrop-filter: blur(calc(6 * var(--u)));
+  color: var(--ink);
+  transition: transform .25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+[data-theme="dark"] .ft__tile {
+  box-shadow:
+    inset 0 calc(-2 * var(--u)) calc(4 * var(--u)) rgba(255, 255, 255, .25),
+    inset 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .1),
+    inset 0 0 0 1px rgba(255, 255, 255, .22);
+}
+.ft__tile:active { transform: scale(.97); }
+.ft__ti { flex: none; display: block; }
+.ft__ti--ig   { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.ft__ti--mail { width: calc(36 * var(--u)); height: calc(30 * var(--u)); }
+.ft__ti--sup  { width: calc(31.34 * var(--u)); height: calc(30 * var(--u)); margin-left: calc(-.34 * var(--u)); }
+.ft__tl {
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+  line-height: calc(17.831 / 16);
+  white-space: nowrap;
+}
+
+.ft__law {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+  width: 100%;
+  opacity: .5;
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  text-transform: uppercase;
+}
+.ft__pol {
+  line-height: calc(16 / 14);
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+.ft__copy { line-height: 1.205; }
+
+.ft__pay {
+  flex: none;
+  width: calc(256.107 * var(--u));
+  height: calc(19.89 * var(--u));
+}
+
+/* ---------- Десктоп: Footer_Desktop --------------------------------- */
+@media (min-width: 700px) {
+  .ft {
+    background: #fff;
+  }
+  /* світла: білий фон → «Z» 5% → білий градієнт згори */
+  .ft::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(179.3deg, #fff 6.2279%, rgba(255, 255, 255, 0) 34.779%, rgba(255, 255, 255, 0) 163.41%);
+  }
+  [data-theme="dark"] .ft {
+    background:
+      linear-gradient(183deg, #000 2.1283%, rgba(0, 0, 0, 0) 89.151%),
+      #20000c;
+  }
+  [data-theme="dark"] .ft::after { content: none; }
+
+  .ft__deco {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 270 * var(--u));
+    width: calc(450 * var(--u));
+    height: calc(365 * var(--u));
+    opacity: .05;
+    pointer-events: none;
+  }
+  [data-theme="dark"] .ft__deco { opacity: .09; }
+  .ft__deco img { width: 100%; height: 100%; }
+
+  .ft .wrap { z-index: 2; }
+
+  .ft__desk {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: calc(24 * var(--u));
+    min-height: calc(365 * var(--u));
+    padding: calc(40 * var(--u)) calc(32 * var(--u)) calc(56.54 * var(--u));
+  }
+
+  .ft__top { display: flex; flex-direction: column; gap: calc(24 * var(--u)); }
+  .ft__head { display: flex; align-items: center; justify-content: space-between; }
+  .ft__logo { display: block; flex: none; width: calc(253 * var(--u)); }
+  .ft__logo img { width: 100%; height: auto; }
+
+  .ft__soc { display: flex; align-items: center; gap: calc(18.713 * var(--u)); }
+  .ft__si {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(50 * var(--u));
+    height: calc(50 * var(--u));
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--ft-glass);
+    color: var(--ink);
+    transition: transform .25s var(--ease);
+  }
+  [data-theme="dark"] .ft__si:not(.ft__si--ig) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+  .ft__si:hover { transform: translateY(calc(-2 * var(--u))); }
+  .ft__si--ig {
+    border: 1px solid #fff;
+    background: url("../images/footer/ft-ig-grad.webp") center / cover no-repeat;
+  }
+  .ft__si--ig img { width: calc(29.406 * var(--u)); height: calc(29.406 * var(--u)); }
+  .ft__sv { display: block; flex: none; }
+  .ft__sv--yt   { width: calc(34.753 * var(--u)); height: calc(25.396 * var(--u)); }
+  .ft__sv--full { width: 100%; height: 100%; }
+  .ft__sv--mail { width: calc(32.574 * var(--u)); height: calc(32.574 * var(--u)); }
+
+  .ft__nav {
+    display: flex;
+    align-items: center;
+    gap: calc(60 * var(--u));
+    font-size: max(var(--fmin), calc(16 * var(--u)));
+    line-height: calc(20 / 16);
+  }
+  .ft__nav a { transition: color .2s; }
+  .ft__nav a:hover { color: var(--accent); }
+
+  .ft__mid { display: flex; align-items: center; gap: calc(32 * var(--u)); }
+  .ft__mid .ft__pay { margin-right: auto; }
+  .ft__legal,
+  .ft__docs {
+    opacity: .7;
+    font-size: max(var(--fmin), calc(14 * var(--u)));
+    line-height: normal;
+  }
+  .ft__legal { text-align: right; white-space: nowrap; }
+  .ft__docs a:hover { text-decoration: underline; }
+}
+
+/* > 1440: «Z» у Figma обрізаний краєм макета — м'яко гасимо правий край, щоб не було різкого зрізу */
+@media (min-width: 1441px) {
+  .ft__deco {
+    -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 80%, transparent 100%);
+  }
+}

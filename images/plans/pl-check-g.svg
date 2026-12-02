@@ -1,0 +1,19 @@
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147237567">
+<rect x="0.5" y="0.5" width="21" height="21" rx="10.5" fill="url(#paint0_linear_0_58)"/>
+<rect x="0.5" y="0.5" width="21" height="21" rx="10.5" stroke="url(#paint1_linear_0_58)"/>
+<path id="Vector 5609" d="M6.5 11L9.5 14L15.5 8" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_58" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EA1F6D"/>
+<stop offset="0.55" stop-color="#8E0C3E"/>
+<stop offset="1" stop-color="#570727"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_58" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EA1F6D"/>
+<stop offset="0.55" stop-color="#8E0C3E"/>
+<stop offset="1" stop-color="#570727"/>
+</linearGradient>
+</defs>
+</svg>
