@@ -388,3 +388,9 @@
 /* Коли всі слайди вміщаються (watchOverflow), Swiper ховає стрілки display:none —
    лишаємо їм місце, щоб висота секції не стрибала (як у Figma: ряд керування є) */
 .wo__arrow.swiper-button-lock { display: block; visibility: hidden; }
+/* Прохання 03.12: на десктопі 5 відео вміщаються (стрічка заблокована watchOverflow) — ставимо їх по центру.
+   Ознака блокування — клас swiper-button-lock на стрілці; коли слайдів більше, ніж влазить, — звичайна стрічка зліва. */
+@media (min-width: 700px) {
+  .wo:has(.wo__arrow.swiper-button-lock) .wo__swiper .swiper-wrapper { justify-content: center; }
+  .wo:has(.wo__arrow.swiper-button-lock) .wo__swiper .swiper-slide:last-child { margin-right: 0 !important; } /* Swiper ставить відступ і після останнього */
+}

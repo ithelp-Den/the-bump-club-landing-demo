@@ -389,4 +389,19 @@
   .co__p--2 { max-width: calc(477 * var(--u)); }
   .co__p--3 { max-width: calc(500 * var(--u)); }
   [data-theme="dark"] .co__stats { background: #000; }
+
+  /* Прохання 03.12 (темна): біла плашка не має просвічувати крізь фото Карини.
+     Фото має запечене згасання (karyna-sit-d.webp); над плашкою під ним кладемо ту саму вирізку
+     без згасання (karyna-sit.webp), обрізану по плашці → над білим фото суцільне, над чорним — гасне.
+     Координати = .co__photo мінус позиція плашки (left 484−1, top −51.5−(37+31.5)). */
+  [data-theme="dark"] .co__letter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: url("../images/coach/karyna-sit.webp") no-repeat;
+    background-position: calc(483 * var(--u)) calc(-120 * var(--u));
+    background-size: calc(338.042 * var(--u)) calc(507.19 * var(--u));
+    pointer-events: none;
+  }
 }
