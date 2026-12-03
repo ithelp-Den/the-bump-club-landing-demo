@@ -353,7 +353,7 @@
   .wo__feat-title {
     margin-bottom: calc(-22 * var(--u));
     padding: calc(16 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
-    font-size: max(var(--fmin), calc(24 * var(--u)));
+    font-size: max(var(--fmin), calc(20 * var(--u)));   /* у Figma 24; зменшено на прохання (правка Liliia 04.12) */
   }
   .wo__feat--tight .wo__feat-title { padding-inline: calc(12 * var(--u)); }
   .wo__feat-img {

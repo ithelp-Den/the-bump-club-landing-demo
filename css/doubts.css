@@ -151,7 +151,7 @@
 
 /* ---------- desktop (1440) ---------- */
 @media (min-width: 700px) {
-  .ld__wrap { height: calc(644 * var(--u)); }
+  .ld__wrap { height: calc(638 * var(--u)); }   /* Figma 172:3280 (оновлено 04.12): 638 */
 
   .ld__g--1 {
     left: calc(759 * var(--u)); top: calc(108.49 * var(--u));
@@ -202,8 +202,8 @@
   .ld__q img { width: calc(29.455 * var(--u)); height: calc(29.455 * var(--u)); }
   .ld__q--which  { left: calc(517 * var(--u));  top: calc(497 * var(--u)); --qw: calc(265 * var(--u)); --qlh: 1.05; z-index: 2; }
   .ld__q--safe   { left: calc(79 * var(--u));   top: calc(386 * var(--u)); --qw: calc(231.455 * var(--u)); }
-  .ld__q--weight { left: calc(185 * var(--u));  top: calc(498 * var(--u)); --qw: calc(245 * var(--u)); height: calc(71.455 * var(--u)); }
-  .ld__q--back   { left: calc(397 * var(--u));  top: calc(381 * var(--u)); --qw: calc(247 * var(--u)); }
+  .ld__q--weight { left: calc(185 * var(--u));  top: calc(498 * var(--u)); --qw: calc(245 * var(--u)); }
+  .ld__q--back   { left: calc(397 * var(--u));  top: calc(381 * var(--u)); --qw: calc(247 * var(--u)); --qlh: 1.17; }
   .ld__q--lift   { left: calc(1120 * var(--u)); top: calc(445 * var(--u)); --qw: calc(236 * var(--u)); }
 
   .ld__card {
