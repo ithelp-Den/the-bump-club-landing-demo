@@ -143,8 +143,10 @@
 .rt__img { position: absolute; max-width: none; }
 .rt__img--group { left: 57.82%; top: 11.19%; width: 52.44%; height: 88.39%; }
 .rt__img--logo  { left: 64%; top: .69%; width: 36%; height: 19.76%; z-index: 1; }
-.rt__img--bump  { left: -4.41%; top: 9.09%; width: 40.86%; height: 92.74%; }
-.rt__img--cur   { left: 73.1%; top: 0; width: 26.9%; height: 100%; }   /* кроп експорту Figma (у Figma фото повернуте) */
+/* Мобайл (121:14160 / 133:17036): фото повернуті через imageTransform заливки картки 342×113 —
+   переведено в розмір + кут, обертання від лівого верхнього кута (як на десктопі) */
+.rt__img--bump  { left: calc(-14.13 * var(--u)); top: calc(11.45 * var(--u)); width: calc(139.25 * var(--u)); height: calc(104.43 * var(--u)); transform: rotate(-4.78deg); transform-origin: 0 0; }
+.rt__img--cur   { left: calc(249.2 * var(--u)); top: calc(.1 * var(--u)); width: calc(90.66 * var(--u)); height: calc(127.6 * var(--u)); transform: rotate(5.36deg); transform-origin: 0 0; }
 
 .rt__panel {
   display: flex;
@@ -247,6 +249,13 @@
 
 /* ---------- Темна, мобайл (121:14160): фон-сяйво, червоні картки ------ */
 @media (max-width: 699.98px) {
+  /* Figma 121:14160 / 133:17036: панель з текстом виступає за картку 113 — 116 (due) і 119 (bump, cur) по висоті.
+     Фото й так обрізає .rt__card-bg, тому картка може не обрізати панель. */
+  .rt__card { overflow: visible; }
+  .rt__card--due .rt__panel { margin-block: calc(-1.5 * var(--u)); }
+  .rt__card--bump .rt__panel,
+  .rt__card--cur .rt__panel { margin-block: calc(-3 * var(--u)); }
+
   [data-theme="dark"] .rt {
     background:
       radial-gradient(ellipse calc(268.8 * var(--u)) calc(303.7 * var(--u)) at calc(175.5 * var(--u)) calc(365.2 * var(--u)),
@@ -275,6 +284,17 @@
   [data-theme="dark"] .rt__card--cur .rt__card-bg {
     background: radial-gradient(ellipse calc(92 * var(--u)) calc(169.2 * var(--u)) at calc(288 * var(--u)) calc(28.1 * var(--u)),
       rgba(255, 0, 98, .61) 0%, rgba(205, 13, 87, .46) 25%, rgba(154, 27, 76, .3) 50%, rgba(54, 54, 54, 0) 100%);
+  }
+  /* Figma 121:14194 / 121:14208: ефект GLASS на картці → світлий кант 1px (заміряно з експорту: ~15%, зверху ~35%) */
+  [data-theme="dark"] .rt__card--due::after,
+  [data-theme="dark"] .rt__card--cur::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;            /* над фоном-фото (.rt__card-bg теж −1, але раніше в DOM), під панеллю з текстом */
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), inset 0 1px 0 rgba(255, 255, 255, .22);
+    pointer-events: none;
   }
 }
 
