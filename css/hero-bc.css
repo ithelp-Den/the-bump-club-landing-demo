@@ -379,9 +379,9 @@
   .hbc__ctas .hbc__btn:first-child { width: auto; background: var(--grad); }
   .hbc__btn--ghost { background: var(--hbc-ghost); color: var(--ink); -webkit-backdrop-filter: blur(calc(30 * var(--u))); backdrop-filter: blur(calc(30 * var(--u))); }
 
-  .hbc__chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--u)) calc(24 * var(--u)); } /* на 700–1000 (текст ≥12px) пункти переносяться */
-  [data-theme="dark"] .hbc__chips { column-gap: calc(14 * var(--u)); }
-  [data-theme="dark"] .hc .hbc__chip--lessons { order: -1; }
+  .hbc__chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--u)) calc(14 * var(--u)); max-width: calc(665 * var(--u)); }
+  /* пункти як у hero A; ряд не заходить під плашку «FROM 29€» (B: x 727, C: x 711) — якщо не влазить, третій переноситься */
+  .hc .hbc__chips { max-width: calc(650 * var(--u)); }
   .hbc__chip {
     display: flex; align-items: center; gap: calc(8 * var(--u));
     padding: calc(4 * var(--u)) calc(8 * var(--u));

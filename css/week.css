@@ -548,6 +548,19 @@
   .wk__ico { width: calc(26.572 * var(--u)); height: calc(26.572 * var(--u)); }
   .wk__row:nth-child(3) > span:last-child { flex: 1 1 0; width: auto; }
 
+  /* Planning / After birth без кільця й повзунка — Figma 186:2532 (Julia, 03.12):
+     блок тексту на всю ширину колонки, по центру між вкладками і плашкою квізу. */
+  .wk[data-stage="plan"] .wk__sides,
+  .wk[data-stage="post"] .wk__sides { width: calc(644.826 * var(--u)); margin-block: auto; }
+  .wk__side--wide { gap: calc(32 * var(--u)); }
+  .wk__side--wide .wk__stage { gap: calc(4 * var(--u)); }
+  .wk__side--wide .wk__stage-t { font-size: max(var(--fmin), calc(56 * var(--u))); }
+  .wk__side--wide .wk__stage-s { font-size: max(var(--fmin), calc(24 * var(--u))); line-height: 1.26; }
+  .wk__side--wide .wk__row { gap: calc(21.15 * var(--u)); font-size: max(var(--fmin), calc(24 * var(--u))); }
+  .wk__side--wide .wk__row + .wk__row { margin-top: calc(16 * var(--u)); }
+  .wk__side--wide .wk__row + .wk__row::before { top: calc(-8 * var(--u) - .5px); }
+  .wk__side--wide .wk__ico { width: calc(33.235 * var(--u)); height: calc(33.235 * var(--u)); }
+
   .wk__quiz { flex: none; width: calc(644.826 * var(--u)); height: calc(134.634 * var(--u)); }
   .wk__quiz-box {
     top: calc(-.886 * var(--u));

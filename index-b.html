@@ -102,11 +102,10 @@
         <a class="btn hbc__btn anim-bounce" href="#plans" data-th-event="click_join" data-th-param-place="hero-b"><span>Join the club</span><svg class="hbc__arrow" viewBox="0 0 16.6997 12.5163" aria-hidden="true"><path fill="currentColor" d="M0.849837 5.40833C0.380485 5.40833 0 5.78881 0 6.25816C0 6.72752 0.380485 7.108 0.849837 7.108V6.25816V5.40833ZM0.849837 6.25816V7.108H15.8498V6.25816V5.40833H0.849837V6.25816ZM16.4508 6.85909C16.7826 6.52721 16.7826 5.98912 16.4508 5.65724L11.0424 0.248911C10.7106 -0.0829706 10.1725 -0.0829706 9.84058 0.248911C9.5087 0.580793 9.5087 1.11888 9.84058 1.45076L14.648 6.25816L9.84058 11.0656C9.5087 11.3974 9.5087 11.9355 9.84058 12.2674C10.1725 12.5993 10.7106 12.5993 11.0424 12.2674L16.4508 6.85909Z"/></svg></a>
         <a class="btn btn--ghost hbc__btn hbc__btn--ghost d-only" href="#plans" data-th-event="click_join" data-th-param-place="hero-b"><span>Join the club</span><svg class="hbc__arrow" viewBox="0 0 16.6997 12.5163" aria-hidden="true"><path fill="currentColor" d="M0.849837 5.40833C0.380485 5.40833 0 5.78881 0 6.25816C0 6.72752 0.380485 7.108 0.849837 7.108V6.25816V5.40833ZM0.849837 6.25816V7.108H15.8498V6.25816V5.40833H0.849837V6.25816ZM16.4508 6.85909C16.7826 6.52721 16.7826 5.98912 16.4508 5.65724L11.0424 0.248911C10.7106 -0.0829706 10.1725 -0.0829706 9.84058 0.248911C9.5087 0.580793 9.5087 1.11888 9.84058 1.45076L14.648 6.25816L9.84058 11.0656C9.5087 11.3974 9.5087 11.9355 9.84058 12.2674C10.1725 12.5993 10.7106 12.5993 11.0424 12.2674L16.4508 6.85909Z"/></svg></a>
       </div>
-      <ul class="hbc__chips d-only">
-        <li class="hbc__chip hbc__chip--guar"><span class="hbc__ic"><img src="images/hero-bc/ic-guaranty.svg" alt="" width="30" height="30"></span>Money-back guarantee</li>
-        <li class="hbc__chip hbc__chip--cancel"><span class="hbc__ic"><img src="images/hero-bc/ic-close.svg" alt="" width="30" height="30"></span>Cancel anytime</li>
-        <li class="hbc__chip hbc__chip--pay light-only"><span class="hbc__ic"><img src="images/hero-bc/ic-card.svg" alt="" width="30" height="30"></span>From €29 a month</li>
-        <li class="hbc__chip hbc__chip--lessons dark-only"><span class="hbc__ic"><img class="hbc__ic-book" src="images/hero-bc/ic-book.svg" alt="" width="20" height="16"></span>240+ Mobility &amp; power lessons</li>
+      <ul class="hbc__chips d-only"><!-- як у головному hero (Figma 172:3202): правка Liliia 03.12 -->
+        <li class="hbc__chip"><span class="hbc__ic"><img src="images/hero-bc/ic-shield.svg" alt="" width="30" height="30"></span>Start safely at your week</li>
+        <li class="hbc__chip"><span class="hbc__ic"><img src="images/hero-bc/ic-expert.svg" alt="" width="30" height="30"></span>Built with experts</li>
+        <li class="hbc__chip hbc__chip--lessons"><span class="hbc__ic"><img class="hbc__ic-book" src="images/hero-bc/ic-book.svg" alt="" width="20" height="16"></span>240+ Mobility &amp; power lessons</li>
       </ul>
     </div>
 
@@ -274,7 +273,7 @@
 
         <!-- Що є в клубі на цьому етапі -->
         <div class="wk__sides">
-          <div class="wk__side" id="wk-p-plan" role="tabpanel" aria-labelledby="wk-tab-plan" hidden>
+          <div class="wk__side wk__side--wide" id="wk-p-plan" role="tabpanel" aria-labelledby="wk-tab-plan" hidden>
             <div class="wk__stage">
               <h3 class="wk__stage-t t-head">Ready Before pregnancy</h3>
               <p class="wk__stage-s">Build strength and good habits first</p>
@@ -292,7 +291,7 @@
               <li class="wk__row"><img class="wk__ico" src="images/week/row-belly.svg" alt="" width="22" height="22"><span>Women in trimester <span data-wk-tri>2</span>, just like you</span></li>
             </ul>
           </div>
-          <div class="wk__side" id="wk-p-post" role="tabpanel" aria-labelledby="wk-tab-post" hidden>
+          <div class="wk__side wk__side--wide" id="wk-p-post" role="tabpanel" aria-labelledby="wk-tab-post" hidden>
             <div class="wk__stage">
               <h3 class="wk__stage-t t-head">Back After birth</h3>
               <p class="wk__stage-s">A gentle return, at your own speed</p>
@@ -334,7 +333,7 @@
   </div>
 </section>
 <!-- 05 · Less doubts. More support
-     Figma: десктоп 172:3280 (біла) / 136:18951 (темна), мобайл 136:20477 / 129:15645.
+     Figma: десктоп 172:3280 (біла; плашки — зменшений варіант 193:2967, 20px, без дубля праворуч) / 136:18951 (темна), мобайл 136:20477 / 129:15645.
      Плашки з питаннями «літають» (.anim-float, різні --fd / --fa / --fdur у css/doubts.css).
      Фото: виріз з маскою Figma, запечений у прозорий WebP (окремо для десктопа і мобайла,
      бо маска різна). Позиції — точно як у Figma, навіть якщо близько до краю. -->
@@ -356,12 +355,11 @@
 
     <ul class="ld__qs">
       <li class="ld__q ld__q--which anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Which exercises can<br> I do when pregnant?</span></li>
-      <li class="ld__q ld__q--safe anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Is this exercise<br> safe for my baby?</span></li>
+      <li class="ld__q ld__q--safe anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Is this exercise<br class="m-only"> safe<br class="d-only"> for my baby?</span></li>
       <li class="ld__q ld__q--weight anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>How much weight<br> gain is normal?</span></li>
       <li class="ld__q ld__q--back anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Back pain at week<br> 24. Is it normal?</span></li>
       <li class="ld__q ld__q--body anim-float m-only"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>How do I get my body<br> back after birth?</span></li>
       <li class="ld__q ld__q--lift anim-float d-only"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Can I lift weights<br> while pregnant?</span></li>
-      <li class="ld__q ld__q--safe2 anim-float d-only" aria-hidden="true"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Is this exercise<br> safe for my baby?</span></li>
     </ul>
 
     <figure class="ld__card">
@@ -702,7 +700,7 @@
               <s class="pl__old"><span class="pl__sr">Regular price </span>€147</s>
             </p>
             <p class="pl__price" data-pl-period="12" aria-hidden="true">
-              <span class="pl__now"><span class="pl__amt"><span data-pay-amount="v3">243</span><span data-pay-currency="v3">€</span></span><span class="pl__per">for 12 months</span></span>
+              <span class="pl__now"><span class="pl__amt"><span data-pay-amount="v3">399</span><span data-pay-currency="v3">€</span></span><span class="pl__per">for 12 months</span></span>
               <s class="pl__old"><span class="pl__sr">Regular price </span>€348</s>
             </p>
           </div>
@@ -739,7 +737,7 @@
               <s class="pl__old"><span class="pl__sr">Regular price </span>€87</s>
             </p>
             <p class="pl__price" data-pl-period="12" aria-hidden="true">
-              <span class="pl__now"><span class="pl__amt"><span data-pay-amount="v6">399</span><span data-pay-currency="v6">€</span></span><span class="pl__per">for 12 months</span></span>
+              <span class="pl__now"><span class="pl__amt"><span data-pay-amount="v6">243</span><span data-pay-currency="v6">€</span></span><span class="pl__per">for 12 months</span></span>
               <s class="pl__old"><span class="pl__sr">Regular price </span>€588</s>
             </p>
           </div>
@@ -1006,9 +1004,8 @@
   </div>
 </section>
 <!-- ═════════════ FAQ «Good to know» (Figma 136:17586 / 136:17458) ═════════════
-     Усі питання відкриті за замовчуванням (як у Figma на обох макетах).
-     Клік по питанню відкриває / закриває відповідь (js/faq-bc.js).
-     Де тексти відповідей у Figma різні для десктопу і мобайлу — .d-only / .m-only.
+     Усі питання закриті від початку; клік відкриває одну відповідь (js/faq-bc.js).
+     Тексти відповідей однакові на десктопі й мобайлі — з мобайлу 136:17458 (правка Liliia 03.12).
      --fq-dm / --fq-mm: вертикальні відступи відкритого пункту (у Figma пункти 1–7 мають
      фіксовану висоту 153 з вмістом по центру; тут це відтворено маржинами). -->
 <section class="sec fq" id="faq">
@@ -1043,7 +1040,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at"><span class="d-only">Yes. Your workouts stay closed, and the guides, the community and the live sessions stay open. When your doctor says yes, you confirm it in the club and your workouts open.</span><span class="m-only">Yes. Your workouts stay closed, but the guides, the community and the live sessions stay open. When your doctor says yes, you confirm it in the club and your workouts open.</span></p>
+                <p class="fq__at">Yes. Your workouts stay closed, but the guides, the community and the live sessions stay open. When your doctor says yes, you confirm it in the club and your workouts open.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
@@ -1079,7 +1076,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at"><span class="d-only">About 20 to 30 minutes a day. You choose how many days a week you train. Missed a day? There is nothing to catch up.</span><span class="m-only">About 15-25 min/day. You choose how many days a week you train. Missed a day? There is nothing to catch up, follow your week.</span></p>
+                <p class="fq__at">About 15-25 min/day. You choose how many days a week you train. Missed a day? There is nothing to catch up, follow your week.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
@@ -1097,7 +1094,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at"><span class="d-only">Here the plan is built for your week. You open the club and know what to do today. And you have experts and women at your stage next to you.</span><span class="m-only">I’ve brought workouts for your pregnancy stage and practical guides into one place, so you can spend less time searching, checking- and more time caring for yourself. You also get expert sessions &amp; community.</span></p>
+                <p class="fq__at">I’ve brought workouts for your pregnancy stage and practical guides into one place, so you can spend less time searching, checking- and more time caring for yourself. You also get expert sessions &amp; community.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
@@ -1115,7 +1112,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at"><span class="d-only">All workouts are already filmed, so your plan keeps going. Karyna comes back to the live sessions with her own story.</span><span class="m-only">You can continue at your own pace while I take time with my baby. I’ll return to live sessions when I’m ready, with new experiences to share.</span></p>
+                <p class="fq__at">You can continue at your own pace while I take time with my baby. I’ll return to live sessions when I’m ready, with new experiences to share.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
@@ -1133,7 +1130,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at"><span class="d-only">The club moves with you to recovery. It starts gently, with breathing. Later you can go on to regular training with Karyna. It is the same subscription.</span><span class="m-only">The club moves with you to recovery. It starts gently, with breathing. Later you can go on to regular training with Karyna. It is the same subscription &amp; all materials with further updates</span></p>
+                <p class="fq__at">The club moves with you to recovery. It starts gently, with breathing. Later you can go on to regular training with Karyna. It is the same subscription &amp; all materials with further updates</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
@@ -1151,7 +1148,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at"><span class="d-only">Essential gives you workouts and guides. Full Club adds the community, a live session with an expert and a Q&amp;A with Karyna every month. You can change your plan anytime.</span><span class="m-only">Essential gives you workouts and guides. Full Club adds the community, live sessions with an experts &amp; Q&amp;A with Karyna every month. You can change your plan anytime.</span></p>
+                <p class="fq__at">Essential gives you workouts and guides. Full Club adds the community, live sessions with an experts &amp; Q&amp;A with Karyna every month. You can change your plan anytime.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
@@ -1169,7 +1166,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at"><span class="d-only">Doors open on December 8. Join now and your place is saved. We email you on opening day.</span><span class="m-only">The Full club opens on December 8, but you can get started as soon as you join. Complete your questionnaire, explore the first preparation guides while you wait. We’ll email you on opening day when your full access is ready.</span></p>
+                <p class="fq__at">The Full club opens on December 8, but you can get started as soon as you join. Complete your questionnaire, explore the first preparation guides while you wait. We’ll email you on opening day when your full access is ready.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>

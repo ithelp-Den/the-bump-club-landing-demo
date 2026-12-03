@@ -127,7 +127,6 @@
 .ld__q--back   { --fd: -3.2s; --fa: -5; --fdur: 4.1s; }
 .ld__q--body   { --fd: -0.9s; --fa: -6; --fdur: 5.3s; }
 .ld__q--lift   { --fd: -2.7s; --fa: -6; --fdur: 4.6s; }
-.ld__q--safe2  { --fd: -1.8s; --fa: -7; --fdur: 5.1s; }
 
 /* картка-цитата */
 .ld__card {
@@ -190,6 +189,7 @@
     font-size: max(var(--fmin), calc(24 * var(--u)));
   }
 
+  /* Плашки: зменшений варіант Julia (Figma 193:2967 у 172:3280): 20px, висота 80, інші позиції */
   .ld__q {
     gap: calc(6.545 * var(--u));
     padding: 0 calc(13.091 * var(--u));
@@ -197,16 +197,14 @@
     height: calc(80 * var(--u));
     box-shadow: 0 calc(45.818 * var(--u)) calc(98.18 * var(--u)) rgba(20, 16, 15, .06),
                 0 calc(16.364 * var(--u)) calc(45.82 * var(--u)) rgba(20, 16, 15, .07);
-    font-size: max(var(--fmin), calc(24 * var(--u)));
+    font-size: max(var(--fmin), calc(20 * var(--u)));
   }
   .ld__q img { width: calc(29.455 * var(--u)); height: calc(29.455 * var(--u)); }
-  .ld__q--which  { left: calc(501 * var(--u));  top: calc(491.15 * var(--u)); --qw: calc(292 * var(--u)); --qlh: 1.05; z-index: 2; }
-  .ld__q--safe   { left: calc(30 * var(--u));   top: calc(379.15 * var(--u)); --qw: calc(257 * var(--u)); }
-  .ld__q--weight { left: calc(188 * var(--u));  top: calc(491.15 * var(--u)); --qw: calc(263 * var(--u)); }
-  .ld__q--back   { left: calc(345 * var(--u));  top: calc(379.15 * var(--u)); --qw: calc(266 * var(--u));
-    font-size: max(var(--fmin), calc(24 * var(--u))); }
-  .ld__q--lift   { left: calc(1056 * var(--u)); top: calc(471.15 * var(--u)); --qw: calc(254 * var(--u)); }
-  .ld__q--safe2  { left: calc(1144 * var(--u)); top: calc(354.15 * var(--u)); --qw: calc(258 * var(--u)); }
+  .ld__q--which  { left: calc(517 * var(--u));  top: calc(497 * var(--u)); --qw: calc(265 * var(--u)); --qlh: 1.05; z-index: 2; }
+  .ld__q--safe   { left: calc(79 * var(--u));   top: calc(386 * var(--u)); --qw: calc(231.455 * var(--u)); }
+  .ld__q--weight { left: calc(185 * var(--u));  top: calc(498 * var(--u)); --qw: calc(245 * var(--u)); height: calc(71.455 * var(--u)); }
+  .ld__q--back   { left: calc(397 * var(--u));  top: calc(381 * var(--u)); --qw: calc(247 * var(--u)); }
+  .ld__q--lift   { left: calc(1120 * var(--u)); top: calc(445 * var(--u)); --qw: calc(236 * var(--u)); }
 
   .ld__card {
     left: calc(1024.474 * var(--u)); top: calc(135 * var(--u));
