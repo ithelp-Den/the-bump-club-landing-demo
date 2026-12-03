@@ -381,7 +381,7 @@
 
   .hbc__chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--u)) calc(24 * var(--u)); } /* на 700–1000 (текст ≥12px) пункти переносяться */
   /* Figma 03.12: в обох темах ті самі 3 пункти з кроком 24 (як у hero A) */
-  /* C (219:2997): «240+ Mobility / & power lessons» у 2 рядки; нижче 1080 (шрифт упирається в 12px, ряд
+  /* B і C (219:2997): «240+ Mobility / & power lessons» у 2 рядки; нижче 1080 (шрифт упирається в 12px, ряд
      переноситься) — в один рядок, щоб пункт не наїжджав на напис «plan for every week» */
 }
 @media (min-width: 700px) and (max-width: 1079.98px) {
