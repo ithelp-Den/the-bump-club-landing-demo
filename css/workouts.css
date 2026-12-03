@@ -44,11 +44,26 @@
   flex-wrap: nowrap;
 }
 .wo__pills-vp { width: 100%; }
+/* Мобайл (03.12): конвеєр — ряд (6 топіків + 6 копій) повільно і безкінечно їде вліво.
+   padding-right = gap, тож половина ширини = рівно один набір → зсув −50% стикується без шва. */
 @media (max-width: 699.98px) {
-  .wo__pills { position: relative; left: calc(200 * var(--u)); will-change: transform; }
+  .wo__pills {
+    justify-content: flex-start;
+    width: max-content;
+    padding-right: calc(8 * var(--u));
+    animation: wo-conveyor 40s linear infinite;
+    will-change: transform;
+  }
+}
+@keyframes wo-conveyor {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (max-width: 699.98px) and (prefers-reduced-motion: reduce) {
+  .wo__pills { animation: none; }
 }
 @media (min-width: 700px) {
-  .wo__pills { transform: none !important; }   /* на десктопі ряд статичний */
+  .wo__pills { transform: none !important; animation: none; }   /* на десктопі ряд статичний */
 }
 .wo__pill {
   flex: none;

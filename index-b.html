@@ -393,15 +393,22 @@
 <section class="sec wo" id="workouts">
   <div class="wrap wo__wrap">
 
-    <!-- Мобайл (03.12): топіки їдуть від скролу (data-strip, js/core.js), стартують зсунутими вправо й проходять увесь ряд; на десктопі стоять -->
+    <!-- Мобайл (03.12, оновлено): топіки — безкінечний конвеєр, повільно їдуть вліво незалежно від скролу (CSS-анімація).
+         Для безшовного циклу ряд продубльовано (копії m-only, aria-hidden). На десктопі ряд стоїть. -->
     <div class="wo__pills-vp">
-    <ul class="wo__pills" aria-label="Workout topics" data-strip data-strip-speed="0.45">
+    <ul class="wo__pills" aria-label="Workout topics">
       <li class="wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-birth.svg" alt="" width="27" height="27"></span>Birth prep</li>
       <li class="wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-back.svg" alt="" width="27" height="27"></span>Back pain relief</li>
       <li class="wo__pill wo__pill--sm"><span class="wo__pi wo__pi--dot"><img class="wo__pi-pelvic" src="images/workouts/pill-pelvic.svg" alt="" width="14" height="12"></span>Pelvic floor</li>
       <li class="wo__pill"><span class="wo__pi wo__pi--dot"><img class="wo__pi-breath" src="images/workouts/pill-breath.svg" alt="" width="14" height="14"></span>Breathing</li>
       <li class="wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-mobility.svg" alt="" width="27" height="27"></span>Mobility</li>
       <li class="wo__pill"><span class="wo__pi wo__pi--dot"><img class="wo__pi-strength" src="images/workouts/pill-strength.svg" alt="" width="12" height="12"></span>Strength</li>
+      <li aria-hidden="true" class="m-only wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-birth.svg" alt="" width="27" height="27"></span>Birth prep</li>
+      <li aria-hidden="true" class="m-only wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-back.svg" alt="" width="27" height="27"></span>Back pain relief</li>
+      <li aria-hidden="true" class="m-only wo__pill wo__pill--sm"><span class="wo__pi wo__pi--dot"><img class="wo__pi-pelvic" src="images/workouts/pill-pelvic.svg" alt="" width="14" height="12"></span>Pelvic floor</li>
+      <li aria-hidden="true" class="m-only wo__pill"><span class="wo__pi wo__pi--dot"><img class="wo__pi-breath" src="images/workouts/pill-breath.svg" alt="" width="14" height="14"></span>Breathing</li>
+      <li aria-hidden="true" class="m-only wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-mobility.svg" alt="" width="27" height="27"></span>Mobility</li>
+      <li aria-hidden="true" class="m-only wo__pill"><span class="wo__pi wo__pi--dot"><img class="wo__pi-strength" src="images/workouts/pill-strength.svg" alt="" width="12" height="12"></span>Strength</li>
     </ul>
     </div>
 
