@@ -89,6 +89,12 @@
   pointer-events: none;
 }
 .hd__photo img { width: 100%; height: auto; }
+/* 03.12: у файлі низ фото не догасає до нуля (альфа ~20%) → на вищих екранах видно різкий зріз.
+   Догашуємо до повної прозорості біля нижнього краю (у Figma 116:9629 маска теж гасне до 0). */
+.hd__photo img {
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%);
+          mask-image: linear-gradient(180deg, #000 78%, transparent 99%);
+}
 
 /* ---------- Картка «Week 24 of 40» (тільки десктоп, літає) ---------- */
 .hd__week-w {

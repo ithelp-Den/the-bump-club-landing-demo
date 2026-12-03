@@ -119,9 +119,7 @@
 .fc__btn:active { transform: translateX(-50%) scale(.98); }
 .fc__arrow { width: calc(16.7 * var(--u)); height: auto; flex: none; }
 
-/* Темна мобільна версія: у Figma плашка без «скла» і текст вужчий */
-[data-theme="dark"] .fc__note { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-[data-theme="dark"] .fc__text { width: calc(139 * var(--u)); }
+/* Темна мобільна версія: у Figma була без «скла», але дизайнерка (03.12) попросила плашку як у світлій */
 
 /* ---------- Десктоп -------------------------------------------------- */
 @media (min-width: 700px) {

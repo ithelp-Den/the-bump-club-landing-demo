@@ -388,11 +388,13 @@
      після стрілок / свайпу / крапок / повзунка / запуску відео автоскрол вимикається до перезавантаження.
      Відеокартки — контракт js/video-optimize.js (.video-card-item / .video-wrapper-small / .video-player / .video-overlay).
      Відео: CDN itden-cdn.b-cdn.net/vd/t5/ (data-src), постери = кадри з Figma.
-     Слайди без відео прибрано («Belly breathing on ball» немає на CDN). Слайди 6–10 тимчасово повторюють 1–5 (у Figma прогрес-бар показує 6 видимих із ~24 відео). ═════════════ -->
+     Слайди без відео прибрано («Belly breathing on ball» немає на CDN). Лише 5 реальних слайдів без повторів і без перемотки на початок (прохання 03.12); крапок на мобайлі 5 — по одній на слайд. ═════════════ -->
 <section class="sec wo" id="workouts">
   <div class="wrap wo__wrap">
 
-    <ul class="wo__pills" aria-label="Workout topics">
+    <!-- Мобайл (03.12): топіки їдуть від скролу (data-strip, js/core.js), стартують зсунутими вправо й проходять увесь ряд; на десктопі стоять -->
+    <div class="wo__pills-vp">
+    <ul class="wo__pills" aria-label="Workout topics" data-strip data-strip-speed="0.45">
       <li class="wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-birth.svg" alt="" width="27" height="27"></span>Birth prep</li>
       <li class="wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-back.svg" alt="" width="27" height="27"></span>Back pain relief</li>
       <li class="wo__pill wo__pill--sm"><span class="wo__pi wo__pi--dot"><img class="wo__pi-pelvic" src="images/workouts/pill-pelvic.svg" alt="" width="14" height="12"></span>Pelvic floor</li>
@@ -400,6 +402,7 @@
       <li class="wo__pill"><span class="wo__pi"><img class="wo__pi-full" src="images/workouts/pill-mobility.svg" alt="" width="27" height="27"></span>Mobility</li>
       <li class="wo__pill"><span class="wo__pi wo__pi--dot"><img class="wo__pi-strength" src="images/workouts/pill-strength.svg" alt="" width="12" height="12"></span>Strength</li>
     </ul>
+    </div>
 
     <div class="wo__head">
       <div class="wo__intro">
@@ -479,81 +482,17 @@
             </div>
           </div>
         </div>
-        <div class="swiper-slide wo__slide">
-          <div class="wo__card video-card-item">
-            <div class="wo__media video-wrapper-small">
-              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/14%20Seated%20Ball%20Hip%20Circles.mp4" poster="images/workouts/poster-1.webp" playsinline muted loop preload="metadata" aria-label="Seated ball hip circles"></video>
-              <div class="video-overlay">
-                <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Seated ball hip circles">
-                  <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
-                  <svg viewBox="0 0 104.247 105.39" aria-hidden="true"><path class="icon-play" d="M49.5285 46.2274C48.7722 46.3679 48.134 46.9168 47.9222 47.6136C47.8321 47.9178 47.3218 57.2734 47.3784 57.5841C47.4688 58.0716 47.8368 58.6162 48.2691 58.9001C48.8657 59.2983 49.6996 59.3892 50.3286 59.1305C50.445 59.08 52.3946 58.1399 54.6572 57.0363C58.4819 55.1737 58.7946 55.0168 59.0258 54.8221C59.4496 54.4657 59.6903 53.9744 59.7217 53.3981C59.7532 52.8218 59.5676 52.3023 59.1856 51.8924C58.9739 51.6684 58.6872 51.4716 55.0892 49.1166C52.9627 47.7251 51.1458 46.5383 51.0552 46.4838C50.6606 46.2444 50.0214 46.1373 49.5285 46.2274Z" fill="#fff"/><g class="icon-pause" style="display:none" fill="#fff"><rect x="45.6" y="46" width="4.4" height="13.4" rx="1.2"/><rect x="54" y="46" width="4.4" height="13.4" rx="1.2"/></g></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide wo__slide">
-          <div class="wo__card video-card-item">
-            <div class="wo__media video-wrapper-small">
-              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/12%20SWITCH%20Figure-4%20Glute%20Bridge.mp4" poster="images/workouts/poster-3.webp" playsinline muted loop preload="metadata" aria-label="Figure-4 glute bridge"></video>
-              <div class="video-overlay">
-                <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Figure-4 glute bridge">
-                  <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
-                  <svg viewBox="0 0 104.247 105.39" aria-hidden="true"><path class="icon-play" d="M49.5285 46.2274C48.7722 46.3679 48.134 46.9168 47.9222 47.6136C47.8321 47.9178 47.3218 57.2734 47.3784 57.5841C47.4688 58.0716 47.8368 58.6162 48.2691 58.9001C48.8657 59.2983 49.6996 59.3892 50.3286 59.1305C50.445 59.08 52.3946 58.1399 54.6572 57.0363C58.4819 55.1737 58.7946 55.0168 59.0258 54.8221C59.4496 54.4657 59.6903 53.9744 59.7217 53.3981C59.7532 52.8218 59.5676 52.3023 59.1856 51.8924C58.9739 51.6684 58.6872 51.4716 55.0892 49.1166C52.9627 47.7251 51.1458 46.5383 51.0552 46.4838C50.6606 46.2444 50.0214 46.1373 49.5285 46.2274Z" fill="#fff"/><g class="icon-pause" style="display:none" fill="#fff"><rect x="45.6" y="46" width="4.4" height="13.4" rx="1.2"/><rect x="54" y="46" width="4.4" height="13.4" rx="1.2"/></g></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide wo__slide">
-          <div class="wo__card video-card-item">
-            <div class="wo__media video-wrapper-small">
-              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/02%20Puppy%20Pose%20Hip%20Raises.mp4" poster="images/workouts/poster-4.webp" playsinline muted loop preload="metadata" aria-label="Puppy pose hip raises"></video>
-              <div class="video-overlay">
-                <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Puppy pose hip raises">
-                  <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
-                  <svg viewBox="0 0 104.247 105.39" aria-hidden="true"><path class="icon-play" d="M49.5285 46.2274C48.7722 46.3679 48.134 46.9168 47.9222 47.6136C47.8321 47.9178 47.3218 57.2734 47.3784 57.5841C47.4688 58.0716 47.8368 58.6162 48.2691 58.9001C48.8657 59.2983 49.6996 59.3892 50.3286 59.1305C50.445 59.08 52.3946 58.1399 54.6572 57.0363C58.4819 55.1737 58.7946 55.0168 59.0258 54.8221C59.4496 54.4657 59.6903 53.9744 59.7217 53.3981C59.7532 52.8218 59.5676 52.3023 59.1856 51.8924C58.9739 51.6684 58.6872 51.4716 55.0892 49.1166C52.9627 47.7251 51.1458 46.5383 51.0552 46.4838C50.6606 46.2444 50.0214 46.1373 49.5285 46.2274Z" fill="#fff"/><g class="icon-pause" style="display:none" fill="#fff"><rect x="45.6" y="46" width="4.4" height="13.4" rx="1.2"/><rect x="54" y="46" width="4.4" height="13.4" rx="1.2"/></g></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide wo__slide">
-          <div class="wo__card video-card-item">
-            <div class="wo__media video-wrapper-small">
-              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/01%20Kneeling%20Band%20Shoulder%20Pass-Throughs.mp4" poster="images/workouts/poster-5.webp" playsinline muted loop preload="metadata" aria-label="Kneeling band shoulder pass-throughs"></video>
-              <div class="video-overlay">
-                <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Kneeling band shoulder pass-throughs">
-                  <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
-                  <svg viewBox="0 0 104.247 105.39" aria-hidden="true"><path class="icon-play" d="M49.5285 46.2274C48.7722 46.3679 48.134 46.9168 47.9222 47.6136C47.8321 47.9178 47.3218 57.2734 47.3784 57.5841C47.4688 58.0716 47.8368 58.6162 48.2691 58.9001C48.8657 59.2983 49.6996 59.3892 50.3286 59.1305C50.445 59.08 52.3946 58.1399 54.6572 57.0363C58.4819 55.1737 58.7946 55.0168 59.0258 54.8221C59.4496 54.4657 59.6903 53.9744 59.7217 53.3981C59.7532 52.8218 59.5676 52.3023 59.1856 51.8924C58.9739 51.6684 58.6872 51.4716 55.0892 49.1166C52.9627 47.7251 51.1458 46.5383 51.0552 46.4838C50.6606 46.2444 50.0214 46.1373 49.5285 46.2274Z" fill="#fff"/><g class="icon-pause" style="display:none" fill="#fff"><rect x="45.6" y="46" width="4.4" height="13.4" rx="1.2"/><rect x="54" y="46" width="4.4" height="13.4" rx="1.2"/></g></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide wo__slide">
-          <div class="wo__card video-card-item">
-            <div class="wo__media video-wrapper-small">
-              <video class="video-player" data-src="https://itden-cdn.b-cdn.net/vd/t5/01%20Seated%20Knee%20Extensions.mp4" poster="images/workouts/poster-6.webp" playsinline muted loop preload="metadata" aria-label="Seated knee extensions"></video>
-              <div class="video-overlay">
-                <div class="video-play-btn wo__play" role="button" tabindex="0" aria-label="Play: Seated knee extensions">
-                  <img src="images/workouts/play-ring.svg" alt="" width="104" height="105">
-                  <svg viewBox="0 0 104.247 105.39" aria-hidden="true"><path class="icon-play" d="M49.5285 46.2274C48.7722 46.3679 48.134 46.9168 47.9222 47.6136C47.8321 47.9178 47.3218 57.2734 47.3784 57.5841C47.4688 58.0716 47.8368 58.6162 48.2691 58.9001C48.8657 59.2983 49.6996 59.3892 50.3286 59.1305C50.445 59.08 52.3946 58.1399 54.6572 57.0363C58.4819 55.1737 58.7946 55.0168 59.0258 54.8221C59.4496 54.4657 59.6903 53.9744 59.7217 53.3981C59.7532 52.8218 59.5676 52.3023 59.1856 51.8924C58.9739 51.6684 58.6872 51.4716 55.0892 49.1166C52.9627 47.7251 51.1458 46.5383 51.0552 46.4838C50.6606 46.2444 50.0214 46.1373 49.5285 46.2274Z" fill="#fff"/><g class="icon-pause" style="display:none" fill="#fff"><rect x="45.6" y="46" width="4.4" height="13.4" rx="1.2"/><rect x="54" y="46" width="4.4" height="13.4" rx="1.2"/></g></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
 
     <div class="wo__ctrl">
       <div class="wo__bar d-only" aria-hidden="true"></div>
       <div class="wo__dots m-only" aria-label="Slides">
-        <button class="wo__dot is-active" type="button" aria-label="Go to start"></button>
-        <button class="wo__dot" type="button" aria-label="Go to slide group 2"></button>
-        <button class="wo__dot" type="button" aria-label="Go to slide group 3"></button>
-        <button class="wo__dot" type="button" aria-label="Go to end"></button>
+        <button class="wo__dot is-active" type="button" aria-label="Go to slide 1"></button>
+        <button class="wo__dot" type="button" aria-label="Go to slide 2"></button>
+        <button class="wo__dot" type="button" aria-label="Go to slide 3"></button>
+        <button class="wo__dot" type="button" aria-label="Go to slide 4"></button>
+        <button class="wo__dot" type="button" aria-label="Go to slide 5"></button>
       </div>
       <div class="wo__arrows">
         <button class="wo__arrow wo__prev" type="button" aria-label="Previous video"><img src="images/workouts/arrow.svg" alt="" width="45" height="45"></button>
@@ -612,7 +551,7 @@
           <li class="cl__card">
             <svg class="cl__tile" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="6" fill="#F0227F" fill-opacity=".09"/><path fill="currentColor" d="M16.2449 21.8087H11.8664C11.6909 21.8067 11.5127 21.7691 11.3515 21.6929C10.8773 21.4666 10.7214 20.9763 11.007 20.5976C11.007 20.5976 15.0966 16.2757 17.2168 13.4444C19.2864 10.6807 21.7079 6.38747 21.7079 6.38747C21.911 6.11729 22.3066 5.95768 22.7206 6.00983C23.2669 6.07764 23.6416 6.48446 23.5578 6.92053L21.7551 16.1913H26.1336C26.3091 16.1933 26.4873 16.2309 26.6485 16.3071C27.1227 16.5334 27.2786 17.0237 26.993 17.4024C26.993 17.4024 23.1301 21.3863 21.0062 24.2222C18.9536 26.9628 16.2921 31.6125 16.2921 31.6125C16.089 31.8827 15.6934 32.0423 15.2794 31.9902C14.7331 31.9224 14.3584 31.5155 14.4422 31.0795L16.2449 21.8087Z"/></svg>
             <h4 class="cl__card-title">Module for Advanced</h4>
-            <p class="cl__card-text">Access more challenging workouts if they suit your level.</p>
+            <p class="cl__card-text">Access more challenging workouts if<br class="d-only"> they suit your level<span class="m-only">.</span></p>
           </li>
           <li class="cl__card cl__card--2">
             <svg class="cl__tile" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="6" fill="#F0227F" fill-opacity=".09"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M26.2761 10.2966C27.474 10.1866 28.3419 11.3015 28.1291 12.4819C27.931 13.5808 27.7256 14.9182 27.6431 16.1078C27.5202 17.8783 27.9019 20.6865 28.2035 22.5336C28.3522 23.4445 27.576 24.2654 26.6534 24.1905C25.2952 24.0803 23.5427 24.0141 22.6143 24.2851C21.6042 24.5801 20.7993 25.4191 20.3104 26.0553C20.2488 26.1354 20.3404 26.2405 20.4314 26.1963C21.3133 25.7681 22.8441 25.1992 24.8668 25.1185C25.8887 25.0777 27.2634 25.3003 28.2244 25.491C28.7685 25.599 29.274 25.1334 29.1968 24.5857C29.0014 23.1997 28.7157 20.8502 28.7432 19.1287C28.7646 17.7921 28.9891 15.9392 29.1204 14.9577C29.1745 14.5535 28.9725 14.1575 28.6109 13.9671C28.4358 13.8749 27.9574 13.493 27.9574 13.493C27.9574 13.493 29.4765 12.9828 30.0004 13.5037C30.9956 14.4932 30.5019 16.958 30.4195 18.9726C30.3304 21.1492 30.3133 24.0433 30.3119 25.7557C30.3113 26.496 29.6232 27.0502 28.8944 26.9085C27.6107 26.659 25.7449 26.3377 24.5526 26.3165C22.8511 26.2861 20.9635 26.8921 19.8855 27.3034L19.0445 27.7017C19.0165 27.7149 18.9837 27.7139 18.9566 27.6989L18.5652 27.4826C17.6446 27.1023 15.4208 26.2813 13.4473 26.3165C12.255 26.3377 10.3892 26.659 9.10557 26.9085C8.37675 27.0502 7.68858 26.496 7.68798 25.7557C7.68663 24.0433 7.66956 21.1492 7.58046 18.9726C7.49799 16.958 7.00428 14.4932 7.99952 13.5037C8.52347 12.9828 10.0407 13.4831 10.0407 13.4831C10.0407 13.4831 9.56414 13.8749 9.38906 13.9671C9.0274 14.1575 8.82546 14.5535 8.87952 14.9577C9.01085 15.9392 9.23532 17.7921 9.25671 19.1287C9.28424 20.8502 8.99856 23.1997 8.80315 24.5857C8.72593 25.1334 9.23145 25.599 9.7755 25.491C10.7365 25.3003 12.1112 25.0777 13.1331 25.1185C15.1555 25.1992 16.686 25.768 17.568 26.1962C17.659 26.2404 17.7506 26.1353 17.689 26.0552C17.2001 25.419 16.3954 24.5801 15.3853 24.2851C14.457 24.0141 12.7043 24.0803 11.3461 24.1905C10.4235 24.2653 9.64747 23.4445 9.79617 22.5336C10.0978 20.6865 10.4794 17.8783 10.3566 16.1078C10.274 14.9182 10.0686 13.5808 9.87053 12.4819C9.65777 11.3015 10.5257 10.1866 11.7236 10.2966C13.159 10.4283 14.9394 10.7607 16.0664 11.5765C17.3708 12.5207 18.4759 13.9723 18.6855 14.7536C18.7329 14.9304 18.7707 15.1499 18.7973 15.3321C18.8115 15.4295 18.6861 15.4806 18.6257 15.4028C18.0913 14.7135 16.6544 12.9887 15.2806 12.4619C14.3501 12.105 13.1333 11.9907 12.3495 11.9552C11.936 11.9365 11.6263 12.3085 11.6875 12.7167C11.8455 13.7721 12.084 15.6902 11.9805 17.0974C11.8675 18.6331 11.5918 20.6266 11.446 21.6254C11.3968 21.9621 11.6473 22.2723 11.9869 22.3063C12.9813 22.4057 14.9064 22.6706 16.0139 23.2955C16.8279 23.7548 17.6619 24.682 18.12 25.2387C18.1743 25.3047 18.2823 25.2735 18.2922 25.1887L18.3912 24.3415C18.4247 22.8032 18.5067 19.9516 18.6856 17.8787C18.8736 15.6993 19.2718 14.9115 19.3142 14.7536C19.5237 13.9723 20.6288 12.5207 21.9333 11.5765C23.0602 10.7607 24.8406 10.4283 26.2761 10.2966ZM25.6774 11.9407C24.8869 11.9707 23.6453 12.1054 22.7714 12.6182C19.4869 14.5453 20.1497 15.3597 19.5761 18.712C19.4319 20.7912 19.5855 23.0678 19.6953 24.2851L19.8047 25.0743C19.8162 25.1574 19.9219 25.1871 19.9759 25.1228C20.4485 24.5606 21.2258 23.7242 21.9856 23.2955C23.0931 22.6706 25.0182 22.4057 26.0126 22.3063C26.3522 22.2723 26.6027 21.9621 26.5535 21.6254C26.4077 20.6266 26.1322 18.633 26.0192 17.0974C25.9147 15.6781 26.1582 13.7391 26.3162 12.6896C26.3763 12.2906 26.0818 11.9254 25.6774 11.9407Z"/></svg>
@@ -779,7 +718,7 @@
         <span class="stp__a stp__draw m-only" data-inview aria-hidden="true" style="--mx:6;--my:50.22;--mw:155.42"><img class="stp__arrow anim-draw-y" src="images/steps/st-arrow-m.svg" width="155" height="588" alt=""></span>
 
         <span class="stp__a stp__circle stp__circle--1" aria-hidden="true" style="--mx:20.33;--my:54.15;--mw:125;--dx:219.81;--dy:37.91;--dw:209"></span>
-        <img class="stp__a" src="images/steps/st-phone.webp" width="416" height="364" alt="The Bump Club app: a short quiz «What stage are you at right now?»" loading="lazy" decoding="async" style="--mx:15.4;--my:76;--mw:124.4;--dx:211.56;--dy:74.44;--dw:208">
+        <img class="stp__a" src="images/steps/st-phone.webp" width="832" height="728" alt="The Bump Club app: a short quiz «What stage are you at right now?»" loading="lazy" decoding="async" style="--mx:15.4;--my:76;--mw:124.4;--dx:211.56;--dy:74.44;--dw:208">
 
         <span class="stp__a stp__circle stp__circle--2" aria-hidden="true" style="--mx:20.33;--my:210.15;--mw:125;--dx:451.24;--dy:28.24;--dw:219.55"></span>
         <img class="stp__a" src="images/steps/st-screens.webp" width="436" height="440" alt="Workout videos with Karyna’s technique tips" loading="lazy" decoding="async" style="--mx:31;--my:216;--mw:124.12;--dx:469.98;--dy:38.52;--dw:218">
@@ -945,7 +884,7 @@
 
       <div class="co__story">
         <h3 class="co__sub t-head">I made the club<br class="m-only"> <em class="co__script t-script t-accent">I was looking for</em></h3>
-        <img class="co__photo" src="images/coach/karyna-sit.webp" alt="Karyna Zubalenok, pregnant, sitting" width="676" height="1014" loading="lazy">
+        <picture><source media="(min-width: 700px)" srcset="images/coach/karyna-sit-d.webp"><img class="co__photo" src="images/coach/karyna-sit.webp" alt="Karyna Zubalenok, pregnant, sitting" width="676" height="1014" loading="lazy"></picture>
         <div class="co__letter">
           <p class="co__hi t-script t-accent">Hi, I am Karyna</p>
           <p class="co__p co__p--1"><b>I have 15 years of experience, and more than 60,000 women train with my programs</b>. <br class="d-only">Now I am pregnant, and I have the same questions as you. <br class="d-only">Is this safe? Can I do this today?</p>

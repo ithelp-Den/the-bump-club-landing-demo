@@ -7,7 +7,7 @@
      повзунок, крапка або запуск відео — вимикає прив'язку назавжди
      (до перезавантаження сторінки).
    Десктоп: 6 карток у ряд, повзунок (Swiper scrollbar, бігунок = 25% доріжки).
-   Мобайл: активна картка по центру (у Figma — 2-га), 4 крапки = чверті прогресу.
+   Мобайл: активна картка по центру (у Figma — 2-га), крапка на кожен слайд (5).
    ===================================================================== */
 (function () {
   'use strict';
@@ -58,10 +58,10 @@
       centeredSlides: !isDesk(),
       initialSlide: baseIndex(),
       speed: 600,
-      rewind: true,
+      rewind: false,          // без «вічного» гортання: на останньому слайді стрілка «далі» неактивна
       grabCursor: true,
       touchEventsTarget: 'container',
-      watchOverflow: false,
+      watchOverflow: true,    // коли всі слайди вміщаються (десктоп, 5 відео) — стрілки і повзунок ховаються
       navigation: { prevEl: sec.querySelector('.wo__prev'), nextEl: sec.querySelector('.wo__next') },
       scrollbar: { el: bar, draggable: true, dragSize: dragSize(), snapOnRelease: true },
       a11y: { prevSlideMessage: 'Previous video', nextSlideMessage: 'Next video' }

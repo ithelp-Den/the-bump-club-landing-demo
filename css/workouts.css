@@ -43,6 +43,13 @@
   width: 100%;
   flex-wrap: nowrap;
 }
+.wo__pills-vp { width: 100%; }
+@media (max-width: 699.98px) {
+  .wo__pills { position: relative; left: calc(200 * var(--u)); will-change: transform; }
+}
+@media (min-width: 700px) {
+  .wo__pills { transform: none !important; }   /* на десктопі ряд статичний */
+}
 .wo__pill {
   flex: none;
   display: flex;
@@ -288,6 +295,8 @@
   text-align: center;
 }
 .wo__feat--tight .wo__feat-title { line-height: .92; padding-inline: calc(18 * var(--u)); }
+/* мобайл (03.12): дворядкові заголовки впритул до фото — піднято на 6px, щоб відступ був як у 2-й картці */
+.wo__feat:not(.wo__feat--tight) .wo__feat-title { padding-top: calc(6 * var(--u)); }
 .wo__feat-img {
   position: relative;
   display: block;
@@ -355,6 +364,7 @@
     padding: calc(16 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
     font-size: max(var(--fmin), calc(20 * var(--u)));   /* у Figma 24; зменшено на прохання (правка Liliia 04.12) */
   }
+  .wo__feat:not(.wo__feat--tight) .wo__feat-title { padding-top: calc(16 * var(--u)); }
   .wo__feat--tight .wo__feat-title { padding-inline: calc(12 * var(--u)); }
   .wo__feat-img {
     height: calc(150 * var(--u));
@@ -371,3 +381,10 @@
 @media (prefers-reduced-motion: reduce) {
   .wo__play, .wo__arrow, .wo__dot::before { transition: none; }
 }
+
+/* Без rewind (03.12): на краю стрічки відповідна стрілка неактивна */
+.wo__prev.swiper-button-disabled,
+.wo__next.swiper-button-disabled { opacity: .4; cursor: default; pointer-events: none; }
+/* Коли всі слайди вміщаються (watchOverflow), Swiper ховає стрілки display:none —
+   лишаємо їм місце, щоб висота секції не стрибала (як у Figma: ряд керування є) */
+.wo__arrow.swiper-button-lock { display: block; visibility: hidden; }

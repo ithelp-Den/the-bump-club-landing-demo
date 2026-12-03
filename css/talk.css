@@ -104,6 +104,9 @@
   border-radius: calc(16.2 * var(--u));
   overflow: hidden;
   pointer-events: none;
+  /* Figma 133:17065 / 121:14189: маска з розтуханням знизу (80.6% → 100%), а не жорсткий зріз */
+  -webkit-mask-image: linear-gradient(180deg, #000 80.6%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 80.6%, transparent 100%);
 }
 .rt__share-photo img {
   position: absolute;
@@ -229,7 +232,11 @@
   max-width: none;
   width: calc(140.94 * var(--u));
   height: calc(95.564 * var(--u));
+  /* кути з Figma (у файлах фото кути залиті білим/сірим → у темній темі була «підкладка») */
+  border-radius: calc(16.4 * var(--u));
 }
+.rt__m1, .rt__m3 { border-radius: 0 0 calc(16.4 * var(--u)) calc(16.4 * var(--u)); }
+.rt__m5 { border-radius: 0 calc(21.9 * var(--u)) calc(16.4 * var(--u)) calc(16.4 * var(--u)); }
 .rt__m1 { left: calc(-14.5 * var(--u));   top: calc(-18.06 * var(--u)); }
 .rt__m2 { left: calc(-53 * var(--u));     top: calc(94.95 * var(--u)); }
 .rt__m3 { left: calc(141.57 * var(--u));  top: calc(-18.06 * var(--u)); }
@@ -387,7 +394,9 @@
     -webkit-mask-image: linear-gradient(180deg, transparent 6.15%, #000 48.66%, #000 84.55%, transparent 100%);
             mask-image: linear-gradient(180deg, transparent 6.15%, #000 48.66%, #000 84.55%, transparent 100%);
   }
-  .rt__tile { width: calc(248.799 * var(--u)); height: calc(168.698 * var(--u)); }
+  .rt__tile { width: calc(248.799 * var(--u)); height: calc(168.698 * var(--u)); border-radius: calc(29 * var(--u)); }
+  .rt__t1, .rt__t3 { border-radius: 0 0 calc(29 * var(--u)) calc(29 * var(--u)); }
+  .rt__t5, .rt__t6, .rt__t7, .rt__t8 { border-radius: 0 calc(38.6 * var(--u)) calc(29 * var(--u)) calc(29 * var(--u)); }
   .rt__t1  { left: calc(-25.59 * var(--u));  top: calc(-31.99 * var(--u)); }
   .rt__t2  { left: calc(-93.56 * var(--u));  top: calc(167.51 * var(--u)); }
   .rt__t3  { left: calc(249.9 * var(--u));   top: calc(-31.99 * var(--u)); }

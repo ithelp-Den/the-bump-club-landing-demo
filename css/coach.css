@@ -200,6 +200,8 @@
   letter-spacing: -.015em;
   text-transform: none;
 }
+/* обгортка <picture> (окреме фото для десктопа) не повинна ставати елементом колонки і додавати gap */
+.co__story > picture { position: absolute; inset: 0; pointer-events: none; }   /* той самий бокс, що й .co__story → координати фото не змінюються */
 .co__photo {
   position: absolute;
   max-width: none;
@@ -247,6 +249,9 @@
     filter: none;
     box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .2), inset 0 0 0 1px rgba(255, 255, 255, .16);
     color: #fff;
+    /* Figma: ефект Glass (100) — фото Карини за плашкою розмите */
+    -webkit-backdrop-filter: blur(calc(20 * var(--u)));
+            backdrop-filter: blur(calc(20 * var(--u)));
   }
 }
 
@@ -366,8 +371,10 @@
     top: calc(-51.5 * var(--u));
     width: calc(338.042 * var(--u));
     height: calc(507.19 * var(--u));
-    -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 93.6%);
-            mask-image: linear-gradient(180deg, #000 76%, transparent 93.6%);
+    /* Figma 136:19717: маска — повернутий радіальний градієнт (0.72 → 1) зі зсувом +19px;
+       CSS такий не повторить, тому маска запечена в альфу images/coach/karyna-sit-d.webp */
+    -webkit-mask-image: none;
+            mask-image: none;
   }
   .co__letter {
     margin: calc(31.5 * var(--u)) 0 0 calc(1 * var(--u));
