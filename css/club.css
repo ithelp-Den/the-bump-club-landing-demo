@@ -190,8 +190,8 @@
   .cl__lead { font-size: max(var(--fmin), calc(24 * var(--u))); }
 
   .cl__body { gap: calc(32 * var(--u)); }
-  .cl__sub {
-    font-size: max(var(--fmin), calc(56 * var(--u)));
+  .cl__sub {   /* Figma 193:3030 / 116:11242: 70, рядок 69 */
+    font-size: max(var(--fmin), calc(70 * var(--u)));
     line-height: calc(69 * var(--u));
   }
 

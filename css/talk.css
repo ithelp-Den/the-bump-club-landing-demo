@@ -273,13 +273,13 @@
 
 /* ---------- Десктоп 1440 ---------------------------------------------- */
 @media (min-width: 700px) {
-  .rt__wrap {
+  .rt__wrap {   /* Figma 219:2593: шапка на 60.84, сітка через 32, стрічка заходить під сітку на 17 */
     align-items: center;
-    padding: calc(22 * var(--u)) 0 calc(5 * var(--u));
+    padding: calc(60.84 * var(--u)) 0 0;
   }
   .rt__head {
-    width: calc(1031 * var(--u));
-    margin: 0 0 calc(49 * var(--u));
+    width: auto;
+    margin: 0 0 calc(32 * var(--u));
   }
   .rt__chip { font-size: max(var(--fmin), calc(16 * var(--u))); line-height: 1.29; }
   .rt__title {
@@ -288,72 +288,102 @@
     font-size: max(var(--fmin), calc(70 * var(--u)));
   }
 
+  /* Картки — Figma 219:2593 (світла) / 136:19603 (темна), оновлення 03.12 */
   .rt__grid {
     grid-template-columns: calc(468 * var(--u)) calc(533 * var(--u));
+    grid-template-rows: auto auto;
     grid-template-areas: "share cards" "nomen cards";
     column-gap: calc(32 * var(--u));
+    row-gap: 0;
     margin: 0;
   }
 
   .rt__share {
     align-items: flex-start;
     min-height: calc(199 * var(--u));
-    padding: calc(29.47 * var(--u)) 0 calc(24 * var(--u)) calc(24.95 * var(--u));
+    margin-top: calc(22.47 * var(--u));
+    padding: calc(32.31 * var(--u)) 0 calc(24 * var(--u)) calc(24.95 * var(--u));
   }
-  .rt__share::before { left: calc(.5 * var(--u)); right: calc(.5 * var(--u)); top: calc(.16 * var(--u)); bottom: calc(-.16 * var(--u)); }
+  .rt__share::before { left: calc(.5 * var(--u)); right: calc(.5 * var(--u)); top: 0; bottom: 0; }
   .rt__share-text {
     width: calc(279 * var(--u));
     font-size: max(var(--fmin), calc(24 * var(--u)));
     line-height: 1.14;
   }
-  .rt__share-photo {
-    left: calc(258 * var(--u));
-    top: calc(-48.68 * var(--u));
+  .rt__share-photo {   /* маска 260×265 r15 з розтуханням знизу (80.6% → 100%) */
+    left: calc(261 * var(--u));
+    top: calc(-66 * var(--u));
     width: calc(260 * var(--u));
-    height: calc(248 * var(--u));
+    height: calc(265.32 * var(--u));
+    border-radius: calc(15 * var(--u));
+    -webkit-mask-image: linear-gradient(180deg, #000 80.6%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 80.6%, transparent 100%);
   }
   .rt__share-photo img {
-    left: calc(-78 * var(--u));
-    top: calc(-69 * var(--u));
-    width: calc(334 * var(--u));
-    height: calc(501 * var(--u));
+    left: calc(-83.73 * var(--u));
+    top: calc(-64.92 * var(--u));
+    width: calc(345.42 * var(--u));
+    height: calc(518.26 * var(--u));
   }
 
   .rt__cards {
-    align-self: end;
-    align-items: center;
+    align-self: start;
+    align-items: flex-start;
     gap: calc(24 * var(--u));
     width: calc(533 * var(--u));
-    margin-top: calc(-9 * var(--u));
+    margin-top: 0;
   }
-  .rt__card { width: calc(509 * var(--u)); }
-  .rt__card--cur { margin-right: calc(24 * var(--u)); }
-  .rt__card-bg { background: linear-gradient(167.48deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%); }
-  .rt__img--logo  { left: 69.25%; top: .72%; width: 30.75%; height: 25.12%; z-index: 0; }
-  .rt__img--group { left: 65.88%; top: .87%; width: 39.87%; height: 100%; z-index: 1; }
-  .rt__img--bump  { left: -.31%; top: 13.35%; width: 28.32%; height: 95.69%; }
-  .rt__img--cur   { left: 74.66%; top: 0; width: 25.34%; height: 100%; }
+  .rt__card {
+    width: calc(533 * var(--u));
+    min-height: calc(125 * var(--u));
+    border-radius: calc(24 * var(--u));
+  }
+  .rt__card--bump { width: calc(509 * var(--u)); }
+  .rt__card-bg { background: linear-gradient(166.8deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%); }
+  .rt__img--logo  { left: 66.77%; top: 4.93%; width: 32.18%; height: 24.89%; z-index: 0; }
+  .rt__img--group { left: 63.45%; top: .3%; width: 42.11%; height: 100%; z-index: 1; }
+  /* фото в Figma повернуті (imageTransform): ставимо кут і розмір, обертаємо від лівого верхнього кута */
+  .rt__img--bump  { left: calc(-5.49 * var(--u)); top: calc(21.14 * var(--u)); width: calc(154.12 * var(--u)); height: calc(115.59 * var(--u)); transform: rotate(-7.71deg); transform-origin: 0 0; }
+  .rt__img--cur   { left: calc(403.8 * var(--u)); top: calc(5.09 * var(--u)); width: calc(103.22 * var(--u)); height: calc(145.29 * var(--u)); transform: rotate(5.08deg); transform-origin: 0 0; }
 
   .rt__panel {
-    width: auto;
-    background: linear-gradient(132.5deg, #fcd3e3 22.603%, #fff 96.527%);
+    width: calc(353 * var(--u));
+    padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(6 * var(--u)) calc(14 * var(--u));
+    border-radius: calc(24 * var(--u));
+    box-shadow: calc(-9 * var(--u)) 0 calc(9.6 * var(--u)) rgba(0, 0, 0, .08);
+    background: linear-gradient(129.65deg, #fcd3e3 22.603%, #fff 96.527%);
   }
   .rt__card--bump .rt__panel { width: calc(350 * var(--u)); }
   .rt__card--cur .rt__panel { width: calc(364 * var(--u)); }
+  .rt__card-title { font-size: max(var(--fmin), calc(24 * var(--u))); }
   .rt__card-text { max-width: calc(329 * var(--u)); }
+  .rt__card-tags { font-size: max(var(--fmin), calc(16 * var(--u))); }
   .rt__card--bump .rt__card-text { max-width: none; }
   .rt__card--cur .rt__card-text { max-width: calc(342 * var(--u)); }
 
-  .rt__nomen { background: linear-gradient(162.56deg, #a30c46 0%, #570727 100%); }
-  .rt__nomen::after {
-    background: linear-gradient(173.2deg, #550524 20.798%, rgba(85, 5, 36, 0) 41.592%, rgba(85, 5, 36, 0) 71.367%, #550524 91.391%);
+  .rt__nomen {
+    min-height: calc(165 * var(--u));
+    margin-top: calc(36.53 * var(--u));
+    padding: calc(24 * var(--u)) calc(14 * var(--u));
+    background: linear-gradient(160.58deg, #a30c46 0%, #570727 100%);
   }
-  .rt__nomen-img { left: 55.98%; top: -2.08%; width: 39.35%; height: 123.95%; }
+  .rt__nomen::after {
+    background: linear-gradient(172.38deg, #550524 20.798%, rgba(85, 5, 36, 0) 41.592%, rgba(85, 5, 36, 0) 71.367%, #550524 91.391%);
+  }
+  .rt__nomen-img { left: 51.48%; top: -3.88%; width: 46.54%; height: 132.01%; opacity: .75; }
+  .rt__nomen-text { width: calc(289 * var(--u)); }
+  .rt__nomen-title {   /* на десктопі в Figma Source Sans 3 Bold 24, без капсу */
+    font-family: inherit;
+    font-weight: 700;
+    text-transform: none;
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+    line-height: .95;
+  }
   .rt__nomen-desc { font-size: max(var(--fmin), calc(16 * var(--u))); }
 
   .rt__strip {
     height: calc(328 * var(--u));
-    margin-top: 0;
+    margin: calc(-17 * var(--u)) 0 calc(-4.84 * var(--u));
     -webkit-mask-image: linear-gradient(180deg, transparent 6.15%, #000 48.66%, #000 84.55%, transparent 100%);
             mask-image: linear-gradient(180deg, transparent 6.15%, #000 48.66%, #000 84.55%, transparent 100%);
   }

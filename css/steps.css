@@ -50,6 +50,9 @@
 /* is-in ставить core.js на обгортку [data-inview] (див. коментар у 10-steps.html) */
 .stp__draw.is-in .anim-draw-x,
 .stp__draw.is-in .anim-draw-y { clip-path: inset(0 0 0 0); }
+/* Прохання 03.12: стрілка з'являється в рази повільніше (було 1.2s, як у base.css) */
+.stp__draw .anim-draw-x,
+.stp__draw .anim-draw-y { transition-duration: 4s; transition-timing-function: cubic-bezier(.45, 0, .35, 1); }
 .stp__circle {
   aspect-ratio: 1;
   border-radius: 50%;

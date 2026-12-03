@@ -567,7 +567,7 @@
     min-height: calc(135.52 * var(--u));
     padding: calc(12 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u)) calc(152.349 * var(--u));
     border-radius: calc(21.258 * var(--u));
-    font-size: max(var(--fmin), calc(17.715 * var(--u)));
+    font-size: max(var(--fmin), calc(24 * var(--u)));   /* Figma 122:3604 / 186:2532 / 136:18632: 24 (було 17.715 з 172:3279) */
   }
   .wk__quiz-t { width: calc(456.161 * var(--u)); }
   .wk__quiz-ph { left: calc(4.872 * var(--u)); top: calc(-23.543 * var(--u)); width: calc(145.263 * var(--u)); height: calc(145.263 * var(--u)); }

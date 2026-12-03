@@ -294,10 +294,8 @@
     white-space: nowrap;
   }
 
-  .ha__ctas { width: auto; gap: calc(14 * var(--u)); }
-  .ha__btn { min-width: calc(207 * var(--u)); padding: 0 calc(32 * var(--u)); }
-  .ha__ctas .ha__btn:first-child { width: auto; background: var(--grad); }
-  .ha__btn--ghost { background: var(--ha-ghost); color: var(--ink); -webkit-backdrop-filter: blur(calc(30 * var(--u))); backdrop-filter: blur(calc(30 * var(--u))); }
+  /* Figma 172:3158 / 136:20065 (03.12): одна кнопка 350×57, як на мобайлі; друга (прозора) прибрана */
+  .ha__ctas { width: calc(350 * var(--u)); }
 
   .ha__feats { flex-wrap: wrap; gap: calc(8 * var(--u)) calc(24 * var(--u)); } /* на 700–1000 (текст ≥12px) пункти переносяться */
   .ha__feat {
