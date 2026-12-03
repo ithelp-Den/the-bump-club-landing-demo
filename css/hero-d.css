@@ -315,4 +315,5 @@
   }
   .hd__ic { width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
   .hd__ic img { top: 0; }
+  .hd__ic .hd__ic-book { left: calc(5 * var(--u)); top: calc(7.1 * var(--u)); width: calc(20 * var(--u)); height: calc(15.79 * var(--u)); }
 }
