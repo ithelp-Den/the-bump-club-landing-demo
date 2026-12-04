@@ -1,9 +1,9 @@
 {
   "site_id": "01a23c8f-c70a-7261-bb21-f26e322ae8db",
   "domain": "bumb.club",
-  "bundle_version": 1,
+  "bundle_version": 2,
   "pay_version": 1,
   "collect_url": "https://tracking-hub-collect.worker-l.workers.dev",
-  "generated_at": "2026-12-03T15:42:52.791Z",
+  "generated_at": "2026-12-04T10:01:42.339Z",
   "slots": {}
 }
