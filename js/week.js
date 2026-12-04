@@ -76,7 +76,7 @@
       if (on && focus) b.focus();
     });
     screens.forEach(function (img) {
-      img.classList.toggle('is-on', (img.getAttribute('data-wk-screen') === 'preg') === (s === 'preg'));
+      img.classList.toggle('is-on', img.getAttribute('data-wk-screen') === s);
     });
     if (prev === s) return;
     STAGES.forEach(function (id) {
