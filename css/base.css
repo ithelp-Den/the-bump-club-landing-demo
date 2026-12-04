@@ -172,3 +172,6 @@ b, strong { font-weight: 700; }
 
 /* Клікабельні цінники: ціна веде на оплату свого тарифу (data-pay, як кнопки) */
 .pay-price-link, .pl__pricelink { display: block; color: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Цінник першого екрана частково під фото й текстом (так у макеті): ці шари не перехоплюють кліки, кнопки й лінки в них клікаються як і раніше */
+.ha__photo, .hbc__photo, .hd__photo, .hbc__glass, .hbc__rim, .hbc__script, .hbc__copy, .hd__main { pointer-events: none; }
+.hbc__copy a, .hbc__copy button, .hd__main a, .hd__main button { pointer-events: auto; }
