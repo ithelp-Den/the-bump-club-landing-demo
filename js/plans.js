@@ -8,7 +8,7 @@
      (кожна група має свої <span data-pay-amount="vN"> / data-pay-currency,
       тож /_t/l.js підставляє реальні ціни у всі три групи одразу);
    * слот оплати видимих кнопок: data-pay і href.
-       Full Club:  1 міс v1, 3 міс v2, 12 міс v3
+       Full Club:  1 міс v1, 3 міс v2, 12 міс v3 (кнопка і блок цін картки — обидва [data-pl-cta])
        Essential:  1 міс v4, 3 міс v5, 12 міс v6
 
    ВАЖЛИВО про href. Трекінг-завантажувач /_t/l.js ставить href для a[data-pay]

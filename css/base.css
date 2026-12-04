@@ -169,3 +169,6 @@ b, strong { font-weight: 700; }
   .anim-draw-x, .anim-draw-y { clip-path: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Клікабельні цінники: ціна веде на оплату свого тарифу (data-pay, як кнопки) */
+.pay-price-link, .pl__pricelink { display: block; color: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
