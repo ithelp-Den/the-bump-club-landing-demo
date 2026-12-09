@@ -1,0 +1,72 @@
+/* =====================================================================
+   Застосунок: 4 екрани з підписами (.ph4, всередині #workouts після .wo__feats)
+   Figma (09.12): десктоп 413:7192 (ряд, gap 47.145, відступи 60), мобайл 413:6146 (слайдер).
+   Розміри — у px десктопного макета; на мобайлі все × --k (214.896 / 225.141).
+   ===================================================================== */
+.ph4 {
+  --k: .954496;
+  --s: calc(var(--u) * var(--k));
+  display: flex; flex-direction: column; gap: calc(32 * var(--u));
+  width: 100%;
+}
+.ph4__track {
+  display: flex; gap: calc(14 * var(--u));
+  padding: 0 calc(23.21 * var(--u));
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 calc(23.21 * var(--u));
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.ph4__track::-webkit-scrollbar { display: none; }
+.ph4__item {
+  position: relative; flex: none; margin: 0;
+  width: calc(225.141 * var(--s)); height: calc(525.928 * var(--s));
+  scroll-snap-align: start;
+}
+.ph4__img { display: block; width: calc(225.141 * var(--s)); height: calc(465.167 * var(--s)); max-width: none; }
+.ph4__cap {
+  position: absolute; left: calc(1.05 * var(--s)); top: calc(385.54 * var(--s));
+  width: calc(223.155 * var(--s)); height: calc(140.388 * var(--s));
+  display: flex; flex-direction: column; justify-content: center; gap: calc(4.191 * var(--s));
+  padding: 0 calc(7.334 * var(--s));
+  border-radius: 0 0 calc(19.906 * var(--s)) calc(19.906 * var(--s));
+  background: linear-gradient(147.83deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  box-shadow: 0 calc(-10.477 * var(--s)) calc(12.363 * var(--s)) rgba(0, 0, 0, .14);
+  color: #fff;
+  font-size: max(var(--fmin), calc(16.763 * var(--s)));
+  white-space: normal;
+}
+.ph4__t { display: block; font-weight: 700; line-height: normal; }
+.ph4__d { display: block; line-height: calc(18.858 * var(--s)); }
+.ph4__cap--wide { padding-right: calc(1.05 * var(--s)); }   /* Figma: текст 214.773 — ширший за інші */
+
+/* Крапки й стрілки — як у слайдері відео (.wo__dot / .wo__arrow), свої класи, бо js/workouts.js бере всі .wo__dot секції */
+.ph4__ctrl { display: flex; align-items: center; justify-content: space-between; padding: 0 calc(24 * var(--u)); }
+.ph4__dots { display: flex; align-items: center; gap: calc(14 * var(--u)); height: calc(8 * var(--u)); }
+.ph4__dot { position: relative; width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.ph4__dot::before {
+  content: ""; position: absolute; inset: calc(.5 * var(--u));
+  border-radius: 50%; border: calc(1 * var(--u)) solid var(--wo-dot); opacity: .5;
+  transition: opacity .3s var(--ease);
+}
+.ph4__dot::after { content: ""; position: absolute; inset: calc(-8 * var(--u)); }
+.ph4__dot.is-active::before {
+  inset: 0; border: 0; opacity: 1;
+  background: var(--grad-135);
+  box-shadow: 0 0 0 calc(2 * var(--u)) rgba(225, 0, 52, .25);
+}
+.ph4__arrows { display: flex; gap: calc(14 * var(--u)); }
+.ph4__arrow {
+  width: calc(45 * var(--u)); height: calc(45 * var(--u)); border-radius: 50%;
+  transition: transform .25s var(--ease), opacity .25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.ph4__arrow img { width: 100%; height: 100%; }
+.ph4__arrow--next img { transform: scaleX(-1); }
+.ph4__arrow:active { transform: scale(.95); }
+.ph4__arrow:disabled { opacity: .4; cursor: default; }
+
+@media (min-width: 700px) {
+  .ph4 { --k: 1; margin: calc(60 * var(--u)) 0 calc(15 * var(--u)); }   /* gap 45 + 60 = відступ окремої секції Figma */
+  .ph4__track { justify-content: center; gap: calc(47.145 * var(--u)); padding: 0 calc(30 * var(--u)); overflow: visible; }
+}

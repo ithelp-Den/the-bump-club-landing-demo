@@ -150,6 +150,7 @@
   left: calc(20 * var(--u)); top: calc(209.4 * var(--u)); width: calc(187.42 * var(--u));
   font-size: max(var(--fmin), calc(14.9 * var(--u))); line-height: calc(19.28 * var(--u)); letter-spacing: calc(-.2235 * var(--u));
 }
+.hb .hbc__sub, .hc .hbc__sub { white-space: nowrap; }   /* 09.12: новий підзаголовок, перенос — <br class="m-only"> */
 .hc .hbc__title {
   z-index: 9;
   left: calc(25 * var(--u)); top: calc(23 * var(--u));
@@ -230,7 +231,7 @@
 .hbc__ic img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .hbc__ic .hbc__ic-book { left: calc(5 * var(--u)); top: calc(7.1 * var(--u)); width: calc(20 * var(--u)); height: calc(15.79 * var(--u)); }
 
-/* ---------- Напис «plan for every week of your pregnancy» + мазок ----- */
+/* ---------- Напис «safe workouts & clear answers daily» + мазок ------- */
 .hbc__script { z-index: 7; left: 0; top: 0; width: 0; height: 0; }
 .hbc__script > * { position: absolute; }
 .hbc__brush { pointer-events: none; }

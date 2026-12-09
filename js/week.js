@@ -34,6 +34,39 @@
   var screens = [].slice.call(sec.querySelectorAll('[data-wk-screen]'));
   var main = sec.querySelector('.wk__main');
 
+  /* 09.12: у «Pregnant» екран телефона — свій на кожен тиждень (images/week/w/01…40.webp).
+     Нову картинку ставимо лише після завантаження, щоб не блимало; коли блок
+     у кадрі — тихо довантажуємо решту тижнів по одній. */
+  var wkImg = sec.querySelector('[data-wk-screen="preg"]');
+  var wkWant = 0, wkLoaded = {};
+  function wkSrc(w) { return 'images/week/w/' + (w < 10 ? '0' : '') + w + '.webp'; }
+  function showWeekScreen(w) {
+    if (!wkImg) return;
+    wkWant = w;
+    var src = wkSrc(w);
+    if (wkImg.getAttribute('src') === src) return;
+    if (wkLoaded[w]) { wkImg.setAttribute('src', src); return; }
+    var im = new Image();
+    im.onload = function () { wkLoaded[w] = true; if (wkWant === w) wkImg.setAttribute('src', src); };
+    im.src = src;
+  }
+  var wkPre = false;
+  function preloadWeeks() {
+    if (wkPre || !wkImg) return;
+    wkPre = true;
+    var order = [], i = 1;
+    for (; i <= MAXW; i++) order.push(i);
+    order.sort(function (a, b) { return Math.abs(a - week) - Math.abs(b - week); });
+    (function next() {
+      var w = order.shift();
+      if (!w) return;
+      if (wkLoaded[w]) return next();
+      var im = new Image();
+      im.onload = im.onerror = function () { if (im.naturalWidth) wkLoaded[w] = true; setTimeout(next, 30); };
+      im.src = wkSrc(w);
+    })();
+  }
+
   var stage = sec.getAttribute('data-stage') || 'preg';
   var week = +sec.getAttribute('data-week') || MIDWEEK;
 
@@ -59,6 +92,7 @@
     triEls.forEach(function (el) { el.textContent = t; });
     tls.forEach(function (el) { el.classList.toggle('is-on', +el.getAttribute('data-wk-tl') === t); });
     leftEl.textContent = left === 0 ? 'Your due week' : left + (left === 1 ? ' week' : ' weeks') + ' to go';
+    showWeekScreen(w);
   }
 
   /* ---------- етап ---------- */
@@ -142,6 +176,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) { inView = e.isIntersecting; });
+      if (inView) preloadWeeks();
       update();
     }, { threshold: 0.35 }).observe(main);
   }

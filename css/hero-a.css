@@ -65,13 +65,11 @@
   color: var(--accent);
   white-space: nowrap;
 }
-.ha__sub {
+.ha__sub {                                    /* Figma 411:2740 (09.12): 14px, прямий, 2 рядки */
   margin-top: calc(.76 * var(--u));
-  width: calc(207.31 * var(--u));
-  font-style: italic;
-  font-size: max(var(--fmin), calc(17 * var(--u)));
-  line-height: calc(22 * var(--u));
-  letter-spacing: calc(-.255 * var(--u));
+  width: calc(239 * var(--u));
+  font-size: max(var(--fmin), calc(15 * var(--u)));
+  line-height: calc(17 * var(--u));
   transform: rotate(-.21deg);
   transform-origin: 0 0;
 }
@@ -170,7 +168,7 @@
   box-shadow: inset 0 calc(1.2 * var(--u)) calc(1 * var(--u)) rgba(255, 255, 255, .45), inset 0 calc(10 * var(--u)) calc(16 * var(--u)) rgba(255, 255, 255, .05);
 }
 
-/* ---------- Напис «plan for every week of your pregnancy» + мазок ----- */
+/* ---------- Напис «safe workouts & clear answers daily» + мазок ------- */
 .ha__script { z-index: 8; left: 0; top: 0; width: 0; height: 0; }
 .ha__script > * { position: absolute; }
 .ha__brush { max-width: none; pointer-events: none; }
@@ -262,6 +260,9 @@
     gap: calc(24 * var(--u));
   }
   .ha__copy > * { position: relative; left: auto; top: auto; z-index: auto; }
+  /* 09.12: колонка тексту (714 шир.) лежала поверх лівої частини ціни «FROM 29€» — кліки не доходили */
+  .ha__copy { pointer-events: none; }
+  .ha__copy a, .ha__copy button { pointer-events: auto; }
 
   .ha__pill {
     width: auto;
@@ -291,6 +292,7 @@
     font-size: max(var(--fmin), calc(24 * var(--u)));
     line-height: calc(40.43 * var(--u));
     letter-spacing: calc(-.36 * var(--u));
+    font-style: italic;
     white-space: nowrap;
   }
 

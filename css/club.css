@@ -1,6 +1,6 @@
 /* =====================================================================
    «ONE CLUB. Everything you need» — .cl  (#club)
-   Figma: десктоп 116:11235 (світла) / 136:19144 (темна),
+   Figma: десктоп 413:6419 (09.12: велика картка ліворуч, «Guides» над «Module»), раніше 116:11235 / 136:19144 (темна),
           мобайл  133:16227 (світла) / 121:13732 (темна)
    Картки однакові в обох темах; у темній міняється фон секції,
    а на мобайлі — дві малі картки «скляні» (як у 121:13732).
@@ -49,6 +49,11 @@
 }
 
 .cl__row { display: flex; flex-direction: column; gap: calc(32 * var(--u)); }
+/* 09.12 (Figma 133:16227): на мобайлі велика картка стоїть над заголовком «Both plans» */
+@media (max-width: 699.98px) {
+  .cl__row { display: contents; }
+  .cl__club { order: -1; margin-bottom: calc(18 * var(--u)); }   /* 14 (gap) + 18 = 32 */
+}
 
 /* ---------- Дві малі картки ------------------------------------------ */
 .cl__plans { display: flex; gap: calc(14 * var(--u)); align-items: stretch; }
@@ -65,7 +70,7 @@
   box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .15);
   color: #fff;
 }
-.cl__card--2 { justify-content: center; }
+.cl__card:not(.cl__card--2) { justify-content: center; }   /* «Guides» — по центру, «Module» — зверху */
 .cl__tile {   /* Figma: ефект Glass на плитці → світлий кант */
   flex: none; width: calc(38 * var(--u)); height: calc(38 * var(--u)); color: #fff;
   border-radius: calc(6 * var(--u));
@@ -221,7 +226,7 @@
   .cl__tile { width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: calc(6.3 * var(--u)); }
   .cl__card-title { font-size: max(var(--fmin), calc(24 * var(--u))); line-height: normal; }
   .cl__card-text { font-size: max(var(--fmin), calc(16 * var(--u))); line-height: normal; }
-  .cl__card:first-child .cl__card-text { margin-top: calc(-8 * var(--u)); }   /* у 1-й картці заголовок і текст без проміжку */
+  .cl__card--2 .cl__card-text { margin-top: calc(-8 * var(--u)); }   /* «Module»: заголовок і текст без проміжку */
   [data-theme="dark"] .cl__card {
     border: 0;
     background: linear-gradient(163.7deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
@@ -238,14 +243,14 @@
     background: linear-gradient(159.87deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
   }
   .cl__inner::after {
-    background: linear-gradient(184.28deg, #2e000b 3.185%, rgba(122, 10, 36, 0) 15.283%, rgba(122, 10, 36, 0) 60.681%, #2e000b 85.971%);
+    background: linear-gradient(185.49deg, #2e000b 3.185%, rgba(122, 10, 36, 0) 15.283%, rgba(122, 10, 36, 0) 60.681%, #2e000b 85.971%);
   }
-  .cl__photo {
-    left: 47.7%;
-    top: -144.48%;
-    width: 68.68%;
-    height: 312.66%;
-    opacity: .57;
+  .cl__photo {          /* Figma 413:6427 (09.12): фото з м'якими краями, без різкого зрізу */
+    left: 28.58%;
+    top: -161.92%;
+    width: 98.05%;
+    height: 337.4%;
+    opacity: .52;
   }
   .cl__inner { align-items: center; }
   .cl__list { justify-content: center; gap: calc(14 * var(--u)); }

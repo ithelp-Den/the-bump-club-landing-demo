@@ -254,11 +254,12 @@
   padding: 0;
   border: 0;
   border-radius: calc(1000 * var(--u));
+  /* 09.12: заливка закінчується рівно під бігунком — без темного «ореолу» праворуч від нього */
   background: linear-gradient(90deg,
     #d31b61 0%,
     #eb196a calc(var(--wk-c) * .3694),
-    #780a35 calc(var(--wk-c) - 6.8%),
-    var(--wk-rest) calc(var(--wk-c) + 5.7%));
+    #780a35 calc(var(--wk-c) - var(--wk-tw) / 2),
+    var(--wk-rest) var(--wk-c));
   box-shadow: 0 calc(4 * var(--u)) calc(9.5 * var(--u)) rgba(0, 0, 0, .23);
   overflow: hidden;
   cursor: pointer;
