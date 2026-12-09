@@ -279,49 +279,33 @@
   </div>
 </section>
 <!-- 05 · Less doubts. More support
-     Figma (09.12): десктоп 413:4624, мобайл 413:4414. Плашки «літають» (.anim-float, css/doubts.css).
-     Знизу — екрани застосунку (images/doubts/ph/wNN.webp, тиждень NN, без статус-бару). -->
+     Figma: мобайл 136:20477 (фото Карини, плашки з питаннями — оновлено 09.12). Десктоп — старий варіант
+     172:3280 (у Figma видалено) з тими самими новими питаннями на місцях старих плашок.
+     Плашки з питаннями «літають» (.anim-float, різні --fd / --fa / --fdur у css/doubts.css).
+     Фото: виріз з маскою Figma, запечений у прозорий WebP (окремо для десктопа і мобайла). -->
 <section class="sec ld" id="doubts">
   <div class="wrap ld__wrap">
+
+    <div class="ld__glow" aria-hidden="true"><i class="ld__g ld__g--1"></i><i class="ld__g ld__g--2"></i><i class="ld__g ld__g--3"></i></div>
+
+    <picture class="ld__photo">
+      <source media="(min-width: 700px)" srcset="images/doubts/photo-d.webp" width="958" height="817">
+      <img src="images/doubts/photo-m.webp" width="859" height="831" alt="Karyna, pregnant, smiling and holding a red hat" loading="lazy" decoding="async">
+    </picture>
 
     <div class="ld__head">
       <p class="ld__badge"><img class="ld__bump" src="images/doubts/bump.svg" alt="" width="18" height="35">40 weeks of questions</p>
       <h2 class="ld__title"><span class="ld__t1">Less doubts.</span> <span class="ld__t2">More support</span></h2>
-      <p class="ld__text">So many changes, so many questions. I brought together experts to give you answers and support throughout your pregnancy</p>
+      <p class="ld__text">So many changes, so many questions. I brought together experts to give you answers and support throughout<br class="d-only"> your pregnancy<span class="m-only">.</span></p>
     </div>
 
     <ul class="ld__qs">
       <li class="ld__q ld__q--hungry anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Why am I hungry<br> all the time?</span></li>
+      <li class="ld__q ld__q--safe anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Is this exercise<br class="m-only"> safe<br class="d-only"> for my baby?</span></li>
       <li class="ld__q ld__q--weight anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>How much weight<br> gain is normal?</span></li>
-      <li class="ld__q ld__q--safe anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Is this exercise<br> safe for my baby?</span></li>
-      <li class="ld__q ld__q--still anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>How to still<br> exercise regularly?</span></li>
-      <li class="ld__q ld__q--eat anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Am I gaining weight<br class="d-only"> too<br class="m-only"> fast? What can I eat?</span></li>
+      <li class="ld__q ld__q--still anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>How to still exercise<br> regularly?</span></li>
+      <li class="ld__q ld__q--eat anim-float"><img src="images/doubts/search.svg" alt="" width="29" height="29"><span>Am I gaining weight too<br> fast? What can I eat?</span></li>
     </ul>
-
-    <div class="ld__phones" aria-hidden="true">
-      <div class="ld__row ld__row--d d-only">
-        <img src="images/doubts/ph/w07.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w05.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w03.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w38.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w04.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w06.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w04.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-      </div>
-      <div class="ld__row ld__row--m1 m-only">
-        <img src="images/doubts/ph/w06.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w03.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w05.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w07.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-      </div>
-      <div class="ld__row ld__row--m2 m-only">
-        <img src="images/doubts/ph/w07.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w07.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w05.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-        <img src="images/doubts/ph/w04.webp" alt="" width="442" height="818" loading="lazy" decoding="async">
-      </div>
-      <i class="ld__fade"></i>
-    </div>
 
     <figure class="ld__card">
       <span class="ld__card-bg" aria-hidden="true"><img class="d-only" src="images/doubts/card-d.svg" alt="" width="386" height="108"><img class="m-only" src="images/doubts/card-m.svg" alt="" width="291" height="96"></span>

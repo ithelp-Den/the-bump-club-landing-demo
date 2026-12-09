@@ -1,7 +1,6 @@
 /* =====================================================================
    05 · Less doubts. More support (.ld)
-   Figma (09.12): desktop 413:4624 (1440×808), mobile 413:4414 (390×984).
-   Замість фото — ряди екранів застосунку (images/doubts/ph/, без статус-бару).
+   Figma: desktop 172:3280 / 136:18951 (1440×644), mobile 136:20477 / 129:15645 (390×765)
    Усі координати — з Figma (px макета → calc(N * var(--u))).
    ===================================================================== */
 .ld {
@@ -12,7 +11,39 @@
 }
 
 /* ---------- mobile (390) ---------- */
-.ld__wrap { height: calc(984 * var(--u)); }
+.ld__wrap { height: calc(765 * var(--u)); }
+
+/* світіння за фото */
+.ld__glow { position: absolute; inset: 0; pointer-events: none; }
+.ld__g { position: absolute; display: block; border-radius: 50%; }
+.ld__g--1 {          /* світла тема: Ellipse 7701 */
+  left: calc(60 * var(--u)); top: calc(340.14 * var(--u));
+  width: calc(290 * var(--u)); height: calc(330.624 * var(--u));
+  background: rgba(255, 122, 76, .71);
+  filter: blur(calc(50 * var(--u)));
+}
+.ld__g--2, .ld__g--3 { display: none; filter: blur(calc(50 * var(--u))); }
+.ld__g--2 {          /* темна: Ellipse 7698 */
+  left: calc(22 * var(--u)); top: calc(254.27 * var(--u));
+  width: calc(378 * var(--u)); height: calc(428 * var(--u));
+  background: #480414;
+}
+.ld__g--3 {          /* темна: Ellipse 7699 */
+  left: calc(65 * var(--u)); top: calc(302.96 * var(--u));
+  width: calc(290 * var(--u)); height: calc(330.624 * var(--u));
+  background: #fd2e5f;
+}
+[data-theme="dark"] .ld__g--1 { display: none; }
+[data-theme="dark"] .ld__g--2,
+[data-theme="dark"] .ld__g--3 { display: block; }
+[data-theme="dark"] .ld__glow { opacity: .64; }     /* мобайл: opacity на групі */
+
+/* фото (маска Figma вже запечена в альфу) */
+.ld__photo { position: absolute; z-index: 1; display: block;
+  left: 0; top: calc(270.92 * var(--u));
+  width: calc(389.99 * var(--u)); height: calc(377.27 * var(--u));
+}
+.ld__photo img { width: 100%; height: 100%; max-width: none; }
 
 /* текст */
 .ld__head {
@@ -80,43 +111,25 @@
 }
 .ld__q img { flex: none; width: calc(18 * var(--u)); height: calc(18 * var(--u)); max-width: none; }
 
-/* мобайл: Figma 413:4433 (x 30, y 255; ряди по 50, крок 64) */
-.ld__q { --qh: calc(50 * var(--u)); --qlh: 1.143; padding: 0 0 0 calc(9 * var(--u)); }
-.ld__q--hungry { left: calc(30 * var(--u));  top: calc(255 * var(--u)); --qw: calc(159 * var(--u)); }
-.ld__q--weight { left: calc(199 * var(--u)); top: calc(255 * var(--u)); --qw: calc(160 * var(--u)); }
-.ld__q--safe   { left: calc(30 * var(--u));  top: calc(319 * var(--u)); --qw: calc(159 * var(--u)); }
-.ld__q--still  { left: calc(199 * var(--u)); top: calc(319 * var(--u)); --qw: calc(162 * var(--u)); }
-.ld__q--eat    { left: calc(103 * var(--u)); top: calc(383 * var(--u)); --qw: calc(183 * var(--u)); }
+/* мобайл: позиції Figma 136:20477 (09.12); «Why am I hungry» лежить ПІД фото (порядок шарів у Figma) */
+.ld__q--hungry { left: calc(53 * var(--u));  top: calc(256.71 * var(--u)); --qw: calc(159 * var(--u)); --qh: calc(50 * var(--u)); --qlh: 1.143; }
+.ld__q--safe   { left: calc(253 * var(--u)); top: calc(351.71 * var(--u)); --qw: calc(170 * var(--u)); --qh: calc(48 * var(--u)); }
+.ld__q--weight { left: calc(8 * var(--u));   top: calc(412.71 * var(--u)); --qw: calc(157 * var(--u)); --qh: calc(48 * var(--u)); }
+.ld__q--still  { left: calc(203 * var(--u)); top: calc(448.71 * var(--u)); --qw: calc(185 * var(--u)); --qh: calc(50 * var(--u)); --qlh: 1.17; }
+.ld__q--eat    { left: calc(17 * var(--u));  top: calc(505.27 * var(--u)); --qw: calc(183 * var(--u)); --qh: calc(50 * var(--u)); --qlh: 1.17; }
+.ld__q--hungry { z-index: 0; }
 
 /* «літають»: різні фази, амплітуди й тривалості */
 .ld__q--hungry { --fd: -0.4s; --fa: -6; --fdur: 4.4s; }
-.ld__q--weight { --fd: -2.1s; --fa: -5; --fdur: 3.8s; }
-.ld__q--safe   { --fd: -1.3s; --fa: -7; --fdur: 4.9s; }
-.ld__q--still  { --fd: -3.2s; --fa: -5; --fdur: 4.1s; }
-.ld__q--eat    { --fd: -0.9s; --fa: -6; --fdur: 5.3s; }
-
-/* екрани застосунку: два ряди 158×292, крок 173 (Figma 413:4415) */
-.ld__phones { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.ld__row { position: absolute; display: flex; gap: calc(15 * var(--u)); }
-.ld__row img {
-  flex: none; display: block; max-width: none;
-  width: calc(158 * var(--u)); height: calc(292 * var(--u));
-  border-radius: calc(8.749 * var(--u));
-  object-fit: cover;
-}
-.ld__row--m1 { left: calc(-139 * var(--u)); top: calc(460 * var(--u)); }
-.ld__row--m2 { left: calc(-218 * var(--u)); top: calc(770 * var(--u)); }
-.ld__fade {          /* Figma 413:4426 */
-  position: absolute; left: calc(-11 * var(--u)); top: calc(888 * var(--u));
-  width: calc(454 * var(--u)); height: calc(96 * var(--u));
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 13.775%, var(--bg) 90.051%);
-}
-[data-theme="dark"] .ld__fade { background: linear-gradient(to bottom, transparent 13.775%, var(--bg) 90.051%); }
+.ld__q--safe   { --fd: -2.1s; --fa: -5; --fdur: 3.8s; }
+.ld__q--weight { --fd: -1.3s; --fa: -7; --fdur: 4.9s; }
+.ld__q--eat    { --fd: -3.2s; --fa: -5; --fdur: 4.1s; }
+.ld__q--still  { --fd: -0.9s; --fa: -6; --fdur: 5.3s; }
 
 /* картка-цитата */
 .ld__card {
   position: absolute; z-index: 3;
-  left: calc(49 * var(--u)); top: calc(447 * var(--u));
+  left: calc(49.34 * var(--u)); top: calc(628 * var(--u));
   width: calc(291.325 * var(--u)); height: calc(92.337 * var(--u));
   display: flex; align-items: flex-start;
   gap: calc(10.36 * var(--u));
@@ -136,7 +149,29 @@
 
 /* ---------- desktop (1440) ---------- */
 @media (min-width: 700px) {
-  .ld__wrap { height: calc(808 * var(--u)); }   /* Figma 413:4624 */
+  .ld__wrap { height: calc(638 * var(--u)); }   /* Figma 172:3280 (оновлено 04.12): 638 */
+
+  .ld__g--1 {
+    left: calc(759 * var(--u)); top: calc(108.49 * var(--u));
+    width: calc(455 * var(--u)); height: calc(412 * var(--u));
+    filter: blur(calc(81.818 * var(--u)));
+  }
+  .ld__g--2 {
+    left: calc(720 * var(--u)); top: calc(27.15 * var(--u));
+    width: calc(521.228 * var(--u)); height: calc(590.173 * var(--u));
+  }
+  .ld__g--3 {
+    left: calc(779.29 * var(--u)); top: calc(94.29 * var(--u));
+    width: calc(399.884 * var(--u)); height: calc(455.901 * var(--u));
+  }
+  [data-theme="dark"] .ld__glow { opacity: 1; }
+  [data-theme="dark"] .ld__g--2,
+  [data-theme="dark"] .ld__g--3 { opacity: .64; }   /* десктоп: opacity на кожному еліпсі */
+
+  .ld__photo {
+    left: calc(638.57 * var(--u)); top: calc(69.06 * var(--u));
+    width: calc(634.59 * var(--u)); height: calc(541.19 * var(--u));
+  }
 
   .ld__head { padding: calc(59.02 * var(--u)) 0 0 calc(30 * var(--u)); }
   .ld__badge {
@@ -148,43 +183,30 @@
   .ld__t2 { position: relative; top: calc(3 * var(--u)); }   /* Figma: другий рядок (Instrument Serif) на 3px нижче */
   .ld__text {
     margin-top: calc(15.2 * var(--u));
-    width: calc(663 * var(--u));
+    width: calc(614 * var(--u));
     font-size: max(var(--fmin), calc(24 * var(--u)));
   }
 
-  /* Плашки: Figma 413:4631 — 21.824px, висота 72.745, ряд 1 y 50 / ряд 2 y 152 */
+  /* Плашки: зменшений варіант Julia (Figma 193:2967 у 172:3280): 20px, висота 80, інші позиції */
   .ld__q {
-    --qh: calc(72.745 * var(--u)); --qlh: 1.054;
-    gap: calc(5.952 * var(--u));
-    padding: 0 0 0 calc(13.392 * var(--u));
-    border-width: calc(1.488 * var(--u));
-    box-shadow: 0 calc(41.66 * var(--u)) calc(89.27 * var(--u)) rgba(20, 16, 15, .06),
-                0 calc(14.88 * var(--u)) calc(41.66 * var(--u)) rgba(20, 16, 15, .07);
-    font-size: max(var(--fmin), calc(21.824 * var(--u)));
+    gap: calc(6.545 * var(--u));
+    padding: 0 calc(13.091 * var(--u));
+    border-width: calc(1.636 * var(--u));
+    height: calc(80 * var(--u));
+    box-shadow: 0 calc(45.818 * var(--u)) calc(98.18 * var(--u)) rgba(20, 16, 15, .06),
+                0 calc(16.364 * var(--u)) calc(45.82 * var(--u)) rgba(20, 16, 15, .07);
+    font-size: max(var(--fmin), calc(20 * var(--u)));
   }
-  .ld__q img { width: calc(26.784 * var(--u)); height: calc(26.784 * var(--u)); }
-  .ld__q--hungry { left: calc(664 * var(--u));      top: calc(50 * var(--u));     --qw: calc(233.694 * var(--u)); }
-  .ld__q--weight { left: calc(910.425 * var(--u));  top: calc(50 * var(--u));     --qw: calc(241.878 * var(--u)); }
-  .ld__q--safe   { left: calc(1165.034 * var(--u)); top: calc(50 * var(--u));     --qw: calc(230.966 * var(--u)); }
-  .ld__q--still  { left: calc(758.02 * var(--u));   top: calc(151.979 * var(--u)); --qw: calc(239.15 * var(--u)); }
-  .ld__q--eat    { left: calc(1022.45 * var(--u));  top: calc(151.843 * var(--u)); --qw: calc(299.165 * var(--u)); }
-
-  /* екрани: один ряд 220.823×408.806, крок 241.806, y 399 (Figma 413:4663) */
-  .ld__row { gap: calc(20.982 * var(--u)); }
-  .ld__row img {
-    width: calc(220.823 * var(--u)); height: calc(408.806 * var(--u));
-    border-radius: calc(12.238 * var(--u));
-  }
-  .ld__row--d { left: 0; top: calc(398.824 * var(--u)); }
-  .ld__fade {          /* Figma 413:4672 */
-    left: 0; top: calc(573.3 * var(--u));
-    width: calc(1440 * var(--u)); height: calc(234 * var(--u));
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 43.376%, var(--bg) 124.57%);
-  }
-  [data-theme="dark"] .ld__fade { background: linear-gradient(to bottom, transparent 43.376%, var(--bg) 124.57%); }
+  .ld__q img { width: calc(29.455 * var(--u)); height: calc(29.455 * var(--u)); }
+  /* нові питання (09.12) — на місцях старих плашок: hungry ← which, still ← back, eat ← lift */
+  .ld__q--hungry { left: calc(517 * var(--u));  top: calc(497 * var(--u)); --qw: calc(222 * var(--u)); --qlh: 1.05; z-index: 2; }
+  .ld__q--safe   { left: calc(79 * var(--u));   top: calc(386 * var(--u)); --qw: calc(231.455 * var(--u)); }
+  .ld__q--weight { left: calc(185 * var(--u));  top: calc(498 * var(--u)); --qw: calc(245 * var(--u)); }
+  .ld__q--still  { left: calc(397 * var(--u));  top: calc(381 * var(--u)); --qw: calc(247 * var(--u)); --qlh: 1.17; }
+  .ld__q--eat    { left: calc(1120 * var(--u)); top: calc(445 * var(--u)); --qw: calc(236 * var(--u)); --qlh: 1.17; }
 
   .ld__card {
-    left: calc(850.737 * var(--u)); top: calc(249 * var(--u));
+    left: calc(1024.474 * var(--u)); top: calc(135 * var(--u));
     width: calc(385.526 * var(--u)); height: calc(108.15 * var(--u));
     gap: calc(13.823 * var(--u));
     padding: calc(18.973 * var(--u)) 0 0 calc(43.983 * var(--u));
