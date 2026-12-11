@@ -1,24 +1,19 @@
 <svg preserveAspectRatio="none" overflow="visible" width="104.247" height="105.39" viewBox="0 0 104.247 105.39" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="2 &#208;&#188;">
-<g id="Ellipse 480" filter="url(#filter0_d_0_52)">
-<use xlink:href="#stroke0_0_52" fill="url(#paint0_linear_0_52)" fill-opacity="0.42" shape-rendering="crispEdges"/>
+<!-- 11.12: фільтр лише для тіні; заливка і біле кільце — поза фільтром і без crispEdges (Safari малює фільтровані групи в 1x — кільце було пікселізованим) -->
+<g filter="url(#filter0_d_0_52)">
+<use xlink:href="#stroke0_0_52" fill="#343434"/>
+</g>
+<use xlink:href="#stroke0_0_52" fill="url(#paint0_linear_0_52)" fill-opacity="0.42"/>
 <mask id="stroke1_0_52" fill="white">
 <use xlink:href="#stroke0_0_52"/>
 </mask>
-<path d="M71.2023 53.9609L70.2045 53.8947C69.5203 64.2262 60.8462 72.0116 50.8882 71.3509L50.8221 72.3487L50.756 73.3466C61.8716 74.0841 71.4466 65.4045 72.2001 54.0271L71.2023 53.9609ZM50.8221 72.3487L50.8882 71.3509C40.9302 70.6902 33.3587 61.8269 34.0429 51.4955L33.0451 51.4293L32.0473 51.3631C31.2938 62.7404 39.6404 72.6091 50.756 73.3466L50.8221 72.3487ZM33.0451 51.4293L34.0429 51.4955C34.7271 41.164 43.4012 33.3785 53.3592 34.0392L53.4253 33.0414L53.4913 32.0436C42.3757 31.3061 32.8008 39.9857 32.0473 51.3631L33.0451 51.4293ZM53.4253 33.0414L53.3592 34.0392C63.3172 34.6999 70.8887 43.5632 70.2045 53.8947L71.2023 53.9609L72.2001 54.0271C72.9535 42.6498 64.6069 32.7811 53.4913 32.0436L53.4253 33.0414Z" fill="white" shape-rendering="crispEdges" mask="url(#stroke1_0_52)"/>
-</g>
-</g>
+<path d="M71.2023 53.9609L70.2045 53.8947C69.5203 64.2262 60.8462 72.0116 50.8882 71.3509L50.8221 72.3487L50.756 73.3466C61.8716 74.0841 71.4466 65.4045 72.2001 54.0271L71.2023 53.9609ZM50.8221 72.3487L50.8882 71.3509C40.9302 70.6902 33.3587 61.8269 34.0429 51.4955L33.0451 51.4293L32.0473 51.3631C31.2938 62.7404 39.6404 72.6091 50.756 73.3466L50.8221 72.3487ZM33.0451 51.4293L34.0429 51.4955C34.7271 41.164 43.4012 33.3785 53.3592 34.0392L53.4253 33.0414L53.4913 32.0436C42.3757 31.3061 32.8008 39.9857 32.0473 51.3631L33.0451 51.4293ZM53.4253 33.0414L53.3592 34.0392C63.3172 34.6999 70.8887 43.5632 70.2045 53.8947L71.2023 53.9609L72.2001 54.0271C72.9535 42.6498 64.6069 32.7811 53.4913 32.0436L53.4253 33.0414Z" fill="white" mask="url(#stroke1_0_52)"/>
 <defs>
 <filter id="filter0_d_0_52" x="5.96046e-07" y="7.15256e-07" width="104.247" height="105.39" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset/>
 <feGaussianBlur stdDeviation="16.5"/>
 <feComposite in2="hardAlpha" operator="out"/>
 <feColorMatrix type="matrix" values="0 0 0 0 0.945098 0 0 0 0 0.564706 0 0 0 0 0.768627 0 0 0 0.66 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_52"/>
-<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_0_52" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 </filter>
 <linearGradient id="paint0_linear_0_52" x1="49.2072" y1="32.7341" x2="34.0072" y2="62.91" gradientUnits="userSpaceOnUse">
 <stop stop-color="#343434"/>
