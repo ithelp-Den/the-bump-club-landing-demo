@@ -1,10 +1,10 @@
 {
   "site_id": "01a23c8f-c70a-7261-bb21-f26e322ae8db",
   "domain": "bumb.club",
-  "bundle_version": 5,
+  "bundle_version": 6,
   "pay_version": 2,
   "collect_url": "https://tracking-hub-collect.worker-l.workers.dev",
-  "generated_at": "2026-12-08T16:43:27.338Z",
+  "generated_at": "2026-12-12T09:58:24.912Z",
   "slots": {
     "index.html": {
       "v1": "https://fitcoup.com/s/the-bump-club-by-zubalenok/checkout/e64d9cfa-e0f8-4d85-8d65-921d31eb799e",
