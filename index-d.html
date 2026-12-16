@@ -37,6 +37,9 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/bar.css">
   <script src="/_t/l.js" defer data-cfasync="false"></script>
+  <!-- FitCoUp funnel (PRODUCT-461): page view + pay click per tariff (slot = data-pay v1-v6), fc_sid/fc_ck/utm on the checkout link.
+       No cookie bar on this site, so the anonymous mode (no cookie, no ad click ids). Needs https://bumb.club in track.allowed_origins. -->
+  <script src="https://fitcoup.com/t/fc.js" data-school="the-bump-club-by-zubalenok" data-hosts="thebumbclub.online" data-consent="anon" defer></script>
 </head>
 <body>
 <div class="page">
@@ -231,7 +234,7 @@
           <div class="wk__side wk__side--wide" id="wk-p-post" role="tabpanel" aria-labelledby="wk-tab-post" hidden>
             <div class="wk__stage">
               <h3 class="wk__stage-t t-head">Back After birth</h3>
-              <p class="wk__stage-s">A gentle return, at your own speed</p>
+              <p class="wk__stage-s">A gentle return, at your own speed. Coming soon</p>
             </div>
             <ul class="wk__rows">
               <li class="wk__row"><img class="wk__ico" src="images/week/row-play.svg" alt="" width="22" height="22"><span>Recovery starts with breathing</span></li>
@@ -358,7 +361,7 @@
       </div>
       <ul class="wo__facts">
         <li class="wo__fact wo__fact--days"><img src="images/workouts/ic-days.svg" alt="" width="35" height="35"><span>choose your <br class="m-only">days per week</span></li>
-        <li class="wo__fact"><img src="images/workouts/ic-time.svg" alt="" width="35" height="35"><span>15-25 min <br class="m-only">per session</span></li>
+        <li class="wo__fact"><img src="images/workouts/ic-time.svg" alt="" width="35" height="35"><span>10-25 min <br class="m-only">per session</span></li>
       </ul>
     </div>
 
@@ -485,7 +488,7 @@
       <div class="ph4__track" data-ph4-track>
         <figure class="ph4__item">
           <img class="ph4__img" src="images/phones/daily.webp?v=1112" width="450" height="930" alt="The Bump Club app: today's workout plan for your week" loading="lazy" decoding="async">
-          <figcaption class="ph4__cap"><b class="ph4__t">Daily workout plan:</b><span class="ph4__d">Every day you get a short 15–25 minute workout made for your exact week and trimester, so you never wonder what to do</span></figcaption>
+          <figcaption class="ph4__cap"><b class="ph4__t">Weekly workout plan:</b><span class="ph4__d">Every week you get short 10–25 minute workouts made for your exact week and trimester, on the days you choose, so you never wonder what to do</span></figcaption>
         </figure>
         <figure class="ph4__item">
           <img class="ph4__img" src="images/phones/exercise.webp?v=1112" width="450" height="930" alt="The Bump Club app: a lesson split into exercises" loading="lazy" decoding="async">
@@ -555,7 +558,7 @@
                 <span class="cl__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path fill="#fff" d="M7.85753 4.31893C7.2742 4.09963 6.70328 3.84785 6.14822 3.5656C5.73426 3.35512 5.30667 3.22823 4.83599 3.23885C4.3901 3.24887 3.94666 3.37637 3.56564 3.59788C2.45267 4.24476 1.9468 5.62534 2.02834 6.89667C2.11414 8.23254 2.91847 9.63777 4.24087 9.94107C4.97567 10.1097 5.75764 9.91361 6.41904 9.55598C7.08064 9.19836 7.64242 8.68919 8.19707 8.18503C8.91012 7.53694 9.62337 6.88865 10.3364 6.24056C11.276 5.38659 12.369 4.4755 13.6444 4.55428C13.9634 4.57392 14.294 4.66714 14.5146 4.89506C14.9473 5.34229 14.7737 6.10284 14.3855 6.58796C13.7774 7.3481 12.7992 7.70232 11.8743 8.02727C10.1077 8.64789 8.33676 9.29458 6.72524 10.2402C5.11352 11.1857 3.65449 12.4557 2.75927 14.0804C1.97649 15.5013 1.52451 17.6141 2.79851 18.9001C3.73318 19.8435 5.35506 20.096 6.63598 19.9697C7.4822 19.8864 8.34509 19.5819 8.99145 19.0246C9.63862 18.4667 10.0489 17.6404 10.3769 16.87C10.7335 16.0325 11.0696 15.1262 11.7216 14.4605C12.2507 13.9204 13.6585 13.128 14.1377 14.1504C14.3099 14.5176 14.2373 14.9574 14.0596 15.322C13.8819 15.6867 13.6097 15.9964 13.3647 16.3207C12.9999 16.8037 12.6844 17.3451 12.6024 17.9419C12.5205 18.5385 12.7118 19.1992 13.2012 19.5596C13.6383 19.8815 14.2213 19.9162 14.7668 19.9278C15.2834 19.9389 15.8094 19.9389 16.3039 19.7905C17.4038 19.4604 17.7653 18.4823 17.9481 17.4654C18.0046 17.1507 18.0343 16.8205 17.9339 16.5166C17.7387 15.9256 17.2243 15.7939 16.7272 16.1051C16.2311 16.4154 15.0699 17.0244 14.7348 16.2269C14.4988 15.665 14.8609 14.9953 15.0957 14.4843C15.3558 13.9186 15.6652 13.3505 15.8541 12.77C16.115 11.9677 16.1998 11.0183 15.5264 10.3851C14.8997 9.79594 13.8713 9.93445 13.0867 10.2951C11.5651 10.9945 10.4281 12.3492 9.71445 13.8475C9.23258 14.8592 8.92211 15.9457 8.40629 16.941C7.90856 17.901 7.05136 19.1404 5.81762 19.0895C5.13873 19.0615 4.5611 18.6303 4.45212 17.9521C4.25795 16.7437 5.21884 15.6432 5.96177 14.798C7.73899 12.7756 9.65874 10.791 12.077 9.57623C12.9497 9.13782 13.8772 8.80546 14.7212 8.31553C15.5654 7.8256 16.3433 7.14444 16.6918 6.24176C17.0401 5.33928 16.8543 4.19264 16.0713 3.61231C15.6888 3.32866 15.2057 3.20237 14.7283 3.17049C14.1973 3.13501 13.6589 3.21018 13.1585 3.3894C12.1443 3.75263 11.2902 4.53343 10.2256 4.70663C9.42655 4.83653 8.61408 4.60359 7.85753 4.31893Z"/><path fill="#fff" d="M9.81349 3.73499C10.8596 3.73499 11.7076 2.89889 11.7076 1.8675C11.7076 0.836107 10.8596 0 9.81349 0C8.76739 0 7.91936 0.836107 7.91936 1.8675C7.91936 2.89889 8.76739 3.73499 9.81349 3.73499Z"/></svg></span>
                 <div class="cl__item-text">
                   <h4 class="cl__item-title">Community</h4>
-                  <p>Share experiences, talk through everyday worries, and celebrate little milestones, with curators helping you feel welcome and supported.</p>
+                  <p>Share experiences, talk through everyday worries, and celebrate little milestones, with our team helping you feel welcome and supported.</p>
                 </div>
               </li>
               <li class="cl__chips">
@@ -629,7 +632,7 @@
           <hr class="pl__line">
           <ul class="pl__list">
             <li class="pl__li"><img class="pl__ic" src="images/plans/pl-check-w.svg" width="22" height="22" alt="Included:">Everything in Essential</li>
-            <li class="pl__li"><img class="pl__ic" src="images/plans/pl-check-w.svg" width="22" height="22" alt="Included:">Community with your due-month group</li>
+            <li class="pl__li"><img class="pl__ic" src="images/plans/pl-check-w.svg" width="22" height="22" alt="Included:">Community (due-month groups coming soon)</li>
             <li class="pl__li"><img class="pl__ic" src="images/plans/pl-check-w.svg" width="22" height="22" alt="Included:">Q&amp;A with Karyna every month</li>
             <li class="pl__li"><img class="pl__ic" src="images/plans/pl-check-w.svg" width="22" height="22" alt="Included:">Live sessions with experts twice a month</li>
             <li class="pl__li"><img class="pl__ic" src="images/plans/pl-check-w.svg" width="22" height="22" alt="Included:">Recordings of every session</li>
@@ -764,7 +767,7 @@
           <div class="rt__panel">
             <h3 class="rt__card-title">Your due-month group</h3>
             <p class="rt__card-text"><span class="d-only">Share first kicks, bump photos, and workout wins to celebrate together.</span><span class="m-only">One big community, with a group for your month</span></p>
-            <p class="rt__card-tags">March moms · April moms · May moms</p>
+            <p class="rt__card-tags">Coming soon: March moms · April moms · May moms</p>
           </div>
         </li>
         <li class="rt__card rt__card--bump">
@@ -781,8 +784,8 @@
             <img class="rt__img rt__img--cur" src="images/talk/curator-d.webp" alt="" width="310" height="436" loading="lazy">
           </div>
           <div class="rt__panel">
-            <h3 class="rt__card-title">Curators who care</h3>
-            <p class="rt__card-text">Not sure where to start/ find an answer? Our curators help you take your next needed steps.</p>
+            <h3 class="rt__card-title">A team who cares</h3>
+            <p class="rt__card-text">Not sure where to start or find an answer? Write to our team in the app, we help you take the next step.</p>
           </div>
         </li>
       </ul>
@@ -958,7 +961,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at">Yes. Your workouts stay closed, but the guides, the community and the live sessions stay open. When your doctor says yes, you confirm it in the club and your workouts open.</p>
+                <p class="fq__at">Yes. Your workouts stay closed, but the guides stay open, and in the Full Club the community and the live sessions too. When your doctor says yes, you confirm it in the club and your workouts open.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
@@ -994,7 +997,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at">About 15-25 min/day. You choose how many days a week you train. Missed a day? There is nothing to catch up, follow your week.</p>
+                <p class="fq__at">About 10-25 min a workout. You choose how many days a week you train. Missed a day? There is nothing to catch up, follow your week.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
@@ -1048,7 +1051,7 @@
           <div class="fq__ai">
             <div class="fq__row">
               <div class="fq__bub">
-                <p class="fq__at">The club moves with you to recovery. It starts gently, with breathing. Later you can go on to regular training with Karyna. It is the same subscription &amp; all materials with further updates</p>
+                <p class="fq__at">The club moves with you after birth. A gentle recovery path, starting with breathing, is coming soon; later you can go on to regular training with Karyna. It is the same subscription &amp; all materials with further updates</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
               <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
