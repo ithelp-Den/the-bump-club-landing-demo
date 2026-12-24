@@ -6,19 +6,22 @@
 
 /* ---------- Стрічка «CHRISTMAS OFFER ❄» (верх hero) -------------------- */
 .ny .hny__mq {
-  z-index: 20; left: 50%; top: 0;
-  transform: translateX(calc(-50% + .5 * var(--u)));
-  display: flex; justify-content: center;
-  width: calc(463 * var(--u));
-  padding: calc(4 * var(--u)) calc(12 * var(--u));
+  z-index: 20; left: calc(-40 * var(--u)); top: 0;
+  width: calc(100% + 80 * var(--u));
+  padding: calc(4 * var(--u)) 0;
   border: max(1px, calc(1 * var(--u))) solid #ff517c;
   border-radius: calc(100 * var(--u));
   background: linear-gradient(176.54deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
   filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .15));
   overflow: hidden;
   pointer-events: none;
+  --mq-gap: calc(8 * var(--u));
 }
-.ny .hny__mq-in { display: flex; align-items: center; gap: calc(8 * var(--u)); white-space: nowrap; }
+/* конвеєр: дві однакові групи, зсув на одну групу — безшовно */
+.ny .hny__mq-in { display: flex; width: max-content; animation: hny-mq 60s linear infinite; }
+.ny .hny__mq-g { display: flex; align-items: center; gap: var(--mq-gap); padding-right: var(--mq-gap); white-space: nowrap; }
+@keyframes hny-mq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ny .hny__mq-in { animation: none; } }
 .ny .hny__t { font-weight: 800; font-size: calc(14 * var(--u)); line-height: 1.257; color: #fff; text-transform: uppercase; }
 .ny .hny__fl { flex: none; width: calc(17.715 * var(--u)); height: calc(20 * var(--u)); max-width: none; }
 
@@ -63,16 +66,13 @@
    ===================================================================== */
 @media (min-width: 700px) {
   .ny .hny__mq {
-    left: calc(50% - 32.05 * var(--u));
-    transform: translateX(-50%);
-    width: auto;
-    padding: calc(4.17 * var(--u)) calc(12.51 * var(--u));
+    padding: calc(4.17 * var(--u)) 0;
     border-width: max(1px, calc(1.042 * var(--u)));
     border-radius: calc(104.24 * var(--u));
     background: linear-gradient(178.99deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
     filter: drop-shadow(0 calc(4.17 * var(--u)) calc(4.17 * var(--u)) rgba(0, 0, 0, .15));
+    --mq-gap: calc(14.594 * var(--u));
   }
-  .ny .hny__mq-in { gap: calc(14.594 * var(--u)); }
   .ny .hny__t { font-weight: 700; font-size: calc(20.848 * var(--u)); }
   .ny .hny__fl { width: calc(18.466 * var(--u)); height: calc(20.848 * var(--u)); }
 
