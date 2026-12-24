@@ -292,3 +292,9 @@
 }
 /* на 3 і 12 місяців ціна без різдвяної плашки не тримає під неї порожнє місце */
 .ny .pl:not(:has(#pl-tab-1.is-active)) .pl__price--xmas { display: none; }
+
+/* 24.12 (менеджер): на вкладці «1 month» лише один тариф — новорічний Full Club; Essential лише на 3 і 12 місяців */
+.ny .pl:has(#pl-tab-1.is-active) .pl__card--ess { display: none; }
+@media (min-width: 700px) {
+  .ny .pl:has(#pl-tab-1.is-active) .pl__cards { grid-template-columns: calc((100% - 45 * var(--u)) / 2); justify-content: center; }
+}
