@@ -1,0 +1,99 @@
+/* =====================================================================
+   Мобільна шапка з бургер-меню (усі екрани, лише < 700px).
+   Figma The Bump Club: шапка 522:9572 (світла) / 522:10254 (темна) — 390×64,
+   меню 591:5323 (світле) / 591:4905 (темне). На десктопі не показується.
+   ===================================================================== */
+.mn, .mn-menu { display: none; }
+@media (max-width: 699.98px) {
+  html { scroll-padding-top: calc(64 * var(--u)); }
+  .mn {
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 90;
+    height: calc(64 * var(--u)); padding: 0 calc(24 * var(--u));
+    background: rgba(255, 255, 255, .4);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    box-shadow: 0 calc(17 * var(--u)) calc(20.9 * var(--u)) rgba(0, 0, 0, .25);
+  }
+  html[data-theme="dark"] .mn { background: rgba(15, 15, 15, .55); }
+  .mn__logo { display: block; width: calc(116 * var(--u)); height: calc(36.1 * var(--u)); }
+  .mn__logo svg { display: block; width: 100%; height: 100%; }
+  .mn__logo .nv__logo-word { fill: var(--ink); }
+  .mn__logo .nv__logo-club { fill: var(--accent); }
+  .mn__burger {
+    display: flex; align-items: center; justify-content: center;
+    width: calc(40 * var(--u)); height: calc(40 * var(--u)); padding: 0;
+    border: 0; border-radius: 50%; cursor: pointer;
+    background: #f2f2f2; color: #000;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html[data-theme="dark"] .mn__burger {
+    background: rgba(255, 255, 255, .05); color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+  }
+  .mn__ico--burger { width: calc(18 * var(--u)); height: calc(13 * var(--u)); }
+
+  /* Меню */
+  .mn-menu { display: block; position: fixed; inset: 0; z-index: 1000; }
+  .mn-menu[hidden] { display: none; }
+  .mn-menu__bg {
+    position: absolute; inset: 0;
+    background: rgba(255, 255, 255, .63);
+    -webkit-backdrop-filter: blur(15.45px); backdrop-filter: blur(15.45px);
+  }
+  html[data-theme="dark"] .mn-menu__bg { background: rgba(0, 0, 0, .63); }
+  .mn-menu__panel {
+    position: absolute; top: 0; right: 0; width: calc(221 * var(--u));
+    display: flex; flex-direction: column; align-items: flex-start; gap: calc(24 * var(--u));
+    padding: calc(74 * var(--u)) calc(24 * var(--u)) calc(37 * var(--u));
+    border-radius: calc(24 * var(--u)) 0 0 calc(24 * var(--u));
+    background: rgba(255, 255, 255, .57);
+    box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, .08);
+    color: #000;
+    animation: mn-in .28s var(--ease, ease) both;
+  }
+  html[data-theme="dark"] .mn-menu__panel { background: rgba(0, 0, 0, .57); color: #fff; box-shadow: none; }
+  @keyframes mn-in { from { transform: translateX(30%); opacity: 0; } to { transform: none; opacity: 1; } }
+  .mn-menu__close {
+    position: absolute; left: calc(24 * var(--u)); top: calc(23 * var(--u));
+    width: calc(28 * var(--u)); height: calc(28 * var(--u)); padding: 0; border: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    background: rgba(255, 255, 255, .05); color: inherit;
+    box-shadow: 0 calc(7 * var(--u)) calc(11.3 * var(--u)) rgba(0, 0, 0, .15);
+  }
+  html[data-theme="dark"] .mn-menu__close { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+  .mn__ico--close { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+
+  .mn-menu__sw {
+    display: flex; padding: calc(3.97 * var(--u)); border-radius: calc(99 * var(--u));
+    background: rgba(147, 147, 147, .05);
+    box-shadow: 0 calc(3.97 * var(--u)) calc(6.26 * var(--u)) rgba(0, 0, 0, .14);
+  }
+  html[data-theme="dark"] .mn-menu__sw { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), 0 calc(3.97 * var(--u)) calc(6.26 * var(--u)) rgba(0, 0, 0, .14); }
+  .mn-menu__sw-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: calc(67.5 * var(--u)); height: calc(35.75 * var(--u)); padding: 0; border: 0; border-radius: calc(99 * var(--u));
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  /* активна тема — першою (як у макеті) */
+  html[data-theme="dark"] .mn-menu__sw-btn--dark { order: -1; }
+  .mn-menu__sw-btn.is-active { background: #000; color: #fff; }
+  html[data-theme="dark"] .mn-menu__sw-btn.is-active { background: #fff; color: #000; }
+  .mn__ico--sun, .mn__ico--moon { width: calc(19.86 * var(--u)); height: calc(19.86 * var(--u)); }
+
+  .mn-menu__link {
+    display: block; width: 100%; position: relative;
+    font-family: var(--ff-body); font-weight: 700; font-size: calc(20 * var(--u)); line-height: calc(20 * var(--u));
+    color: inherit; text-decoration: none;
+  }
+  .mn-menu__link + .mn-menu__link { margin-top: calc(24 * var(--u)); }
+  .mn-menu__link + .mn-menu__link::before {
+    content: ""; position: absolute; left: 0; right: 0; top: calc(-24.5 * var(--u));
+    height: 1px; background: currentColor; opacity: .2;
+  }
+  .mn-menu__cta {
+    width: calc(172 * var(--u)); height: calc(47 * var(--u));
+    font-size: calc(20 * var(--u)); text-decoration: none;
+    background: linear-gradient(164.7deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+  }
+  html.mn-open, html.mn-open body { overflow: hidden; }
+}
