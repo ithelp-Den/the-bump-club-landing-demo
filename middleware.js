@@ -2,7 +2,7 @@
 // Розподіл відвідувачів між варіантами сторінок без редиректу; помилка — звичайна сторінка.
 export const config = { matcher: ["/","/index.html"] };
 const VERSION = 4;
-const AB = /*TH:AB:BEGIN*/{"rev":3,"tests":{"index.html":{"id":"1cfbd35d","rev":1,"variants":[{"k":"a","f":"index.html","w":1},{"k":"b","f":"index-b.html","w":1},{"k":"c","f":"index-c.html","w":1}]}}}/*TH:AB:END*/;
+const AB = /*TH:AB:BEGIN*/{"rev":4,"tests":{"index.html":{"id":"1cfbd35d","rev":2,"variants":[{"k":"a","f":"index.html","w":1},{"k":"b","f":"index-b.html","w":1},{"k":"c","f":"index-c.html","w":1},{"k":"d","f":"index-d.html","w":0}]}}}/*TH:AB:END*/;
 const DAYS = 30;
 const BOT = /bot|crawler|spider|crawling|headless|lighthouse|preview|facebookexternalhit|slurp|bingpreview|python-requests|curl\/|wget\//i;
 const pass = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
