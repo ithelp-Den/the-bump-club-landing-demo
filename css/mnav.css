@@ -12,7 +12,7 @@
     height: calc(64 * var(--u)); padding: 0 calc(24 * var(--u));
     background: rgba(255, 255, 255, .4);
     -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-    box-shadow: 0 calc(17 * var(--u)) calc(20.9 * var(--u)) rgba(0, 0, 0, .25);
+    transition: box-shadow .2s;
   }
   html[data-theme="dark"] .mn { background: rgba(15, 15, 15, .55); }
   .mn__logo { display: block; width: calc(116 * var(--u)); height: calc(36.1 * var(--u)); }
@@ -96,4 +96,6 @@
     background: linear-gradient(164.7deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
   }
   html.mn-open, html.mn-open body { overflow: hidden; }
+  /* 24.12: тінь шапки лише після прокрутки — нагорі вона падала на стрічку «Christmas offer» і робила білий текст сірим */
+  html.mn-scrolled .mn { box-shadow: 0 calc(17 * var(--u)) calc(20.9 * var(--u)) rgba(0, 0, 0, .25); }
 }

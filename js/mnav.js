@@ -21,5 +21,7 @@
     if (e.target.closest('[data-mn-close]')) close();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) close(); });
+  function onScroll() { root.classList.toggle('mn-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   window.addEventListener('resize', function () { if (!menu.hidden && window.innerWidth >= 700) close(); }, { passive: true });
 })();
