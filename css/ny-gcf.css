@@ -222,3 +222,17 @@
   .ny .fc .fc__note { width: auto; gap: calc(14 * var(--u)); margin-top: 0; }
   .ny .fc .fc__text { flex: none; width: calc(385 * var(--u)); }
 }
+
+/* 24.12 правки: плашка «Hi, I am Karyna» на десктопі — темна, як у макеті 541:6093 */
+@media (min-width: 700px) {
+  .ny .co .co__letter {
+    padding: calc(24 * var(--u)) calc(14 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u));
+    background: rgba(0, 0, 0, .2);
+    border: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .2);
+    filter: none;
+    color: #fff;
+  }
+  .ny .co .co__p { color: #fff; opacity: .8; }
+  .ny .co .co__hi { color: #ff0062; }
+}

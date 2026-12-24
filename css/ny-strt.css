@@ -187,3 +187,7 @@
   .ny .rt .rt__card--bump .rt__img--fl { left: -16.03%; top: -113.81%; width: 60.67%; height: 308.83%; }
   .ny .rt .rt__card--cur .rt__img--fl  { left: 40.62%;  top: -134.25%; width: 69.14%; height: 368.5%; }
 }
+
+/* 24.12 правки: картка «Some days…» темна, як у макеті (десктоп 541:6006, мобайл 544:7475): #89254C → rgba(0,0,0,.35), текст білий */
+.ny .rt .rt__share::before { background: linear-gradient(180deg, #89254c 0%, rgba(0, 0, 0, .35) 100%); }
+.ny .rt .rt__share-text { color: #fff; }

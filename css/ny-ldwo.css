@@ -183,3 +183,11 @@
   .ny .wo .wo__prev.swiper-button-disabled.swiper-button-lock,
   .ny .wo .wo__next.swiper-button-disabled.swiper-button-lock { opacity: 1; }
 }
+
+/* 24.12: світіння за фото. Розмиття Figma ≈ удвічі сильніше за CSS blur, тому значення вдвічі менші (раніше світіння було запечене в картинку сніжинок разом з артефактами) */
+.ny .ld .ld__ng--1 { filter: blur(calc(45.286 * var(--u))); }
+.ny .ld .ld__ng--2 { filter: blur(calc(30.19 * var(--u))); }
+@media (min-width: 700px) {
+  .ny .ld .ld__ng--1 { filter: blur(calc(105 * var(--u))); }
+  .ny .ld .ld__ng--2 { filter: blur(calc(70 * var(--u))); }
+}

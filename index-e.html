@@ -9,10 +9,10 @@
   <meta property="og:description" content="Safe workouts &amp; clear answers day by day. A plan for every week of your pregnancy.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="images/common/fav.png">
-  <script>/* тема до першого кадру: ?theme=dark|light або збережена */
-    (function(){try{var p=new URLSearchParams(location.search).get('theme'),s=localStorage.getItem('bc-theme'),t=p||s;
-    if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);if(p)localStorage.setItem('bc-theme',p);}}catch(e){}
-    document.documentElement.style.setProperty('--vw',document.documentElement.clientWidth+'px');})();
+  <script>/* екран E лише темний: збережена світла тема тут не застосовується */
+    (function(){var r=document.documentElement;r.setAttribute('data-theme','dark');
+    try{new MutationObserver(function(){if(r.getAttribute('data-theme')!=='dark')r.setAttribute('data-theme','dark');}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){}
+    r.style.setProperty('--vw',r.clientWidth+'px');})();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -315,10 +315,10 @@
 
     <div class="ld__nybg" aria-hidden="true">
       <img class="ld__snow m-only" src="images/ny/ldwo/snow-a.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
+      <img class="ld__snowd d-only" src="images/ny/ldwo/snow-ld-d.webp" width="2880" height="1288" alt="" aria-hidden="true" loading="lazy" decoding="async">
     </div>
 
     <div class="ld__glow" aria-hidden="true"><i class="ld__ng ld__ng--1"></i><i class="ld__ng ld__ng--2"></i></div>
-    <img class="ld__snowd d-only" src="images/ny/ldwo/snow-ld-d.webp" width="2880" height="1288" alt="" aria-hidden="true" loading="lazy" decoding="async">
 
     <picture class="ld__photo">
       <source media="(min-width: 700px)" srcset="images/ny/ldwo/photo-d.webp" width="1056" height="1584">
@@ -1040,7 +1040,7 @@
   </div>
 </section>
 <!-- ═════════════ FAQ «Good to know» — новорічний екран (Figma 541:6143 десктоп / 544:7645 мобайл) ═════════════
-     Як у макеті: усі відповіді відкриті від початку (.is-open, aria-expanded="true").
+     Від початку відкрите лише перше питання (прохання 24.12).
      Акордеон — js/faq-bc.js (без змін). Маленький скрипт нижче лише для старту «усі відкриті»:
      поки відкрито більше одного пункту, клік згортає/розгортає тільки цей пункт (інакше faq-bc.js
      першим кліком закрив би все разом). Коли лишається один відкритий — працює звичайний акордеон faq-bc.js.
@@ -1063,13 +1063,13 @@
                 <p class="fq__at">Every workout is made for a stage of pregnancy. Before you start, you confirm that your doctor allows you to train. If something feels wrong, stop and talk to your doctor.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>
       </div>
-      <div class="fq__item is-open" style="--fq-dh:153;--fq-mh:153">
-        <button class="fq__q" type="button" id="fq-q2" aria-expanded="true" aria-controls="fq-a2">
+      <div class="fq__item" style="--fq-dh:153;--fq-mh:153">
+        <button class="fq__q" type="button" id="fq-q2" aria-expanded="false" aria-controls="fq-a2">
           <img class="fq__qi d-only" src="images/ny/fqft/fq-q-d.svg" width="35" height="35" alt="" aria-hidden="true">
           <img class="fq__qi m-only" src="images/faq/fq-q.svg" width="35" height="35" alt="" aria-hidden="true">
           <span class="fq__qt">My doctor said I cannot train.<br class="m-only"> Can I still join?</span>
@@ -1082,13 +1082,13 @@
                 <p class="fq__at"><span class="d-only">Yes. Your workouts stay closed, and the guides, the community and the live sessions stay open. When your doctor says yes, you confirm it in the club and your workouts open.</span><span class="m-only">Yes. Your workouts stay closed, but the guides, the community and the live sessions stay open. When your doctor says yes, you confirm it in the club and your workouts open.</span></p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>
       </div>
-      <div class="fq__item is-open" style="--fq-dh:153;--fq-mh:153">
-        <button class="fq__q" type="button" id="fq-q3" aria-expanded="true" aria-controls="fq-a3">
+      <div class="fq__item" style="--fq-dh:153;--fq-mh:153">
+        <button class="fq__q" type="button" id="fq-q3" aria-expanded="false" aria-controls="fq-a3">
           <img class="fq__qi d-only" src="images/ny/fqft/fq-q-d.svg" width="35" height="35" alt="" aria-hidden="true">
           <img class="fq__qi m-only" src="images/faq/fq-q.svg" width="35" height="35" alt="" aria-hidden="true">
           <span class="fq__qt">I have never trained before. Is the club for me?</span>
@@ -1101,13 +1101,13 @@
                 <p class="fq__at">Yes. In the quiz you choose your level, and you start with the lightest load. Pregnancy is a time to move gently, so ask your doctor first and begin slowly.</p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>
       </div>
-      <div class="fq__item is-open" style="--fq-dh:153;--fq-mh:153">
-        <button class="fq__q" type="button" id="fq-q4" aria-expanded="true" aria-controls="fq-a4">
+      <div class="fq__item" style="--fq-dh:153;--fq-mh:153">
+        <button class="fq__q" type="button" id="fq-q4" aria-expanded="false" aria-controls="fq-a4">
           <img class="fq__qi d-only" src="images/ny/fqft/fq-q-d.svg" width="35" height="35" alt="" aria-hidden="true">
           <img class="fq__qi m-only" src="images/faq/fq-q.svg" width="35" height="35" alt="" aria-hidden="true">
           <span class="fq__qt">How much time do I need?</span>
@@ -1120,13 +1120,13 @@
                 <p class="fq__at"><span class="d-only">About 20 to 30 minutes a day. You choose how many days a week you train. Missed a day? There is nothing to catch up.</span><span class="m-only">About 15-25 min/day. You choose how many days a week you train. Missed a day? There is nothing to catch up, follow your week.</span></p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>
       </div>
-      <div class="fq__item is-open" style="--fq-dh:153">
-        <button class="fq__q" type="button" id="fq-q5" aria-expanded="true" aria-controls="fq-a5">
+      <div class="fq__item" style="--fq-dh:153">
+        <button class="fq__q" type="button" id="fq-q5" aria-expanded="false" aria-controls="fq-a5">
           <img class="fq__qi d-only" src="images/ny/fqft/fq-q-d.svg" width="35" height="35" alt="" aria-hidden="true">
           <img class="fq__qi m-only" src="images/faq/fq-q.svg" width="35" height="35" alt="" aria-hidden="true">
           <span class="fq__qt">Why pay when there are free videos online?</span>
@@ -1139,13 +1139,13 @@
                 <p class="fq__at"><span class="d-only">Here the plan is built for your week. You open the club and know what to do today. And you have experts and women at your stage next to you.</span><span class="m-only">I’ve brought workouts for your pregnancy stage and practical guides into one place, so you can spend less time searching, checking- and more time caring for yourself. You also get expert sessions &amp; community.</span></p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>
       </div>
-      <div class="fq__item is-open" style="--fq-dh:153;--fq-mh:153">
-        <button class="fq__q" type="button" id="fq-q6" aria-expanded="true" aria-controls="fq-a6">
+      <div class="fq__item" style="--fq-dh:153;--fq-mh:153">
+        <button class="fq__q" type="button" id="fq-q6" aria-expanded="false" aria-controls="fq-a6">
           <img class="fq__qi d-only" src="images/ny/fqft/fq-q-d.svg" width="35" height="35" alt="" aria-hidden="true">
           <img class="fq__qi m-only" src="images/faq/fq-q.svg" width="35" height="35" alt="" aria-hidden="true">
           <span class="fq__qt">What happens when Karyna has her baby?</span>
@@ -1158,13 +1158,13 @@
                 <p class="fq__at"><span class="d-only">All workouts are already filmed, so your plan keeps going. Karyna comes back to the live sessions with her own story.</span><span class="m-only">You can continue at your own pace while I take time with my baby. I’ll return to live sessions when I’m ready, with new experiences to share.</span></p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>
       </div>
-      <div class="fq__item is-open" style="--fq-dh:153">
-        <button class="fq__q" type="button" id="fq-q7" aria-expanded="true" aria-controls="fq-a7">
+      <div class="fq__item" style="--fq-dh:153">
+        <button class="fq__q" type="button" id="fq-q7" aria-expanded="false" aria-controls="fq-a7">
           <img class="fq__qi d-only" src="images/ny/fqft/fq-q-d.svg" width="35" height="35" alt="" aria-hidden="true">
           <img class="fq__qi m-only" src="images/faq/fq-q.svg" width="35" height="35" alt="" aria-hidden="true">
           <span class="fq__qt">What happens after I give birth?</span>
@@ -1177,13 +1177,13 @@
                 <p class="fq__at"><span class="d-only">The club moves with you to recovery. It starts gently, with breathing. Later you can go on to regular training with Karyna. It is the same subscription.</span><span class="m-only">The club moves with you to recovery. It starts gently, with breathing. Later you can go on to regular training with Karyna. It is the same subscription &amp; all materials with further updates</span></p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>
       </div>
-      <div class="fq__item is-open">
-        <button class="fq__q" type="button" id="fq-q8" aria-expanded="true" aria-controls="fq-a8">
+      <div class="fq__item">
+        <button class="fq__q" type="button" id="fq-q8" aria-expanded="false" aria-controls="fq-a8">
           <img class="fq__qi d-only" src="images/ny/fqft/fq-q-d.svg" width="35" height="35" alt="" aria-hidden="true">
           <img class="fq__qi m-only" src="images/faq/fq-q.svg" width="35" height="35" alt="" aria-hidden="true">
           <span class="fq__qt">What is the difference between the plans?</span>
@@ -1196,13 +1196,13 @@
                 <p class="fq__at"><span class="d-only">Essential gives you workouts and guides. Full Club adds the community, a live session with an expert and a Q&amp;A with Karyna every month. You can change your plan anytime.</span><span class="m-only">Essential gives you workouts and guides. Full Club adds the community, live sessions with an experts &amp; Q&amp;A with Karyna every month. You can change your plan anytime.</span></p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>
       </div>
-      <div class="fq__item is-open">
-        <button class="fq__q" type="button" id="fq-q9" aria-expanded="true" aria-controls="fq-a9">
+      <div class="fq__item">
+        <button class="fq__q" type="button" id="fq-q9" aria-expanded="false" aria-controls="fq-a9">
           <img class="fq__qi d-only" src="images/ny/fqft/fq-q-d.svg" width="35" height="35" alt="" aria-hidden="true">
           <img class="fq__qi m-only" src="images/faq/fq-q.svg" width="35" height="35" alt="" aria-hidden="true">
           <span class="fq__qt">When does the club open?</span>
@@ -1215,7 +1215,7 @@
                 <p class="fq__at"><span class="d-only">Doors open on December 8. Join now and your place is saved. We email you on opening day.</span><span class="m-only">The Full club opens on December 8, but you can get started as soon as you join. Complete your questionnaire, explore the first preparation guides while you wait. We’ll email you on opening day when your full access is ready.</span></p>
               </div>
               <svg class="fq__tail" viewBox="0 0 35.3239 26" aria-hidden="true"><path d="M31.5 18.5C29 13 29 0.5 29 0.5L26 0L0 26H34.286C35.1468 26 35.6306 24.9651 35.1072 24.2817C34.0044 22.8421 32.49 20.678 31.5 18.5Z" fill="currentColor"/></svg>
-              <span class="fq__ava"><img src="images/faq/fq-avatar.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
+              <span class="fq__ava"><img src="images/ny/fqft/fq-avatar-ny.webp" width="171" height="171" alt="Karyna" loading="lazy" decoding="async"></span>
             </div>
           </div>
         </div>

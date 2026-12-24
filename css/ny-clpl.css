@@ -170,8 +170,8 @@
 .ny .pl .ny-fl { opacity: .2; }
 .ny .pl .pl__deco .ny-fl { opacity: .22; }
 
-/* Full Club — засніжена рамка, що світиться */
-.ny .pl .pl__card--full {
+/* Full Club — засніжена рамка, що світиться: лише на вкладці «1 month» (прохання 24.12), на 3 і 12 місяців — звичайна картка */
+.ny .pl:has(#pl-tab-1.is-active) .pl__card--full {
   border: 1px solid #ff7aad;
   border-radius: calc(20 * var(--u));
   background: linear-gradient(125.74deg, #ff0062 0%, #97053d 55%, #570727 100%);
@@ -179,7 +179,9 @@
 }
 .ny .pl .pl__top,
 .ny .pl .pl__bottom { position: relative; }
-.ny .pl .pl__deco {
+.ny .pl .pl__deco { display: none; }
+.ny .pl:has(#pl-tab-1.is-active) .pl__deco {
+  display: block;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -194,8 +196,8 @@
 }
 .ny .pl .pl__flakes--1 { left: calc(-218 * var(--u)); top: calc(-486 * var(--u)); width: calc(778.7 * var(--u)); }
 .ny .pl .pl__flakes--2 { left: calc(-372.2 * var(--u)); top: calc(-4.8 * var(--u)); width: calc(870.1 * var(--u)); }
-.ny .pl .pl__card--full::before,
-.ny .pl .pl__card--full::after {
+.ny .pl:has(#pl-tab-1.is-active) .pl__card--full::before,
+.ny .pl:has(#pl-tab-1.is-active) .pl__card--full::after {
   content: "";
   position: absolute;
   z-index: 2;
@@ -203,12 +205,12 @@
   mix-blend-mode: luminosity;
   pointer-events: none;
 }
-.ny .pl .pl__card--full::before {
+.ny .pl:has(#pl-tab-1.is-active) .pl__card--full::before {
   left: calc(-10 * var(--u)); top: calc(-35 * var(--u));
   width: calc(361 * var(--u)); height: calc(120 * var(--u));
   transform: scaleY(-1);
 }
-.ny .pl .pl__card--full::after {
+.ny .pl:has(#pl-tab-1.is-active) .pl__card--full::after {
   left: calc(-9 * var(--u)); top: calc(389 * var(--u));
   width: calc(359 * var(--u)); height: calc(120 * var(--u));
 }
@@ -257,6 +259,8 @@
   .ny .pl .pl__card--full {
     justify-content: center;
     gap: calc(24 * var(--u));
+  }
+  .ny .pl:has(#pl-tab-1.is-active) .pl__card--full {
     border: 1px solid #ff0062;
     border-radius: calc(32 * var(--u));
     background: linear-gradient(143.69deg, #ff0062 0%, #8e0c3e 55%, #570727 100%);
@@ -269,11 +273,11 @@
     line-height: calc(23.595 * var(--u));
     opacity: .74;
   }
-  .ny .pl .pl__card--full::before {
+  .ny .pl:has(#pl-tab-1.is-active) .pl__card--full::before {
     left: calc(-19 * var(--u)); top: calc(-74 * var(--u));
     width: calc(706 * var(--u)); height: calc(236 * var(--u));
   }
-  .ny .pl .pl__card--full::after {
+  .ny .pl:has(#pl-tab-1.is-active) .pl__card--full::after {
     left: calc(-22 * var(--u)); top: calc(324 * var(--u));
     width: calc(710 * var(--u)); height: calc(237 * var(--u));
   }
@@ -286,3 +290,5 @@
   .ny .pl .pl__card--ess .pl__list { margin-top: 0; }
   .ny .pl .pl__note { display: none; }
 }
+/* на 3 і 12 місяців ціна без різдвяної плашки не тримає під неї порожнє місце */
+.ny .pl:not(:has(#pl-tab-1.is-active)) .pl__price--xmas { display: none; }

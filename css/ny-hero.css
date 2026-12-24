@@ -111,3 +111,16 @@
   .ny .ha__script-t { left: calc(143.33 * var(--u)); top: calc(584.34 * var(--u)); width: calc(474.9 * var(--u)); font-size: calc(67.06 * var(--u)); letter-spacing: calc(-1.006 * var(--u)); }
   .ny .ha__blob--ml, .ny .ha__blob--md { top: auto; }
 }
+/* 24.12: плашки «Starts December 8» у макеті більше немає */
+.ny .hny__pill { display: none; }
+
+/* 24.12: на десктопі фото лежить над «склом» (як у макеті) — ноги не затягуються переходом */
+@media (min-width: 700px) {
+  .ny .ha__photo, .ny .ha__blob { z-index: 6; }   /* темний еліпс «підлоги» (Ellipse 7741) лишається над фото, як у макеті */
+}
+/* 24.12: без плашки дати блок тексту як у макеті 522:10116 (top 163.61, заголовок 75.1 + підзаголовок 43.6, далі gap 32) */
+@media (min-width: 700px) {
+  .ny .ha__head { height: calc(118.71 * var(--u)); }
+  .ny .ha__sub { position: relative; top: calc(-7.7 * var(--u)); }
+}
+@media (min-width: 700px) { .ny .ha__ring-wrap { left: calc(623 * var(--u)); top: calc(633 * var(--u)); } }
