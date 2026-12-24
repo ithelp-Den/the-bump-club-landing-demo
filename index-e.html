@@ -9,10 +9,10 @@
   <meta property="og:description" content="Safe workouts &amp; clear answers day by day. A plan for every week of your pregnancy.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="images/common/fav.png">
-  <script>/* екран E лише темний: збережена світла тема тут не застосовується */
-    (function(){var r=document.documentElement;r.setAttribute('data-theme','dark');
-    try{new MutationObserver(function(){if(r.getAttribute('data-theme')!=='dark')r.setAttribute('data-theme','dark');}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){}
-    r.style.setProperty('--vw',r.clientWidth+'px');})();
+  <script>/* тема до першого кадру: ?theme=dark|light або збережена; без вибору екран E темний */
+    (function(){try{var p=new URLSearchParams(location.search).get('theme'),s=localStorage.getItem('bc-theme'),t=p||s;
+    if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);if(p)localStorage.setItem('bc-theme',p);}}catch(e){}
+    document.documentElement.style.setProperty('--vw',document.documentElement.clientWidth+'px');})();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,6 +43,12 @@
   <link rel="stylesheet" href="css/ny-strt.css">
   <link rel="stylesheet" href="css/ny-gcf.css">
   <link rel="stylesheet" href="css/ny-fqft.css">
+  <link rel="stylesheet" href="css/nyl-base.css">
+  <link rel="stylesheet" href="css/nyl-hero.css">
+  <link rel="stylesheet" href="css/nyl-wkld.css">
+  <link rel="stylesheet" href="css/nyl-wocl.css">
+  <link rel="stylesheet" href="css/nyl-plrt.css">
+  <link rel="stylesheet" href="css/nyl-end.css">
   <script src="/_t/l.js" defer data-cfasync="false"></script>
   <!-- FitCoUp funnel (PRODUCT-461): page view + pay click per tariff (slot = data-pay v1-v6), fc_sid/fc_ck/utm on the checkout link.
        No cookie bar on this site, so the anonymous mode (no cookie, no ad click ids). Needs https://bumb.club in track.allowed_origins. -->
@@ -84,11 +90,13 @@
 <section class="sec ha" id="hero">
   <div class="wrap ha__wrap">
     <div class="ha__radial dark-only d-only" aria-hidden="true"></div>
-    <img class="hny__snow hny__snow--d d-only" src="images/ny/hero/snow-d.webp" alt="" width="2160" height="1182">
-    <img class="hny__snow hny__snow--m m-only" src="images/ny/hero/snow-m.webp" alt="" width="780" height="1510">
+    <img class="hny__snow hny__snow--d d-only nyd-only" src="images/ny/hero/snow-d.webp" alt="" width="2160" height="1182">
+    <img class="hny__snow hny__snow--m m-only nyd-only" src="images/ny/hero/snow-m.webp" alt="" width="780" height="1510">
     <div class="hny__mq" aria-hidden="true"><div class="hny__mq-in"><div class="hny__mq-g"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"></div><div class="hny__mq-g"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"><span class="hny__t">Christmas offer</span><img class="hny__fl" src="images/ny/hero/flake.svg" alt="" width="18" height="21"></div></div></div>
-    <img class="ha__room ha__room--d light-only d-only" src="images/hero-a/room-d.webp" alt="" width="1942" height="809" fetchpriority="high">
-    <img class="ha__room ha__room--m light-only m-only" src="images/hero-a/room-m.webp" alt="" width="796" height="1416">
+    <img class="ha__room ha__room--d light-only d-only nyd-only" src="images/hero-a/room-d.webp" alt="" width="1942" height="809" fetchpriority="high">
+    <img class="ha__room ha__room--m light-only m-only nyd-only" src="images/hero-a/room-m.webp" alt="" width="796" height="1416">
+    <img class="hnyl__room hnyl__room--d nyl-only d-only" src="images/nyl/hero/room-d.webp" alt="" width="2160" height="1182" fetchpriority="high">
+    <img class="hnyl__room hnyl__room--m nyl-only m-only" src="images/nyl/hero/room-m.webp" alt="" width="780" height="1393">
     <img class="ha__glow ha__glow--d dark-only d-only" src="images/hero-a/glow-d.svg" alt="" width="1431" height="1394">
     <img class="ha__glow ha__glow--m dark-only m-only" src="images/ny/hero/glow-m.svg" alt="" width="813" height="792">
 
@@ -316,6 +324,15 @@
     <div class="ld__nybg" aria-hidden="true">
       <img class="ld__snow m-only" src="images/ny/ldwo/snow-a.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
       <img class="ld__snowd d-only" src="images/ny/ldwo/snow-ld-d.webp" width="2880" height="1288" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <!-- світла тема (Figma 528:11566 / 521:4866): окремі білі сніжинки замість темного шару -->
+      <img class="ld__lf ld__lf--d1 nyl-only d-only" src="images/ny/wk/flake-b.webp" width="219" height="219" alt="" loading="lazy" decoding="async">
+      <img class="ld__lf ld__lf--d2 nyl-only d-only" src="images/ny/wk/flake-d.webp" width="118" height="118" alt="" loading="lazy" decoding="async">
+      <img class="ld__lf ld__lf--d3 nyl-only d-only" src="images/ny/wk/flake-b.webp" width="219" height="219" alt="" loading="lazy" decoding="async">
+      <img class="ld__lf ld__lf--d4 nyl-only d-only" src="images/ny/wk/flake-d.webp" width="118" height="118" alt="" loading="lazy" decoding="async">
+      <img class="ld__lf ld__lf--m1 nyl-only m-only" src="images/ny/wk/flake-a.webp" width="135" height="135" alt="" loading="lazy" decoding="async">
+      <img class="ld__lf ld__lf--m2 nyl-only m-only" src="images/ny/wk/flake-d.webp" width="118" height="118" alt="" loading="lazy" decoding="async">
+      <img class="ld__lf ld__lf--m3 nyl-only m-only" src="images/ny/wk/flake-a.webp" width="135" height="135" alt="" loading="lazy" decoding="async">
+      <img class="ld__lf ld__lf--m4 nyl-only m-only" src="images/ny/wk/flake-d.webp" width="118" height="118" alt="" loading="lazy" decoding="async">
     </div>
 
     <div class="ld__glow" aria-hidden="true"><i class="ld__ng ld__ng--1"></i><i class="ld__ng ld__ng--2"></i></div>
@@ -1248,7 +1265,8 @@
       <div class="ft__top">
         <div class="ft__head">
           <a class="ft__logo" href="#hero" aria-label="Zubalenok — The Bump Club">
-            <img src="images/ny/fqft/ft-logo.svg" width="253" height="79" alt="Zubalenok — The Bump Club">
+            <img class="nyd-only" src="images/ny/fqft/ft-logo.svg" width="253" height="79" alt="Zubalenok — The Bump Club">
+            <img class="nyl-only" src="images/nyl/end/ft-logo-l.svg" width="253" height="79" alt="Zubalenok — The Bump Club">
           </a>
           <ul class="ft__soc">
             <li><a class="ft__si ft__si--ig" href="https://www.instagram.com/zubalenok?igsh=MTAzcTJncmRxYjRlMA%3D%3D" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/footer/ft-ig-glyph.svg" width="29" height="29" alt=""></a></li>
@@ -1266,7 +1284,8 @@
         </nav>
       </div>
       <div class="ft__mid">
-        <img class="ft__pay" src="images/ny/fqft/ft-pay-d.webp" width="257" height="20" alt="Visa, Mastercard, Klarna, American Express, Amazon Pay, Apple Pay, Google Pay" loading="lazy">
+        <img class="ft__pay nyd-only" src="images/ny/fqft/ft-pay-d.webp" width="257" height="20" alt="Visa, Mastercard, Klarna, American Express, Amazon Pay, Apple Pay, Google Pay" loading="lazy">
+        <img class="ft__pay nyl-only" src="images/nyl/end/ft-pay-l.webp" width="257" height="20" alt="Visa, Mastercard, Klarna, American Express, Amazon Pay, Apple Pay, Google Pay" loading="lazy">
         <p class="ft__legal">© 2026 ZBL Company BV · BE1022336448<br>Delaerestraat 6a, Roeselare, Belgium<br>All prices include VAT where applicable</p>
       </div>
       <p class="ft__docs"><a href="/policy">Privacy Policy</a> · <a href="/policy">Terms of Service</a> · <a href="/policy">Refund Policy</a> · <a href="/policy">Cookie Policy</a></p>
@@ -1292,7 +1311,8 @@
         <a class="ft__pol" href="/policy">privacy Policy and user agreement</a>
         <p class="ft__copy">© 2026 ,&nbsp; ZBL COMPANY BV, Roeselare, BE 1022336448</p>
       </div>
-      <img class="ft__pay" src="images/ny/fqft/ft-pay-m.webp" width="257" height="20" alt="Visa, Mastercard, Klarna, American Express, Amazon Pay, Apple Pay, Google Pay" loading="lazy">
+      <img class="ft__pay nyd-only" src="images/ny/fqft/ft-pay-m.webp" width="257" height="20" alt="Visa, Mastercard, Klarna, American Express, Amazon Pay, Apple Pay, Google Pay" loading="lazy">
+      <img class="ft__pay nyl-only" src="images/nyl/end/ft-pay-l.webp" width="257" height="20" alt="Visa, Mastercard, Klarna, American Express, Amazon Pay, Apple Pay, Google Pay" loading="lazy">
     </div>
   </div>
 </footer>

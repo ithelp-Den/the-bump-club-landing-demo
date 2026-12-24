@@ -1,0 +1,25 @@
+/* Новорічний екран E, світла тема — див. css/nyl-base.css
+   Навігація, стрічка «Christmas offer», hero (Figma: десктоп 522:9483, мобайл 591:3892),
+   стрічки WEEK BY WEEK (десктоп 521:2763 / 541:6433, мобайл 521:4561 / 521:4857).
+   Темна тема не змінюється: усе лише під html[data-theme="light"]. */
+
+/* ---------- Фон: світла кімната зі сніжинками (522:9484 / маска 591:3896) ---------- */
+html.ny[data-theme="light"] .hnyl__room { left: 0; top: 0; max-width: none; pointer-events: none; }
+html.ny[data-theme="light"] .hnyl__room--m { width: calc(390 * var(--u)); height: calc(696.37 * var(--u)); }
+
+/* ---------- Тексти ---------- */
+html.ny[data-theme="light"] .ha__sub { color: #000; }
+
+@media (min-width: 700px) {
+  html.ny[data-theme="light"] .hnyl__room--d { width: calc(1440 * var(--u)); height: calc(788 * var(--u)); }
+  /* Figma 522:9533: Source Sans 3 Italic (regular), -1.5% */
+  html.ny[data-theme="light"] .ha__sub { font-weight: 400; letter-spacing: -.015em; }
+  /* Figma 522:9537: у світлому макеті перший пункт теж 16px */
+  html.ny[data-theme="light"] .ha__feat:first-child .ha__feat-t { font-size: max(var(--fmin), calc(16 * var(--u))); }
+}
+
+/* ---------- Стрічка WEEK BY WEEK під hero, мобайл: у світлому макеті 521:4561 — 390 × 37.14, гліфи з y 0
+   (друга стрічка 521:4857 — 59 / 11, як у темній, лишається) ---------- */
+@media (max-width: 699.98px) {
+  html.ny[data-theme="light"] .sp--ny1 { --sp-top: 0; height: calc(37.145 * var(--u)); }
+}

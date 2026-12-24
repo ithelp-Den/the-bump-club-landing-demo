@@ -1,0 +1,48 @@
+/* Новорічний екран E, світла тема — див. css/nyl-base.css */
+
+/* =====================================================================
+   .wo «Workouts for your week» + .ph4 і .cl «One club / Both plans» — СВІТЛА тема.
+   Figma: десктоп 521:3154 + 521:3282, 521:3408; мобайл 521:4915, 521:5171.
+   Фон білий, сніжинки — білі об'ємні (шар images/ny/ldwo/snow-a.webp = той самий шар, що у світлому макеті,
+   повна непрозорість). Картки, підписи телефонів і кулі — як у темній.
+   ===================================================================== */
+html.ny[data-theme="light"] .wo {
+  --bg: #fff; --ink: #000; --inv: #fff;
+  --wo-tab: #f7f7f7;
+  --wo-img-border: #fff;
+  --wo-track: rgba(0, 0, 0, .2);
+  --wo-thumb: #000;
+  --wo-dot: #000;
+  background: #fff; color: #000;
+}
+html.ny[data-theme="light"] .wo .wo__bg1 { background: #fff; overflow: hidden; }
+/* мобайл 521:4915 (390×1704.7): дві копії шару сніжинок */
+html.ny[data-theme="light"] .wo .wo__bg1::before,
+html.ny[data-theme="light"] .wo .wo__bg1::after {
+  content: ""; position: absolute; opacity: 1;
+  width: calc(386.06 * var(--u)); height: calc(217.35 * var(--u));
+  background: url(../images/ny/ldwo/snow-a.webp) 0 0 / 100% 100% no-repeat;
+}
+html.ny[data-theme="light"] .wo .wo__bg1::before { left: calc(-0.39 * var(--u)); top: calc(-11.93 * var(--u)); }
+html.ny[data-theme="light"] .wo .wo__bg1::after  { left: calc(-25.35 * var(--u)); top: calc(635.17 * var(--u)); }
+
+@media (min-width: 700px) {
+  html.ny[data-theme="light"] .wo { --wo-tab: #fff; --wo-img-border: #fff; }
+  html.ny[data-theme="light"] .wo .wo__bg1,
+  html.ny[data-theme="light"] .wo .wo__bg2 { background: #fff; }
+  /* верх 521:3154: ті самі дві копії шару, що й у темній, але без 20% прозорості */
+  html.ny[data-theme="light"] .wo .wo__bg1::before { left: calc(50% - 720 * var(--u) - 827.86 * var(--u)); top: calc(-60.43 * var(--u)); width: calc(1138.61 * var(--u)); height: calc(640.80 * var(--u)); }
+  html.ny[data-theme="light"] .wo .wo__bg1::after  { left: calc(50% + 0.29 * var(--u)); top: calc(21.54 * var(--u)); width: calc(795.6 * var(--u)); height: calc(447.79 * var(--u)); }
+  /* низ 521:3282 (1440×645.9): одна копія шару */
+  html.ny[data-theme="light"] .wo .wo__bg2::before {
+    left: calc(50% - 720 * var(--u) - 83.09 * var(--u)); top: calc(-68.40 * var(--u));
+    width: calc(1515.6 * var(--u)); height: calc(852.95 * var(--u));
+    background: url(../images/ny/ldwo/snow-a.webp) 0 0 / 100% 100% no-repeat;
+  }
+  /* топіки — білі з чорним текстом */
+  html.ny[data-theme="light"] .wo .wo__pill { background: #fff; color: #000; }
+}
+
+/* ---------- .cl ---------- */
+html.ny[data-theme="light"] .cl { background: #fff; color: #000; }
+html.ny[data-theme="light"] .cl .ny-fl { opacity: 1; }

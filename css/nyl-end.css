@@ -1,0 +1,49 @@
+/* Новорічний екран E, світла тема — див. css/nyl-base.css
+   Секції: GUARANTEE (.gu), MEET YOUR COACH (.co), фінальний CTA (.fc), FAQ (.fq), футер (.ft), бар (.fb).
+   Figma світла: .co 521:4099 / 521:5687, .fq 521:4198 / 521:5793, .ft 521:4326 / 521:5921, .fb 521:5956.
+   .gu і .fc у світлій такі самі, як у темній (малинова смуга й темна картка) — правок не потребують.
+   Сніжинки світлої теми (images/nyl/end/*) вирізані з експорту світлого макета по силуетах темних. */
+
+/* ---------- MEET YOUR COACH ------------------------------------------ */
+/* сніжинки: білі силуети візерунка на білому фоні не видно → сірі, як у макеті */
+html.ny[data-theme="light"] .co .co__snow-img { opacity: 1; filter: brightness(.88); }
+html.ny[data-theme="light"] .co .co__flake { opacity: .4; }
+
+@media (min-width: 700px) {
+  /* плашка «Hi, I am Karyna!» — біла з темним текстом (у темній — напівпрозора темна) */
+  html.ny[data-theme="light"] .co .co__letter {
+    background: #fff;
+    border: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 calc(4 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, .2));
+    color: #000;
+  }
+  html.ny[data-theme="light"] .co .co__p { color: #000; }
+}
+
+/* ---------- FAQ «Good to know» --------------------------------------- */
+html.ny[data-theme="light"] .fq {
+  --fq-bub: #f3f3f3;
+  --fq-ava: #f3f3f3;
+  background: #fff url("../images/nyl/end/fq-flakes-m.webp") center top / calc(390 * var(--u)) auto no-repeat;
+  color: var(--ink);
+}
+@media (min-width: 700px) {
+  html.ny[data-theme="light"] .fq {
+    background: #fff url("../images/nyl/end/fq-flakes-d.webp") center top / calc(1440 * var(--u)) auto no-repeat;
+  }
+}
+
+/* ---------- Футер ------------------------------------------------------ */
+html.ny[data-theme="light"] .ft { background: #fff; }
+html.ny[data-theme="light"] .ft__mob {
+  background:
+    url("../images/nyl/end/ft-flakes-m.webp") center top / calc(390 * var(--u)) calc(355 * var(--u)) no-repeat,
+    url("../images/footer/ft-contacts-bg.webp") center top / 100% calc(355 * var(--u)) no-repeat;
+}
+@media (min-width: 700px) {
+  /* білий фон + рожева «Z» (5%) + сніжинки — одна картинка */
+  html.ny[data-theme="light"] .ft {
+    background: #fff url("../images/nyl/end/ft-bg-d.webp") center top / calc(1440 * var(--u)) calc(371 * var(--u)) no-repeat;
+  }
+}

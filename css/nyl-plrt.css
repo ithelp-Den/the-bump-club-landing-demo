@@ -1,0 +1,20 @@
+/* Новорічний екран E, світла тема — див. css/nyl-base.css */
+/* Figma світла: .pl десктоп 521:3467 / мобайл 53:5646; .stp 521:3644 / 521:5406; .rt 521:4031 / 521:5630 */
+
+/* ---------- .pl — TWO WAYS to join ---------- */
+html.ny[data-theme="light"] .pl { background: #fff; color: #000; }
+html.ny[data-theme="light"] .pl .pl__ny .ny-fl { opacity: 1; }
+html.ny[data-theme="light"] .pl .pl__card--ess { border: 1px solid #000; border-radius: calc(24 * var(--u)); }
+html.ny[data-theme="light"] .pl .pl__note { display: none; }
+
+/* ---------- .stp — кроки 01–04 ---------- */
+html.ny[data-theme="light"] .stp { background: #fff; color: #000; }
+html.ny[data-theme="light"] .stp::before { opacity: 1; }
+html.ny[data-theme="light"] .stp .stp__text { color: #000; }
+
+/* ---------- .rt — Real talk ---------- */
+html.ny[data-theme="light"] .rt { background: #fff; color: #000; }
+html.ny[data-theme="light"] .rt::before { opacity: 1; }
+html.ny[data-theme="light"] .rt .rt__chip { background: #fff; }
+html.ny[data-theme="light"] .rt .rt__share::before { background: linear-gradient(180deg, rgba(255, 183, 172, .5) 0%, #fffafc 100%); }
+html.ny[data-theme="light"] .rt .rt__share-text { color: #000; }
