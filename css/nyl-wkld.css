@@ -29,19 +29,19 @@ html.ny[data-theme="light"] .ld .ld__snow,
 html.ny[data-theme="light"] .ld .ld__snowd { display: none; }
 html.ny[data-theme="light"] .ld .ld__nybg::after { content: none; }
 
-/* світіння за фото: персикове (як Ellipse світлого макета) замість бордово-рожевого */
+/* світіння за фото: рожеве #ff609d (новий макет 526:11002, 24.12) */
 html.ny[data-theme="light"] .ld .ld__glow { opacity: 1; }
 html.ny[data-theme="light"] .ld .ld__ng--2 { display: none; }
 html.ny[data-theme="light"] .ld .ld__ng--1 {
   left: calc(200 * var(--u)); top: calc(470 * var(--u));
   width: calc(290 * var(--u)); height: calc(330 * var(--u));
-  background: rgba(255, 122, 76, .71); filter: blur(calc(50 * var(--u)));
+  background: rgba(255, 96, 157, .6); filter: blur(calc(50 * var(--u)));
 }
 @media (min-width: 700px) {
   html.ny[data-theme="light"] .ld .ld__ng--1 {
     left: calc(927 * var(--u)); top: calc(372 * var(--u));
     width: calc(522 * var(--u)); height: calc(287 * var(--u));
-    background: #ff966c; filter: blur(calc(80 * var(--u)));
+    background: #ff609d; filter: blur(calc(80 * var(--u)));
   }
   html.ny[data-theme="light"] .ld .ld__glow { opacity: .6; }
 }

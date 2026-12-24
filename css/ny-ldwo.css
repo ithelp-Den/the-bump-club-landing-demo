@@ -90,8 +90,9 @@
   /* фото над карткою-цитатою, під плашками still / eat */
   .ny .ld .ld__photo {
     z-index: 3;
-    left: calc(626 * var(--u)); top: calc(-110 * var(--u));
-    width: calc(528.305 * var(--u)); height: calc(792.457 * var(--u));
+    /* нове фото (Figma 526:11002, 24.12): 514×771 у точці 648 / -54 */
+    left: calc(648 * var(--u)); top: calc(-54 * var(--u));
+    width: calc(514 * var(--u)); height: calc(771 * var(--u));
   }
 
   .ny .ld .ld__q--hungry { left: calc(30 * var(--u));   top: calc(379.15 * var(--u)); z-index: 2; }
