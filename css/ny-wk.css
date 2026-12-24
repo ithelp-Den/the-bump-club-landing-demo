@@ -1,0 +1,130 @@
+/* =====================================================================
+   Новорічний екран (index-e.html, <html class="ny">):
+   стрічки WEEK BY WEEK / WITH KARYNA (.sp--ny1 / .sp--ny2) і секція .wk
+   Figma: desktop 541:4884 · 541:4893 · 541:6424; mobile 544:6543 · 544:6601 · 544:7905.
+   Підключається після css/strip.css і css/week.css і лише перевизначає їх.
+   ===================================================================== */
+
+/* ---------- Стрічки ---------------------------------------------------- */
+/* Сніжинки — фон стрічки (лише десктоп), не рухаються разом із текстом. */
+.ny .sp--ny1 .sp__track,
+.ny .sp--ny2 .sp__track { position: relative; }      /* текст над сніжинками */
+.ny .sp__sn {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: calc(1440 * var(--u));
+  margin-left: calc(-720 * var(--u));
+}
+.ny .sp__sf { position: absolute; display: block; max-width: none; }
+.ny .sp--ny1 .sp__sf { opacity: .5; }
+.ny .sp--ny2 .sp__sf { opacity: .7; }
+.ny .sp__sf--1 { left: calc(13 * var(--u));   top: calc(-6 * var(--u));  width: calc(66 * var(--u)); height: calc(66 * var(--u)); transform: rotate(51deg); }
+.ny .sp__sf--2 { left: calc(916 * var(--u));  top: calc(4 * var(--u));   width: calc(68 * var(--u)); height: calc(68 * var(--u)); transform: rotate(8deg) scaleX(-1); }
+.ny .sp__sf--3 { left: calc(1324 * var(--u)); top: calc(160 * var(--u)); width: calc(37 * var(--u)); height: calc(37 * var(--u)); transform: rotate(13deg); }
+
+/* мобайл: стрічка 390 × 58, верх гліфів y = 11.09 (було 37.145 / 0) */
+@media (max-width: 699.98px) {
+  .ny .sp--ny1,
+  .ny .sp--ny2 { --sp-top: 11.092; height: calc(58 * var(--u)); }
+}
+
+/* ---------- Секція .wk: фон і сніжинки ---------------------------------- */
+.ny[data-theme="dark"] .wk {
+  --wk-chip: rgba(255, 0, 98, .15);
+  --wk-ring-track: rgba(255, 255, 255, .18);
+  --wk-ring-end: #d0cfcf;
+  --wk-rest: rgba(0, 0, 0, .42);                      /* правий бік повзунка (Figma: rgba(0,0,0,.42)) */
+  --p: calc(var(--u) * .44262);                       /* телефон 155 / 350.19 */
+  background: radial-gradient(calc(241.09 * var(--u)) calc(488.16 * var(--u)) at 50% 50%,
+    #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%);
+}
+.ny .wk__ring-end { stop-opacity: 0; }
+
+.ny .wk__sn { position: absolute; inset: 0; pointer-events: none; }
+.ny .wk__sf { position: absolute; display: block; max-width: none; opacity: .2; }
+/* мобайл 390 (координати від верху секції) */
+.ny .wk__sf--m1 { left: calc(169 * var(--u)); top: calc(470 * var(--u)); width: calc(70 * var(--u)); height: calc(70 * var(--u)); transform: rotate(6deg); }
+.ny .wk__sf--m2 { left: calc(328 * var(--u)); top: calc(508 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); transform: rotate(5.5deg) scaleX(-1); }
+.ny .wk__sf--m3 { left: calc(212 * var(--u)); top: calc(765 * var(--u)); width: calc(33 * var(--u)); height: calc(33 * var(--u)); }
+.ny .wk__sf--m4 { left: calc(304 * var(--u)); top: calc(763 * var(--u)); width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
+
+/* ---------- Плашка квізу: сніжинки на градієнті + фото дівчини в навушниках ---------- */
+.ny .wk__quiz-box {
+  background: url("../images/ny/wk/card-snow-m.webp") 0 0 / 100% 100% no-repeat, var(--wk-grad-card);
+}
+.ny .wk__quiz-ph { display: block; }
+.ny .wk__quiz-ph img { display: block; width: 100%; height: 100%; }
+
+/* ---------- Телефон: засніжена рамка + екран ---------------------------- */
+/* Одиниця --p = 1 px десктопного телефона (350.19 × 721); геометрія з 541:5005. */
+.ny .wk__phone { width: calc(350.192 * var(--p)); }
+.ny .wk__ph-frame {
+  left: calc(-3.018 * var(--p)); top: calc(-16.85 * var(--p));
+  width: calc(371.607 * var(--p)); height: calc(773 * var(--p));
+  max-width: none;
+}
+/* Екран лежить над рамкою. Верх (статус-бар, шапка зі снігом) — з картинки рамки,
+   тому екран прозорий до низу шапки (y 109.2 від верху екрана), далі — екран застосунку. */
+.ny .wk__ph-screen {
+  left: calc(11.949 * var(--p)); top: calc(-1.5636 * var(--p));
+  width: calc(337.35 * var(--p)); height: calc(720.4985 * var(--p));
+  border-radius: calc(59.204 * var(--p));
+  background: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(106.4 * var(--p)), #000 calc(112 * var(--p)));
+          mask-image: linear-gradient(to bottom, transparent calc(106.4 * var(--p)), #000 calc(112 * var(--p)));
+}
+/* картинки екранів: на всю ширину екрана (337.35), низ шапки кожної — на y 109.2 */
+.ny .wk__ph-img {
+  left: 0;
+  width: calc(337.35 * var(--p)); height: calc(737.6 * var(--p));
+}
+.ny .wk__ph-img[data-wk-screen="preg"] { top: calc(-6.66 * var(--p)); height: calc(736.6 * var(--p)); }  /* 594×1297, шапка до 204 */
+.ny .wk__ph-img[data-wk-screen="plan"] { top: calc(6.9 * var(--p)); }                                  /* 633×1384, шапка до 192 */
+.ny .wk__ph-img[data-wk-screen="post"] { top: calc(-.05 * var(--p)); }                                 /* 633×1384, шапка до 205 */
+
+/* ---------- Мобайл: колонка телефона 155 (було 164) -------------------- */
+@media (max-width: 699.98px) {
+  /* мобайл-макет: текст секції #f7eee6 (вкладки — білі) */
+  .ny[data-theme="dark"] .wk { --ink: #f7eee6; }
+  .ny .wk__tab { color: #fff; }
+  .ny .wk__main {
+    grid-template-columns: calc(14 * var(--u)) calc(155 * var(--u)) calc(14 * var(--u)) minmax(0, 1fr) calc(24 * var(--u));
+  }
+}
+
+/* =====================================================================
+   Десктоп 1440
+   ===================================================================== */
+@media (min-width: 700px) {
+  .ny[data-theme="dark"] .wk {
+    --wk-chip: rgba(255, 0, 98, .15);
+    --wk-ring-track: rgba(207, 200, 203, .32);
+    --wk-ring-end: #d0cfcf;
+    --p: var(--u);
+    background: radial-gradient(calc(890.16 * var(--u)) calc(501.08 * var(--u)) at 50% 50%,
+      #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%);
+  }
+
+  /* сніжинки — у межах центральних 1440 */
+  .ny .wk__sn { left: 50%; right: auto; width: calc(1440 * var(--u)); margin-left: calc(-720 * var(--u)); }
+  .ny .wk__sf--d1 { left: calc(-9 * var(--u));   top: calc(81 * var(--u));  width: calc(101 * var(--u)); height: calc(101 * var(--u)); transform: rotate(32.5deg); }
+  .ny .wk__sf--d2 { left: calc(16 * var(--u));   top: calc(274 * var(--u)); width: calc(184 * var(--u)); height: calc(184 * var(--u)); }
+  .ny .wk__sf--d3 { left: calc(1298 * var(--u)); top: calc(195 * var(--u)); width: calc(91 * var(--u));  height: calc(91 * var(--u));  transform: rotate(14deg) scaleX(-1); }
+  .ny .wk__sf--d4 { left: calc(1048 * var(--u)); top: calc(170 * var(--u)); width: calc(100 * var(--u)); height: calc(100 * var(--u)); transform: rotate(44deg); }
+  .ny .wk__sf--d5 { left: calc(15 * var(--u));   top: calc(689 * var(--u)); width: calc(99 * var(--u));  height: calc(99 * var(--u));  transform: rotate(.5deg); }
+  .ny .wk__sf--d6 { left: calc(743 * var(--u));  top: calc(706 * var(--u)); width: calc(90 * var(--u));  height: calc(90 * var(--u));  transform: rotate(13deg); }
+  .ny .wk__sf--d7 { left: calc(1248 * var(--u)); top: calc(679 * var(--u)); width: calc(167 * var(--u)); height: calc(167 * var(--u)); transform: rotate(13deg) scaleX(-1); }
+
+  /* кільце / повзунок / пункти — розміри з 541:4893 */
+  .ny .wk__tri { font-size: max(var(--fmin), calc(16 * var(--u))); }
+  .ny .wk__of { font-size: max(var(--fmin), calc(24 * var(--u))); }
+  .ny .wk__chip { font-size: max(var(--fmin), calc(16 * var(--u))); }
+  .ny .wk__tris { font-size: max(var(--fmin), calc(16 * var(--u))); }
+  .ny .wk__side:not(.wk__side--wide) .wk__row { font-size: max(var(--fmin), calc(24 * var(--u))); }
+  .ny .wk__side:not(.wk__side--wide) .wk__ico { width: calc(32.05 * var(--u)); height: calc(32.05 * var(--u)); }
+
+  .ny .wk__quiz-box {
+    background: url("../images/ny/wk/card-snow-d.webp") 0 0 / 100% 100% no-repeat, var(--wk-grad-card);
+  }
+}

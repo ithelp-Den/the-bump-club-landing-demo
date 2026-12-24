@@ -1,0 +1,224 @@
+/* =====================================================================
+   Новорічний екран (index-e.html): «Guarantee» (.gu), «Meet your coach» (.co),
+   фінальний CTA «Your pregnancy. Your week. Your plan» (.fc).
+   Figma: десктоп 541:6039 / 541:6055 / 541:6103, мобайл 544:7589 / 544:7533 / 544:7607.
+   Підключається після guarantee.css, coach.css, cta.css і лише перевизначає їх.
+   ===================================================================== */
+
+/* ---------- GUARANTEE ------------------------------------------------- */
+/* Нова печатка 14 days: квадратна картинка розтягнута на бокс 85.08×106.35 (як у Figma) */
+.ny .gu .gu__seal-box picture { display: contents; }
+.ny .gu .gu__seal {
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+/* Сніжинки: дві копії одного візерунка, opacity .29 (лише десктоп) */
+.ny .gu .gu__snow {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  z-index: 0;
+  width: calc(1076.98 * var(--u));
+  height: calc(1346.26 * var(--u));
+  opacity: .29;
+}
+.ny .gu .gu__snow--a { left: calc(50% - 1189.15 * var(--u)); top: calc(-618.77 * var(--u)); }
+.ny .gu .gu__snow--b { left: calc(50% - 224.21 * var(--u)); top: calc(-635.28 * var(--u)); }
+
+/* ---------- MEET YOUR COACH ------------------------------------------ */
+.ny .co .co__wrap { isolation: isolate; }
+.ny .co .co__head,
+.ny .co .co__body { position: relative; z-index: 1; }
+
+/* Сніжинки на фоні */
+.ny .co .co__snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ny .co .co__snow-img,
+.ny .co .co__flake { position: absolute; max-width: none; }
+.ny .co .co__snow-img { opacity: .3; }
+/* мобайл (544:7533): дві копії візерунка, розтягнуті як у Figma */
+.ny .co .co__snow-img--m1 {
+  left: calc(-0.35 * var(--u)); top: calc(982.2 * var(--u));
+  width: calc(389.9 * var(--u)); height: calc(198.4 * var(--u));
+}
+.ny .co .co__snow-img--m2 {
+  left: calc(-486.76 * var(--u)); top: calc(405.95 * var(--u));
+  width: calc(682.15 * var(--u)); height: calc(347.25 * var(--u));
+}
+
+/* Фото на картці профілю (нове) */
+.ny .co .co__mat {
+  left: calc(-174.63 * var(--u));
+  top: calc(-90.76 * var(--u));
+  width: calc(606 * var(--u));
+  height: calc(404 * var(--u));
+  transform: rotate(2.09deg);
+  -webkit-mask: none;
+          mask: none;
+}
+
+/* Нове фото праворуч від заголовка (мобайл): маска-згасання запечена у webp */
+.ny .co .co__photo {
+  left: calc(176 * var(--u));
+  top: calc(-81.74 * var(--u));
+  width: calc(194.78 * var(--u));
+  height: calc(292.17 * var(--u));
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+
+.ny .co .co__p--3 { font-weight: 600; }
+
+@media (max-width: 699.98px) {
+  .ny[data-theme="dark"] .co {
+    background:
+      radial-gradient(ellipse calc(282.6 * var(--u)) calc(303 * var(--u)) at calc(243.5 * var(--u)) calc(588.92 * var(--u)),
+        #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+      #000;
+  }
+  .ny[data-theme="dark"] .co .co__letter {
+    background: rgba(153, 153, 153, .11);
+  }
+}
+
+/* ---------- Десктоп 1440 --------------------------------------------- */
+@media (min-width: 700px) {
+  .ny[data-theme="dark"] .co {
+    background:
+      radial-gradient(ellipse calc(890.16 * var(--u)) calc(355.7 * var(--u)) at 50% calc(354.87 * var(--u)),
+        #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+      #000;
+  }
+  .ny .co .co__snow-img { opacity: .2; }
+  .ny .co .co__snow-img--d1 {
+    left: calc(9.65 * var(--u)); top: calc(-60.61 * var(--u));
+    width: calc(1262.6 * var(--u)); height: calc(710.57 * var(--u));
+  }
+  /* окремі повернуті сніжинки (у Figma — повернуті копії того ж візерунка) */
+  .ny .co .co__flake { opacity: .2; transform: translate(-50%, -50%) rotate(-18deg); }
+  .ny .co .co__flake--1 { left: calc(1314 * var(--u)); top: calc(155 * var(--u)); width: calc(66 * var(--u)); }
+  .ny .co .co__flake--2 { left: calc(518 * var(--u)); top: calc(610 * var(--u)); width: calc(90 * var(--u)); }
+  .ny .co .co__flake--3 { left: calc(246 * var(--u)); top: calc(681 * var(--u)); width: calc(55 * var(--u)); }
+
+  .ny .co .co__mat {
+    left: calc(-186.72 * var(--u));
+    top: calc(-98.27 * var(--u));
+    width: calc(664 * var(--u));
+    height: calc(443 * var(--u));
+    transform: none;
+  }
+
+  .ny .co .co__body { height: calc(493 * var(--u)); }
+  .ny .co .co__story { height: calc(373 * var(--u)); min-height: 0; }
+  .ny .co .co__story > * { flex-shrink: 0; }
+  .ny .co .co__sub { margin-top: calc(.34 * var(--u)); }
+  .ny .co .co__photo {
+    left: calc(425 * var(--u));
+    top: calc(-43.34 * var(--u));
+    width: calc(388.766 * var(--u));
+    height: calc(583.151 * var(--u));
+  }
+  .ny .co .co__letter {
+    margin-top: calc(23.66 * var(--u));
+    min-height: 0;
+    height: calc(372 * var(--u));
+  }
+  /* старе накладання фото на плашку (03.12) більше не потрібне */
+  .ny .co .co__letter::after { content: none; }
+  .ny .co .co__p--1 { max-width: calc(505 * var(--u)); }
+  .ny .co .co__p--2,
+  .ny .co .co__p--3 { max-width: calc(477 * var(--u)); opacity: .8; line-height: calc(23 * var(--u)); }
+  .ny .co .co__p--3 { font-weight: 700; margin-top: calc(-8 * var(--u)); }
+  .ny .co .co__p--2 b { font-weight: 700; }
+}
+
+/* ---------- ФІНАЛЬНИЙ CTA -------------------------------------------- */
+.ny .fc .fc__card {
+  overflow: visible;
+  isolation: isolate;
+  background: #1f010c;
+}
+.ny .fc .fc__bgbox {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* мобайл: фото кімнати + сніжинки, експорт фрейма Figma 544:7611 (уже з opacity .55 на #1f010c),
+   від y=25.15 до низу картки */
+.ny .fc .fc__bg {
+  position: absolute;
+  left: 0;
+  top: calc(25.15 * var(--u));
+  width: 100%;
+  height: calc(488.85 * var(--u));
+  max-width: none;
+}
+.ny .fc .fc__bg img { display: block; width: 100%; height: 100%; max-width: none; }
+.ny .fc .fc__tint { display: none; }
+.ny .fc .fc__bgbox .fc__fade { z-index: 0; }
+
+/* фото: мобайл — над плашкою з текстом, під кнопкою; обрізане по картці */
+.ny .fc .fc__pclip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ny .fc .fc__person {
+  left: calc(8.13 * var(--u));
+  top: calc(98.63 * var(--u));
+  width: calc(301.33 * var(--u));
+  height: calc(452 * var(--u));
+}
+.ny .fc .fc__btn { z-index: 2; }
+
+/* мобайл: плашка — рядок «іконка + текст» шириною 314 */
+.ny .fc .fc__note {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  width: calc(314 * var(--u));
+  margin-top: calc(16.23 * var(--u));
+}
+.ny .fc .fc__text { width: auto; flex: 1 1 0; min-width: 0; }
+
+@media (min-width: 700px) {
+  .ny .fc .wrap { padding-top: calc(67.34 * var(--u)); padding-bottom: calc(44.66 * var(--u)); }
+  .ny .fc .fc__card { background: #1f010c; }
+  .ny .fc .fc__bg {
+    left: 0;
+    top: calc(-218.3 * var(--u));
+    width: 100%;
+    height: calc(776.67 * var(--u));
+  }
+  .ny .fc .fc__tint {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(97.53deg, rgba(42, 2, 17, .45) 21.734%, rgba(133, 4, 54, 0) 87.847%);
+  }
+  /* голова й м'яч виходять над карткою до верху секції; знизу обрізано по картці */
+  .ny .fc .fc__pclip {
+    inset: calc(-67.34 * var(--u)) 0 0 0;
+    border-radius: 0 0 calc(32 * var(--u)) calc(32 * var(--u));
+  }
+  .ny .fc .fc__person {
+    left: calc(718.38 * var(--u));
+    top: calc((67.34 - 211.35) * var(--u));
+    width: calc(501.66 * var(--u));
+    height: calc(752.49 * var(--u));
+  }
+  .ny .fc .fc__note { width: auto; gap: calc(14 * var(--u)); margin-top: 0; }
+  .ny .fc .fc__text { flex: none; width: calc(385 * var(--u)); }
+}

@@ -1,0 +1,90 @@
+/* =====================================================================
+   Новорічний екран (index-e.html, html.ny): FAQ «Good to know» (.fq), футер (.ft), мобільний бар (.fb)
+   Figma: FAQ 541:6143 (десктоп) / 544:7645 (мобайл)
+          футер 541:6271 (десктоп) / Contacts 544:7773 (мобайл), бар 544:7808
+   Підключається лише на новорічному екрані, поверх css/faq.css, css/footer.css, css/bar.css.
+   ===================================================================== */
+
+/* ---------- FAQ ------------------------------------------------------ */
+.ny .fq {
+  --fq-bub: #232323;
+  --fq-ava: #232323;
+  background:
+    url("../images/ny/fqft/fq-flakes-m.webp") center top / calc(390 * var(--u)) auto no-repeat,
+    radial-gradient(calc(416 * var(--u)) calc(743 * var(--u)) at 50% calc(762 * var(--u)),
+      #47021d 0%, #24010e 50%, #120107 75%, #000 100%) center top / 100% calc(1890 * var(--u)) no-repeat,
+    #000;
+  color: #fff;
+}
+
+/* Відкритий стан як у макеті: пункт фіксованої висоти 153, вміст по центру (замість margin-хаку faq.css) */
+.ny .fq__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  transition: min-height .45s var(--ease);
+}
+.ny .fq__item.is-open {
+  margin-block: 0;
+  min-height: calc(var(--fq-mh, 0) * var(--u));
+}
+.ny .fq__qt { line-height: 1; }
+
+@media (min-width: 700px) {
+  .ny .fq {
+    --fq-ava: #f3f3f3;
+    background: #000 url("../images/ny/fqft/fq-flakes-d.webp") center top / calc(1440 * var(--u)) auto no-repeat;
+  }
+  .ny .fq__item.is-open {
+    margin-block: 0;
+    min-height: calc(var(--fq-dh, 0) * var(--u));
+  }
+  .ny .fq__qt { line-height: .8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny .fq__item { transition: none; }
+}
+
+/* ---------- Футер: мобайл (Contacts) --------------------------------- */
+.ny .ft { background: #000; }
+.ny .ft::after { content: none; }
+
+.ny .ft__mob {
+  /* знизу запас під закріплений бар: 24 + 57 + 40 = 121 */
+  padding-bottom: calc((40 + 121) * var(--u));
+  background: url("../images/ny/fqft/ft-flakes-m.webp") center top / calc(390 * var(--u)) calc(355 * var(--u)) no-repeat;
+}
+.ny .ft__tile,
+.ny[data-theme] .ft__tile {
+  box-shadow:
+    inset 0 calc(-2 * var(--u)) calc(4 * var(--u)) rgba(255, 255, 255, .25),
+    inset 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .1);
+}
+
+/* ---------- Футер: десктоп ------------------------------------------- */
+@media (min-width: 700px) {
+  .ny .ft,
+  .ny[data-theme] .ft {
+    background: #000 url("../images/ny/fqft/ft-bg-d.webp") center top / calc(1440 * var(--u)) calc(371 * var(--u)) no-repeat;
+  }
+  .ny .ft__desk {
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: calc(24 * var(--u));
+    min-height: calc(371 * var(--u));
+    padding: calc(60 * var(--u)) calc(32 * var(--u));
+  }
+  .ny .ft__logo img { height: calc(78.739 * var(--u)); }
+  .ny .ft__nav { align-self: flex-start; }
+  .ny .ft__pay { width: calc(256.5 * var(--u)); height: calc(20 * var(--u)); }
+}
+
+/* ---------- Мобільний бар: у макеті лише кнопка ---------------------- */
+.ny .fb { gap: 0; }
+
+/* «Inside» у макеті має фіксовану ширину 43 — від неї залежать відступи пунктів меню */
+@media (min-width: 700px) {
+  .ny .ft__nav a:nth-child(2) { width: calc(43 * var(--u)); }
+}

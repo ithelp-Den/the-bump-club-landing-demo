@@ -1,0 +1,113 @@
+/* =====================================================================
+   Новорічний екран (index-e) — hero A у новорічному вигляді
+   Figma The Bump Club: десктоп 522:10096 (1440×788), мобайл 522:10254 (390×755)
+   Лише перевизначення поверх css/hero-a.css; підключається тільки на index-e.html.
+   ===================================================================== */
+
+/* ---------- Стрічка «CHRISTMAS OFFER ❄» (верх hero) -------------------- */
+.ny .hny__mq {
+  z-index: 20; left: 50%; top: 0;
+  transform: translateX(calc(-50% + .5 * var(--u)));
+  display: flex; justify-content: center;
+  width: calc(463 * var(--u));
+  padding: calc(4 * var(--u)) calc(12 * var(--u));
+  border: max(1px, calc(1 * var(--u))) solid #ff517c;
+  border-radius: calc(100 * var(--u));
+  background: linear-gradient(176.54deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .15));
+  overflow: hidden;
+  pointer-events: none;
+}
+.ny .hny__mq-in { display: flex; align-items: center; gap: calc(8 * var(--u)); white-space: nowrap; }
+.ny .hny__t { font-weight: 800; font-size: calc(14 * var(--u)); line-height: 1.257; color: #fff; text-transform: uppercase; }
+.ny .hny__fl { flex: none; width: calc(17.715 * var(--u)); height: calc(20 * var(--u)); max-width: none; }
+
+/* ---------- Сніжинки фону ---------------------------------------------- */
+.ny .hny__snow { z-index: 0; left: 0; top: 0; max-width: none; pointer-events: none; }
+.ny .hny__snow--m { top: calc(-200 * var(--u)); width: calc(390 * var(--u)); height: calc(755 * var(--u)); }
+
+/* ---------- Куля «Get full plan with 40% off» (замість «From 29€») ------
+   Figma 522:10102 / 522:10268: група 486.04 (мобайл ×0.6495). --b = 1px десктопної групи. */
+.ny .hny__ball { --b: calc(.6495 * var(--u)); z-index: 1; display: block; left: calc(-76 * var(--u)); top: calc(116 * var(--u)); width: calc(486.04 * var(--b)); height: calc(486.04 * var(--b)); }
+.ny .hny__ball > * { position: absolute; }
+.ny .hny__ball-img { left: calc(94.29 * var(--b)); top: calc(94.29 * var(--b)); width: calc(297.455 * var(--b)); height: calc(297.455 * var(--b)); max-width: none; transform: rotate(-13.13deg); }
+.ny .hny__ball-txt { left: calc(133.49 * var(--b)); top: calc(150.72 * var(--b)); width: calc(219.99 * var(--b)); height: calc(219.99 * var(--b)); transform: rotate(-15.88deg); color: #fff; text-transform: uppercase; text-align: center; font-weight: 700; }
+.ny .hny__ball-txt > * { position: absolute; transform: rotate(.17deg); white-space: nowrap; }
+.ny .hny__ball-num { left: calc(22.65 * var(--b)); top: calc(38.1 * var(--b)); width: calc(174.44 * var(--b)); padding-top: calc(38 * var(--b)); font-size: calc(70.78 * var(--b)); line-height: calc(58 * var(--b)); }
+.ny .hny__ball-num > span { display: block; }
+.ny .hny__ball-off { font-size: calc(59.03 * var(--b)); line-height: calc(52.54 * var(--b)); }
+.ny .hny__ball-get { left: calc(23.01 * var(--b)); top: calc(53.92 * var(--b)); width: calc(178.05 * var(--b)); font-weight: 600; font-size: calc(19.593 * var(--b)); line-height: .89; }
+
+/* ---------- Мобайл: позиції за 522:10254 ------------------------------- */
+.ny .ha__wrap { height: calc(755 * var(--u)); }
+.ny .ha__glow--m { left: calc(-181.5 * var(--u)); top: calc(-66.5 * var(--u)); width: calc(813.2 * var(--u)); height: calc(792 * var(--u)); }
+.ny .ha__head { top: calc(48.75 * var(--u)); width: calc(342 * var(--u)); }
+.ny .ha__title { font-size: calc(77.95 * var(--u)); line-height: calc(93.54 * var(--u)); letter-spacing: calc(.78 * var(--u)); }
+.ny .ha__sub { width: calc(266.14 * var(--u)); margin-top: calc(9 * var(--u)); font-size: max(var(--fmin), calc(14 * var(--u))); line-height: 1.257; transform: none; color: #fff; }
+.ny .ha__photo { left: calc(60.44 * var(--u)); top: calc(-13 * var(--u)); width: calc(370 * var(--u)); height: calc(555 * var(--u)); }
+.ny .ha__blob--ml, .ny .ha__blob--md { top: calc(390 * var(--u)); }
+.ny .ha__glass { left: calc(-181.82 * var(--u)); top: calc(423.8 * var(--u)); }
+.ny .ha__brush--m { left: calc(97.84 * var(--u)); top: calc(496.53 * var(--u)); }
+.ny .ha__script-t { left: calc(48 * var(--u)); top: calc(441.99 * var(--u)); width: calc(233.74 * var(--u)); font-size: calc(33.006 * var(--u)); letter-spacing: calc(-.495 * var(--u)); }
+.ny .ha__ctas { top: calc(550 * var(--u)); }
+.ny .ha__feats { top: calc(621 * var(--u)); }
+.ny .ha__feat { background: rgba(255, 0, 98, .15); }
+
+/* іскри на кнопці (Figma: текстура 53%) */
+.ny .ha__btn { position: relative; overflow: hidden; }
+.ny .hny__spark { position: absolute; inset: 0; border-radius: inherit; background: url(../images/ny/hero/spark.webp) center / 100% 100% no-repeat; opacity: .53; pointer-events: none; }
+.ny .ha__btn > span, .ny .ha__btn > svg { position: relative; }
+
+/* =====================================================================
+   Десктоп 1440
+   ===================================================================== */
+@media (min-width: 700px) {
+  .ny .hny__mq {
+    left: calc(50% - 32.05 * var(--u));
+    transform: translateX(-50%);
+    width: auto;
+    padding: calc(4.17 * var(--u)) calc(12.51 * var(--u));
+    border-width: max(1px, calc(1.042 * var(--u)));
+    border-radius: calc(104.24 * var(--u));
+    background: linear-gradient(178.99deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%);
+    filter: drop-shadow(0 calc(4.17 * var(--u)) calc(4.17 * var(--u)) rgba(0, 0, 0, .15));
+  }
+  .ny .hny__mq-in { gap: calc(14.594 * var(--u)); }
+  .ny .hny__t { font-weight: 700; font-size: calc(20.848 * var(--u)); }
+  .ny .hny__fl { width: calc(18.466 * var(--u)); height: calc(20.848 * var(--u)); }
+
+  .ny .hny__snow--d { width: calc(1440 * var(--u)); height: calc(788 * var(--u)); }
+  .ny .ha__radial { display: none; }
+  .ny .ha__glow--d { left: calc(386 * var(--u)); top: calc(-190 * var(--u)); }
+
+  .ny .hny__ball { --b: var(--u); left: calc(634.44 * var(--u)); top: calc(38.44 * var(--u)); }
+
+  .ny .ha__wrap { height: calc(788 * var(--u)); }
+  .ny .ha__photo { left: calc(760.82 * var(--u)); top: calc(-96 * var(--u)); width: calc(680 * var(--u)); height: calc(1020 * var(--u)); }
+
+  /* колонка тексту: плашка → 24 → заголовок/підзаголовок → 32 → кнопка → 32 → пункти */
+  .ny .ha__head { top: auto; width: 100%; }
+  .ny .ha__title { font-size: calc(100 * var(--u)); line-height: calc(120 * var(--u)); letter-spacing: calc(1 * var(--u)); }
+  .ny .ha__sub { width: auto; margin-top: calc(9.61 * var(--u)); font-size: max(var(--fmin), calc(24 * var(--u))); line-height: calc(40.43 * var(--u)); font-style: italic; font-weight: 500; }
+  .ny .ha__ctas { top: auto; margin-top: calc(8 * var(--u)); }
+  .ny .ha__feats { top: auto; margin-top: calc(8 * var(--u)); }
+  .ny .ha__feat { background: none; }
+
+  .ny .hny__pill {
+    display: flex; align-items: center; gap: calc(8 * var(--u));
+    padding: calc(4 * var(--u)) calc(14 * var(--u));
+    border: max(1px, calc(1 * var(--u))) solid #fff;
+    border-radius: calc(100 * var(--u));
+    background: rgba(216, 212, 212, .05);
+    box-shadow: 0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, .15);
+    font-size: max(var(--fmin), calc(16 * var(--u)));
+    line-height: 1.257;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .ny .hny__pill img { flex: none; width: calc(14.118 * var(--u)); height: calc(15 * var(--u)); }
+
+  .ny .ha__glass { left: calc(-72.54 * var(--u)); top: calc(546.62 * var(--u)); }
+  .ny .ha__script-t { left: calc(143.33 * var(--u)); top: calc(584.34 * var(--u)); width: calc(474.9 * var(--u)); font-size: calc(67.06 * var(--u)); letter-spacing: calc(-1.006 * var(--u)); }
+  .ny .ha__blob--ml, .ny .ha__blob--md { top: auto; }
+}

@@ -1,0 +1,288 @@
+/* =====================================================================
+   Новорічний екран (index-e.html, <html class="ny">):
+   «ONE CLUB / Both plans» (.cl) і «TWO WAYS to join» (.pl).
+   Figma: десктоп 541:5330 / 541:5399, мобайл 544:7001 / 544:7066.
+   Підключається лише на ny-екрані, тому всі селектори — .ny .cl … / .ny .pl ….
+   Декор: сніжинки (ny-fl), засніжені рамки (frost, mix-blend luminosity),
+   сніжна шапка великої картки, новорічні кулі.
+   Секції — isolation: isolate, щоб декор з z-index:-1 лежав над фоном секції,
+   а luminosity-рамки змішувались і з картками, і з фоном секції.
+   ===================================================================== */
+
+/* ---------- Сніжинки фону (спільне) ---------- */
+.ny .cl .ny-fl,
+.ny .pl .ny-fl {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(calc(var(--r, 0) * 1deg));
+  pointer-events: none;
+  user-select: none;
+}
+.ny .cl__ny,
+.ny .pl__ny {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   .cl — ONE CLUB / Both plans
+   ===================================================================== */
+.ny .cl {
+  isolation: isolate;
+  background:
+    radial-gradient(calc(315 * var(--u)) calc(294.6 * var(--u)) at calc(213 * var(--u)) calc(270.1 * var(--u)),
+      #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+    #000;
+}
+.ny .cl .ny-fl { opacity: .2; }
+
+/* велика картка */
+.ny .cl .cl__club { position: relative; }
+.ny .cl .cl__dots {
+  position: absolute;
+  z-index: -3;
+  left: calc(-194.8 * var(--u));
+  top: calc(-329.3 * var(--u));
+  width: calc(731.7 * var(--u));
+  height: auto;
+  max-width: none;
+  opacity: .35;
+  pointer-events: none;
+}
+.ny .cl .cl__cap {
+  position: absolute;
+  z-index: 1;
+  left: calc(-14 * var(--u));
+  top: calc(-89.34 * var(--u));
+  width: calc(888 * var(--u));
+  height: calc(296 * var(--u));
+  max-width: none;
+  pointer-events: none;
+}
+
+/* малі картки: градієнт (у ny і на мобайлі, без «скла»), кулі й засніжені рамки */
+.ny .cl .cl__card {
+  position: relative;
+  border: 0;
+  background: linear-gradient(125.73deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  min-height: calc(228 * var(--u));
+}
+.ny .cl .cl__card .cl__tile { color: #fff; position: relative; }
+.ny .cl .cl__card-title,
+.ny .cl .cl__card-text { position: relative; color: #fff; line-height: normal; }
+.ny .cl .cl__deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ny .cl .cl__ball {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: auto;
+  max-width: none;
+}
+.ny .cl .cl__frost-in {
+  position: absolute;
+  left: calc(var(--fx) * var(--u));
+  top: calc(var(--fy) * var(--u));
+  width: calc(var(--fw) * var(--u));
+  height: calc(181 * var(--u));
+  max-width: none;
+  mix-blend-mode: luminosity;
+}
+.ny .cl .cl__card::before,
+.ny .cl .cl__card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: calc(-3 * var(--u));
+  width: calc(170 * var(--u));
+  height: calc(57 * var(--u));
+  background: url("../images/ny/clpl/frost.webp") center / 100% 100% no-repeat;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+.ny .cl .cl__card::before { top: calc(-16 * var(--u)); transform: scaleY(-1); }
+.ny .cl .cl__card::after { top: calc(186 * var(--u)); }
+.ny .cl .cl__card--2::before { top: calc(-15.19 * var(--u)); }
+.ny .cl .cl__card--2::after { top: calc(186.81 * var(--u)); }
+
+/* ---------- .cl десктоп ---------- */
+@media (min-width: 700px) {
+  .ny .cl {
+    background:
+      radial-gradient(calc(890.2 * var(--u)) calc(382.9 * var(--u)) at 50% calc(382.06 * var(--u)),
+        #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+      #000;
+  }
+  .ny .cl .ny-fl { opacity: .3; }
+
+  .ny .cl .cl__club {
+    background: linear-gradient(155.29deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+  }
+  .ny .cl .cl__dots {
+    left: calc(-408.3 * var(--u));
+    top: calc(-459.3 * var(--u));
+    width: calc(1744.8 * var(--u));
+  }
+
+  .ny .cl .cl__card {
+    min-height: calc(189.5 * var(--u));
+    background: linear-gradient(159.47deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
+    --fx: -19; --fy: 74.66; --fw: 545;
+  }
+  .ny .cl .cl__card--2 {
+    border-radius: calc(33 * var(--u));
+    --fx: -22; --fy: 67.2; --fw: 541;
+  }
+  .ny .cl .cl__card::before {
+    left: calc(-13 * var(--u));
+    top: calc(-50.34 * var(--u));
+    width: calc(531 * var(--u));
+    height: calc(177 * var(--u));
+  }
+  .ny .cl .cl__card--2::before { top: calc(-49.84 * var(--u)); }
+  .ny .cl .cl__card::after { content: none; }
+}
+
+/* =====================================================================
+   .pl — TWO WAYS to join
+   ===================================================================== */
+.ny .pl {
+  isolation: isolate;
+  background:
+    radial-gradient(calc(220.5 * var(--u)) calc(266.6 * var(--u)) at calc(252 * var(--u)) calc(753.1 * var(--u)),
+      #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+    #000;
+}
+.ny .pl .ny-fl { opacity: .2; }
+.ny .pl .pl__deco .ny-fl { opacity: .22; }
+
+/* Full Club — засніжена рамка, що світиться */
+.ny .pl .pl__card--full {
+  border: 1px solid #ff7aad;
+  border-radius: calc(20 * var(--u));
+  background: linear-gradient(125.74deg, #ff0062 0%, #97053d 55%, #570727 100%);
+  box-shadow: 0 0 0 calc(2 * var(--u)) #ff0065, 0 calc(4 * var(--u)) calc(15.45 * var(--u)) #ff0062;
+}
+.ny .pl .pl__top,
+.ny .pl .pl__bottom { position: relative; }
+.ny .pl .pl__deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ny .pl .pl__flakes {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  opacity: .29;
+}
+.ny .pl .pl__flakes--1 { left: calc(-218 * var(--u)); top: calc(-486 * var(--u)); width: calc(778.7 * var(--u)); }
+.ny .pl .pl__flakes--2 { left: calc(-372.2 * var(--u)); top: calc(-4.8 * var(--u)); width: calc(870.1 * var(--u)); }
+.ny .pl .pl__card--full::before,
+.ny .pl .pl__card--full::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  background: url("../images/ny/clpl/frost.webp") center / 100% 100% no-repeat;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+.ny .pl .pl__card--full::before {
+  left: calc(-10 * var(--u)); top: calc(-35 * var(--u));
+  width: calc(361 * var(--u)); height: calc(120 * var(--u));
+  transform: scaleY(-1);
+}
+.ny .pl .pl__card--full::after {
+  left: calc(-9 * var(--u)); top: calc(389 * var(--u));
+  width: calc(359 * var(--u)); height: calc(120 * var(--u));
+}
+
+/* ціна з плашкою «Christmas offer only» */
+.ny .pl .pl__price--xmas { flex-wrap: wrap; row-gap: calc(14 * var(--u)); }
+.ny .pl .pl__card--full .pl__price { align-items: flex-end; }
+.ny .pl .pl__xmas {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  height: calc(29 * var(--u));
+  padding: 0 calc(4 * var(--u));
+  border-radius: calc(11 * var(--u));
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  font-size: max(var(--fmin), calc(14 * var(--u)));
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ny .pl .pl__xmas-ic { flex: none; width: calc(17.715 * var(--u)); height: calc(20 * var(--u)); }
+
+/* мобайл: порядок пунктів Full Club як у 544:7066 (Live перед Q&A) */
+@media (max-width: 699.98px) {
+  .ny .pl .pl__card--full .pl__li { order: 3; }
+  .ny .pl .pl__card--full .pl__li:nth-child(-n+2) { order: 0; }
+  .ny .pl .pl__card--full .pl__li--live { order: 1; }
+  /* Essential (544:7922): обидві лінії над ціною, під ціною лінії немає */
+  .ny .pl .pl__card--ess .pl__pricelink { order: 1; }
+  .ny .pl .pl__card--ess .pl__list { order: 2; }
+}
+
+/* ---------- .pl десктоп ---------- */
+@media (min-width: 700px) {
+  .ny .pl {
+    background:
+      radial-gradient(calc(890.2 * var(--u)) calc(381.2 * var(--u)) at 50% calc(380.28 * var(--u)),
+        #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+      #000;
+  }
+
+  .ny .pl .pl__card--full {
+    justify-content: center;
+    gap: calc(24 * var(--u));
+    border: 1px solid #ff0062;
+    border-radius: calc(32 * var(--u));
+    background: linear-gradient(143.69deg, #ff0062 0%, #8e0c3e 55%, #570727 100%);
+    box-shadow: 0 0 0 calc(4 * var(--u)) #ff0062, 0 0 calc(30.75 * var(--u)) rgba(255, 0, 98, .76);
+  }
+  .ny .pl .pl__card--full .pl__top { gap: calc(14 * var(--u)); }
+  .ny .pl .pl__card--full .pl__price { align-items: center; }
+  .ny .pl .pl__card--full .pl__old {
+    font-size: max(var(--fmin), calc(41.947 * var(--u)));
+    line-height: calc(23.595 * var(--u));
+    opacity: .74;
+  }
+  .ny .pl .pl__card--full::before {
+    left: calc(-19 * var(--u)); top: calc(-74 * var(--u));
+    width: calc(706 * var(--u)); height: calc(236 * var(--u));
+  }
+  .ny .pl .pl__card--full::after {
+    left: calc(-22 * var(--u)); top: calc(324 * var(--u));
+    width: calc(710 * var(--u)); height: calc(237 * var(--u));
+  }
+
+  /* Essential: світла картка, чорна рамка 1px, радіус 24, без підпису під кнопкою */
+  .ny .pl .pl__card--ess {
+    border-color: #000;
+    border-radius: calc(24 * var(--u));
+  }
+  .ny .pl .pl__card--ess .pl__list { margin-top: 0; }
+  .ny .pl .pl__note { display: none; }
+}

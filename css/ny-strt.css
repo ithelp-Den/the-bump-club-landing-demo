@@ -1,0 +1,189 @@
+/* =====================================================================
+   NY-екран (index-e.html, html.ny): кроки 01–04 + «Missed a day?» (.stp)
+   і «Real talk with women» (.rt). Підключається тільки на index-e,
+   поверх css/steps.css і css/talk.css.
+   Figma: .stp — десктоп 541:5583, мобайл 544:7251;
+          .rt  — десктоп 541:5970, мобайл 544:7475.
+   Макет лише темний, тому кольори тут задані явно (не через --ink/--bg).
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   .stp — фон-сяйво + сніжинки (::before, 3 копії шару сніжинок з opacity .2)
+   --------------------------------------------------------------------- */
+.ny .stp {
+  color: #fff;
+  background:
+    radial-gradient(ellipse calc(374.3 * var(--u)) calc(282 * var(--u)) at 50% calc(322.92 * var(--u)),
+      #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+    #000;
+}
+.ny .stp::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--W) * var(--u));
+  transform: translateX(-50%);
+  opacity: .2;
+  pointer-events: none;
+  background-image: url("../images/ny/strt/snow.webp"), url("../images/ny/strt/snow.webp");
+  background-repeat: no-repeat;
+  background-size: calc(390 * var(--u)) calc(219.47 * var(--u)), calc(427.25 * var(--u)) calc(240.46 * var(--u));
+  background-position: calc(.47 * var(--u)) calc(-31 * var(--u)), calc(-18.53 * var(--u)) calc(591.63 * var(--u));
+}
+
+.ny .stp .stp__text { color: #fff; }
+
+@media (max-width: 699.98px) {
+  /* мобайл: обидва кола з персиковою заливкою (у темній з steps.css коло 1 було без заливки) */
+  .ny .stp .stp__circle--1 { background: var(--stp-c1); }
+  .ny .stp .stp__circle--2 { background: var(--stp-c2); }
+}
+
+@media (min-width: 700px) {
+  .ny .stp {
+    background:
+      radial-gradient(ellipse calc(890.16 * var(--u)) calc(303.85 * var(--u)) at 50% calc(303.15 * var(--u)),
+        #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+      #000;
+  }
+  .ny .stp::before {
+    background-image: url("../images/ny/strt/snow.webp"), url("../images/ny/strt/snow.webp"), url("../images/ny/strt/snow.webp");
+    background-size:
+      calc(1221.55 * var(--u)) calc(687.43 * var(--u)),
+      calc(1221.55 * var(--u)) calc(687.43 * var(--u)),
+      calc(1064.16 * var(--u)) calc(598.93 * var(--u));
+    background-position:
+      calc(-907.06 * var(--u)) calc(-266.96 * var(--u)),
+      calc(1128.53 * var(--u)) calc(-40.49 * var(--u)),
+      calc(-93.02 * var(--u)) calc(374.76 * var(--u));
+  }
+  /* десктоп: кола без заливки (лише стрілка) */
+  .ny .stp .stp__circle { display: none; }
+
+  /* колонки: 01 = ширина плашки, текст 177; 02 = текст на ширину плашки; 03 = текст 177; 04 = текст 181 */
+  .ny .stp .stp__item:nth-child(n) { min-width: 0; width: auto; }
+  .ny .stp .stp__item:nth-child(n) .stp__text { max-width: none; width: max(calc(177 * var(--u)), 10em); }
+  .ny .stp .stp__item:nth-child(2) { width: min-content; }
+  .ny .stp .stp__item:nth-child(2) .stp__text { width: auto; }
+  .ny .stp .stp__item:nth-child(4) .stp__text { width: max(calc(181 * var(--u)), 10.25em); }
+}
+
+/* ---------------------------------------------------------------------
+   .rt — фон-сяйво + шар сніжинок
+   --------------------------------------------------------------------- */
+.ny .rt {
+  color: #fff;
+  background:
+    radial-gradient(ellipse calc(315 * var(--u)) calc(319 * var(--u)) at calc(213 * var(--u)) calc(292.83 * var(--u)),
+      #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+    #000;
+}
+.ny .rt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--W) * var(--u));
+  transform: translateX(-50%);
+  opacity: .3;
+  pointer-events: none;
+  background: url("../images/ny/strt/snow.webp") no-repeat
+    calc(-105.85 * var(--u)) calc(-10.88 * var(--u)) / calc(520.5 * var(--u)) calc(292.9 * var(--u));
+}
+
+/* Чип «Community»: рожевий кант і текст, темна напівпрозора підкладка */
+.ny .rt .rt__chip {
+  background: rgba(26, 26, 26, .25);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* «Some days you want…» — світла картка з темним текстом (Figma Union 467×199 / 342×125) */
+.ny .rt .rt__share::before { background: linear-gradient(180deg, rgba(255, 183, 172, .5) 0%, #fffafc 100%); }
+.ny .rt .rt__share-text {
+  color: #000;
+  font-size: max(var(--fmin), calc(16 * var(--u)));
+}
+/* фото Карини — готовий експорт групи (маска вже в картинці), виходить за верх картки */
+.ny .rt .rt__share-photo {
+  left: calc(195 * var(--u));
+  top: calc(-99.37 * var(--u));
+  width: calc(146 * var(--u));
+  height: calc(262 * var(--u));
+  border-radius: 0;
+  overflow: visible;
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+.ny .rt .rt__share-photo img {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Картки: світлі панелі з темним текстом, червоний фон з фото */
+.ny .rt .rt__panel { color: #000; }
+.ny .rt .rt__img--fl { opacity: .29; }
+
+/* NO MEN ALLOWED: фото (−3) → затемнення ::after (−2) → сніжинки (−1) → текст */
+.ny .rt .rt__nomen-img { z-index: -3; }
+.ny .rt .rt__nomen::after { z-index: -2; }
+.ny .rt .rt__nomen-fl {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  left: -46.49%;
+  top: -240.02%;
+  width: 187.96%;
+  height: 666.4%;
+  opacity: .29;
+  pointer-events: none;
+}
+
+@media (max-width: 699.98px) {
+  /* мобайл 544:7475: панелі світлі (у темній з talk.css були червоні), фон карток — червоний градієнт */
+  .ny .rt .rt__panel { background: linear-gradient(118.88deg, #fcd3e3 22.603%, #fff 96.527%); }
+  .ny .rt .rt__card--bump .rt__panel { background: linear-gradient(118.27deg, #fcd3e3 22.603%, #fff 96.527%); }
+  .ny .rt .rt__card--cur .rt__panel { background: linear-gradient(120.2deg, #fcd3e3 22.603%, #fff 96.527%); }
+  .ny .rt .rt__card .rt__card-bg { background: linear-gradient(161.72deg, #ea1f6d 0%, #8e0c3e 55%, #570727 100%); }
+  .ny .rt .rt__card--due::after,
+  .ny .rt .rt__card--cur::after { content: none; }
+}
+
+@media (min-width: 700px) {
+  .ny .rt {
+    background:
+      radial-gradient(ellipse calc(890.16 * var(--u)) calc(466.04 * var(--u)) at 50% calc(464.96 * var(--u)),
+        #5d0225 0%, #46011c 25%, #2f0113 50%, #170009 75%, #0c0005 87.5%, #000 100%) no-repeat,
+      #000;
+  }
+  .ny .rt::before {
+    opacity: .2;
+    background-position: calc(-64.37 * var(--u)) calc(-32.49 * var(--u));
+    background-size: calc(1440 * var(--u)) calc(810.4 * var(--u));
+  }
+  .ny .rt .rt__chip { background: rgba(0, 0, 0, .25); }
+  /* Figma 541:6001: між колонками 50 (не 32) */
+  .ny .rt .rt__grid { column-gap: calc(50 * var(--u)); }
+
+  .ny .rt .rt__share::before { left: calc(-.5 * var(--u)); right: calc(1.5 * var(--u)); }
+  .ny .rt .rt__share-text {
+    width: calc(255 * var(--u));
+    font-size: max(var(--fmin), calc(24 * var(--u)));
+  }
+  .ny .rt .rt__share-photo {
+    left: calc(261.06 * var(--u));
+    top: calc(-123.61 * var(--u));
+    width: calc(204 * var(--u));
+    height: calc(365 * var(--u));
+  }
+
+  /* сніжинки в картках (Figma: шар opacity .29 між фоном і фото) */
+  .ny .rt .rt__card--due .rt__img--fl  { left: 58.84%;  top: -48.41%;  width: 50.05%; height: 266.78%; z-index: 0; }
+  .ny .rt .rt__card--bump .rt__img--fl { left: -16.03%; top: -113.81%; width: 60.67%; height: 308.83%; }
+  .ny .rt .rt__card--cur .rt__img--fl  { left: 40.62%;  top: -134.25%; width: 69.14%; height: 368.5%; }
+}
