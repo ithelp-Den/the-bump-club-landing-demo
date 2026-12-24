@@ -957,7 +957,7 @@
 <!-- ═════════════ «GUARANTEE» — малинова смуга з печаткою 14 days (новорічний екран)
      Figma: десктоп 541:6039, мобайл 544:7589. Стилі: css/ny-gcf.css.
      Сніжинки — лише на десктопі (у мобільному макеті їх немає). ═════════════ -->
-<section class="sec gu" id="guarantee">
+<section class="sec gu d-only" id="guarantee">
   <div class="gu__band">
     <img class="gu__snow gu__snow--a d-only" src="images/ny/gcf/gu-snow.webp" alt="" aria-hidden="true" width="1080" height="1350" loading="lazy">
     <img class="gu__snow gu__snow--b d-only" src="images/ny/gcf/gu-snow.webp" alt="" aria-hidden="true" width="1080" height="1350" loading="lazy">
@@ -1043,6 +1043,34 @@
 
   </div>
 </section>
+<!-- «GUARANTEE» для мобайла: у мобільному макеті смуга стоїть після «Meet your coach» (на десктопі — перед ним) -->
+<section class="sec gu m-only">
+  <div class="gu__band">
+    <img class="gu__snow gu__snow--a d-only" src="images/ny/gcf/gu-snow.webp" alt="" aria-hidden="true" width="1080" height="1350" loading="lazy">
+    <img class="gu__snow gu__snow--b d-only" src="images/ny/gcf/gu-snow.webp" alt="" aria-hidden="true" width="1080" height="1350" loading="lazy">
+    <img class="gu__glow gu__glow--side" src="images/guarantee/glow-side.svg" alt="" aria-hidden="true">
+    <img class="gu__glow gu__glow--top" src="images/guarantee/glow-top.svg" alt="" aria-hidden="true">
+    <img class="gu__glow gu__glow--top-sm" src="images/guarantee/glow-top-sm.svg" alt="" aria-hidden="true">
+    <img class="gu__glow gu__glow--edge" src="images/guarantee/glow-edge.svg" alt="" aria-hidden="true">
+
+    <div class="wrap gu__wrap">
+      <div class="gu__brand">
+        <span class="gu__seal-box">
+          <picture>
+            <source media="(min-width: 700px)" srcset="images/ny/gcf/gu-seal.webp">
+            <img class="gu__seal" src="images/ny/gcf/gu-seal-m.webp" alt="14 days money back guaranteed" width="170" height="170" loading="lazy">
+          </picture>
+        </span>
+        <h2 class="gu__title t-head">Guarantee</h2>
+      </div>
+      <div class="gu__text">
+        <p class="gu__lead">We offer a 14-day money<span class="d-only"> </span><span class="m-only">-</span>back guarantee:</p>
+        <p class="gu__desc">if the courses don’t meet your expectations, we’ll refund your payment. You risk nothing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═════════════ Фінальний CTA «Your pregnancy. Your week. Your plan» (новорічний екран)
      Figma: десктоп 541:6103, мобайл 544:7607. Стилі: css/ny-gcf.css.
      Фон картки — у .fc__bgbox (обрізаний по радіусу); фото — у .fc__pclip:
